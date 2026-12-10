@@ -18,7 +18,8 @@
     "shots": "node tools/shots.mjs",
     "check": "npm run sync:check && npm run test:unit && npm run validate && npm test",
     "verify:prod": "node tools/verify-prod.mjs",
-    "fonts": "node tools/fetch-fonts.mjs && node tools/sync.mjs"
+    "fonts": "node tools/fetch-fonts.mjs && node tools/sync.mjs",
+    "lighthouse": "node tools/lighthouse.mjs"
   },
   "engines": {
     "node": ">=20"
