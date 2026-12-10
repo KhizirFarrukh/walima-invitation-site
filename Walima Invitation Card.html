@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوتِ ولیمہ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  مربع کارڈ (1:1)۔ تمام پیمائشیں کارڈ کی چوڑائی کے تناسب سے ہیں (--u = چوڑائی کا 1%)،
+  اس لیے کارڈ اسکرین پر کسی بھی چوڑائی میں اور پرنٹ میں (8 × 8 انچ) ایک جیسا نظر آتا ہے۔
+-->
+<style>
+  :root {
+    --gold: #c9a24a; --gold-deep: #b5892e; --gold-text: #82631f; --leaf: #f6ead0;
+    --ink: #1f1a12; --ink-strong: #1a140a; --ink-soft: #3a2e15; --muted: #4a3d22; --rule: #e3d3a8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 12px; background: #efe9dd; font-family: 'Noto Nastaliq Urdu', serif; color: var(--ink); }
+
+  /* ٹول بار */
+  #toolbar { max-width: 900px; margin: 0 auto 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; font-size: 13px; line-height: 2.2; color: #6b5a35; }
+  #toolbar .tools { display: flex; gap: 8px; }
+  #toolbar button { font-family: 'Noto Nastaliq Urdu', serif; font-size: 13px; padding: 2px 14px 6px; border-radius: 4px; cursor: pointer; }
+  #toolbar .primary { background: var(--gold-deep); color: #fff; border: none; }
+  #toolbar .secondary { background: #fff; color: #8a6a22; border: 1px solid var(--gold); }
+
+  /* کارڈ */
+  #card { width: min(100%, 900px); margin: 0 auto; container-type: inline-size; }
+  .face {
+    --u: 1cqi;
+    position: relative; aspect-ratio: 1 / 1; overflow: hidden;
+    background: #fffdf8; border: calc(var(--u) * 1.25) solid var(--gold);
+    box-shadow: 0 0 0 1px #a7802f, 0 14px 40px rgba(80, 60, 20, .25);
+  }
+
+  /* اندرونی باریک حاشیہ (دو کونوں پر) */
+  .corner { position: absolute; background: var(--gold); }
+  .corner--h1 { top: calc(var(--u) * 2.2); left: calc(var(--u) * 2.2); width: 58%; height: max(1px, calc(var(--u) * .22)); }
+  .corner--v1 { top: calc(var(--u) * 2.2); left: calc(var(--u) * 2.2); width: max(1px, calc(var(--u) * .22)); height: 46%; }
+  .corner--h2 { bottom: calc(var(--u) * 2.2); right: calc(var(--u) * 2.2); width: 58%; height: max(1px, calc(var(--u) * .22)); }
+  .corner--v2 { bottom: calc(var(--u) * 2.2); right: calc(var(--u) * 2.2); width: max(1px, calc(var(--u) * .22)); height: 46%; }
+
+  /* سنہری بیلیں */
+  .vine { position: absolute; width: calc(var(--u) * 13); aspect-ratio: 240 / 520; pointer-events: none; }
+  .vine--tr { top: calc(var(--u) * -1); right: calc(var(--u) * -1.4); }
+  .vine--bl { bottom: calc(var(--u) * -2.2); left: calc(var(--u) * -1.4); transform: rotate(180deg); }
+
+  /* پروگرام کے پیچھے ہلکی چمک */
+  .glow { position: absolute; left: 14%; right: 14%; bottom: 12%; height: 40%; background: radial-gradient(ellipse at center, rgba(200, 205, 215, .32) 0%, rgba(200, 205, 215, .16) 45%, rgba(255, 255, 255, 0) 72%); pointer-events: none; }
+
+  /* مضمون */
+  .content {
+    position: absolute; z-index: 2; inset: calc(var(--u) * 3.4) calc(var(--u) * 5.2) calc(var(--u) * 3.6);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    text-align: center; outline-offset: 4px;
+  }
+  .group { display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+  .bismi { font-family: 'Gulzar', serif; font-size: calc(var(--u) * 2.5); color: var(--ink-soft); line-height: 1.75; }
+  .orn { display: block; width: calc(var(--u) * 12); height: calc(var(--u) * 2); margin-top: calc(var(--u) * .2); }
+  .salute { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--u) * 1.2); width: 100%; padding-inline: calc(var(--u) * 9) calc(var(--u) * 4); font-size: calc(var(--u) * 1.7); line-height: 2.1; }
+  .salute__to { white-space: nowrap; }
+  .blank { display: inline-block; width: calc(var(--u) * 16); border-bottom: max(1px, calc(var(--u) * .16)) dotted #6b5a35; }
+  .title { font-family: 'Gulzar', serif; font-size: calc(var(--u) * 5); color: var(--ink-strong); line-height: 1.6; margin-top: calc(var(--u) * -.6); }
+  .lead { font-size: calc(var(--u) * 1.8); font-weight: 600; color: var(--gold-text); line-height: 2; margin-top: calc(var(--u) * -.4); }
+
+  /* دولہا ‹ہمراہ› دلہن — ساتھ ساتھ */
+  .couple { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: calc(var(--u) * 2.4); width: 100%; }
+  .person__line { line-height: 1.55; white-space: nowrap; }
+  .person__hon { font-family: 'Gulzar', serif; font-size: calc(var(--u) * 2.4); color: var(--ink-soft); }
+  .person__name { font-family: 'Gulzar', serif; font-size: calc(var(--u) * 4.5); color: var(--ink-strong); padding-inline: calc(var(--u) * .2); }
+  .person__lineage { font-size: calc(var(--u) * 1.45); line-height: 1.95; color: var(--ink-soft); }
+  .with { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .5); align-self: stretch; justify-content: center; }
+  .with::before, .with::after { content: ""; width: 1px; flex: 1; max-height: calc(var(--u) * 4.5); background: linear-gradient(to bottom, transparent, #cfcfcf); }
+  .with::after { background: linear-gradient(to top, transparent, #cfcfcf); }
+  .with span { font-family: 'Gulzar', serif; font-size: calc(var(--u) * 2); color: var(--ink-soft); line-height: 1.6; }
+
+  .para { font-size: calc(var(--u) * 1.75); font-weight: 600; line-height: 2.1; }
+
+  /* میزبان ‖ پروگرام ‖ QR */
+  .lower { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr); align-items: center; column-gap: calc(var(--u) * 2); width: 100%; padding-block: calc(var(--u) * .6) calc(var(--u) * .9); border-top: max(1px, calc(var(--u) * .12)) solid var(--rule); border-bottom: max(1px, calc(var(--u) * .12)) solid var(--rule); }
+  .vrule { align-self: stretch; width: max(1px, calc(var(--u) * .12)); margin-block: calc(var(--u) * 1.4); background: var(--rule); }
+
+  .hosts { text-align: start; justify-self: center; }
+  .hosts__group + .hosts__group { margin-top: calc(var(--u) * .6); }
+  .hosts__title { font-size: calc(var(--u) * 1.7); font-weight: 700; line-height: 2; }
+  .hosts__name { font-size: calc(var(--u) * 1.5); line-height: 2; white-space: nowrap; }
+
+  .prog { display: flex; flex-direction: column; align-items: center; }
+  .prog__head { display: flex; align-items: center; gap: calc(var(--u) * 1); width: 100%; font-size: calc(var(--u) * 1.65); font-weight: 600; line-height: 2.1; white-space: nowrap; }
+  .prog__head::before, .prog__head::after { content: ""; flex: 1; height: 1px; background: #9a9a9a; }
+  .prog__aud { font-size: calc(var(--u) * 1.45); line-height: 1.9; }
+  .prog__date { font-size: calc(var(--u) * 2); font-weight: 700; line-height: 2; white-space: nowrap; }
+  .times { display: grid; justify-items: start; margin-top: calc(var(--u) * -.2); }
+  .times__row { display: flex; align-items: baseline; gap: calc(var(--u) * .6); font-size: calc(var(--u) * 1.65); line-height: 2.05; white-space: nowrap; }
+  .times__label { display: inline-block; min-width: calc(var(--u) * 6); text-align: start; }
+  .leader { display: inline-block; width: calc(var(--u) * 6.5); border-bottom: max(1px, calc(var(--u) * .16)) dotted #333; }
+  .times__time { font-weight: 700; font-size: calc(var(--u) * 1.85); padding-inline: calc(var(--u) * .5); }
+  .venue { display: flex; flex-direction: column; align-items: center; margin-top: calc(var(--u) * .2); }
+  .venue__name { font-family: 'Gulzar', serif; font-size: calc(var(--u) * 3.1); color: var(--ink-strong); line-height: 1.6; }
+  .venue__addr { font-size: calc(var(--u) * 1.6); font-weight: 600; line-height: 1.9; margin-top: calc(var(--u) * -.3); }
+
+  /* QR کوڈ: کونے میں چھوٹا سا، پڑھنے کے بہاؤ سے باہر */
+  .qr { position: absolute; z-index: 2; right: calc(var(--u) * 4.4); bottom: calc(var(--u) * 4); display: flex; flex-direction: column; align-items: center; margin: 0; }
+  .qr-code { width: calc(var(--u) * 8.4); height: calc(var(--u) * 8.4); }
+  .qr-code svg { display: block; width: 100%; height: 100%; }
+  .qr__cap { font-size: calc(var(--u) * 1.3); line-height: 1.7; color: var(--muted); white-space: nowrap; margin-top: calc(var(--u) * -.2); }
+
+  .notes { font-size: calc(var(--u) * 1.45); color: var(--muted); line-height: 2; }
+
+  /* ترمیم */
+  [contenteditable]:hover { background: rgba(201, 162, 74, .06); }
+  [contenteditable]:focus { outline: 1px dashed var(--gold); }
+
+  /* پرنٹ: 8 × 8 انچ مربع */
+  @page { size: 8in 8in; margin: 0; }
+  @media print {
+    html, body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+    #toolbar { display: none !important; }
+    #card { width: 8in; max-width: none; margin: 0 !important; }
+    .face { box-shadow: none !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    [contenteditable]:hover, [contenteditable]:focus { background: none !important; outline: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ٹول بار (پرنٹ میں نظر نہیں آئے گا) ============ -->
+<div id="toolbar">
+  <span>✎ کارڈ پر کسی بھی تحریر کو چھو کر تبدیل کیجیے</span>
+  <span class="tools">
+    <button class="primary" onclick="window.print()">پرنٹ / پی ڈی ایف</button>
+    <button class="secondary" onclick="downloadCard()">محفوظ کریں</button>
+  </span>
+</div>
+
+<!-- ============ سنہری بیل (مشترکہ SVG) ============ -->
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+  <defs>
+    <g id="lf">
+      <path d="M0,0 C6,-9 20,-10 30,0 C20,10 6,9 0,0Z" fill="#f6ead0" stroke="#b5892e" stroke-width="1.3"/>
+      <path d="M3,0 L26,0" stroke="#b5892e" stroke-width=".8"/>
+    </g>
+    <g id="bud">
+      <circle r="6" fill="#f6ead0" stroke="#b5892e" stroke-width="1.3"/>
+      <path d="M-6,0 C-4,-10 4,-10 6,0 M0,-6 L0,6" fill="none" stroke="#b5892e" stroke-width=".9"/>
+    </g>
+    <symbol id="vine" viewBox="0 0 240 520">
+      <g fill="none" stroke="#b5892e" stroke-linecap="round">
+        <path d="M235,5 C190,60 200,130 165,200 C135,260 150,330 120,400 C100,450 105,490 95,515" stroke-width="1.8"/>
+        <path d="M183,165 C160,150 130,165 100,145" stroke-width="1.3"/>
+        <path d="M150,250 C175,262 195,262 215,285" stroke-width="1.3"/>
+        <path d="M128,375 C105,370 85,380 65,365" stroke-width="1.3"/>
+      </g>
+      <use href="#lf" transform="translate(218,30) rotate(195)"/>
+      <use href="#lf" transform="translate(205,55) rotate(-20)"/>
+      <use href="#lf" transform="translate(198,85) rotate(200)"/>
+      <use href="#lf" transform="translate(197,105) rotate(-15)"/>
+      <use href="#lf" transform="translate(194,130) rotate(190)"/>
+      <use href="#lf" transform="translate(190,150) rotate(10)"/>
+      <use href="#lf" transform="translate(172,190) rotate(200)"/>
+      <use href="#lf" transform="translate(168,205) rotate(20)"/>
+      <use href="#lf" transform="translate(155,232) rotate(195)"/>
+      <use href="#lf" transform="translate(147,300) rotate(195)"/>
+      <use href="#lf" transform="translate(143,330) rotate(15)"/>
+      <use href="#lf" transform="translate(138,350) rotate(200)"/>
+      <use href="#lf" transform="translate(124,400) rotate(10)"/>
+      <use href="#lf" transform="translate(118,420) rotate(195)"/>
+      <use href="#lf" transform="translate(110,450) rotate(20)"/>
+      <use href="#lf" transform="translate(106,470) rotate(200)"/>
+      <use href="#lf" transform="translate(102,495) rotate(15)"/>
+      <use href="#lf" transform="translate(165,158) rotate(240) scale(.85)"/>
+      <use href="#lf" transform="translate(150,157) rotate(115) scale(.85)"/>
+      <use href="#lf" transform="translate(135,160) rotate(235) scale(.85)"/>
+      <use href="#lf" transform="translate(120,155) rotate(125) scale(.8)"/>
+      <use href="#lf" transform="translate(165,258) rotate(-45) scale(.85)"/>
+      <use href="#lf" transform="translate(178,262) rotate(60) scale(.85)"/>
+      <use href="#lf" transform="translate(192,266) rotate(-35) scale(.8)"/>
+      <use href="#lf" transform="translate(112,373) rotate(235) scale(.85)"/>
+      <use href="#lf" transform="translate(98,375) rotate(130) scale(.8)"/>
+      <use href="#bud" transform="translate(100,145)"/>
+      <use href="#bud" transform="translate(215,285)"/>
+      <use href="#bud" transform="translate(65,365)"/>
+      <use href="#bud" transform="translate(95,515)"/>
+    </symbol>
+    <!-- چھوٹا سنہری نقش (فاصل کے لیے) -->
+    <symbol id="orn" viewBox="0 0 120 20">
+      <path d="M0,10 L44,10 M76,10 L120,10" stroke="#c9a24a" stroke-width="1"/>
+      <path d="M60,2 L68,10 L60,18 L52,10Z" fill="#f6ead0" stroke="#b5892e" stroke-width="1.2"/>
+      <circle cx="47" cy="10" r="2" fill="#b5892e"/><circle cx="73" cy="10" r="2" fill="#b5892e"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ کارڈ ============ -->
+<div id="card">
+<div class="face">
+
+  <!-- اندرونی باریک حاشیہ -->
+  <div class="corner corner--h1"></div>
+  <div class="corner corner--v1"></div>
+  <div class="corner corner--h2"></div>
+  <div class="corner corner--v2"></div>
+
+  <!-- سنہری بیلیں -->
+  <svg class="vine vine--tr" aria-hidden="true"><use href="#vine"/></svg>
+  <svg class="vine vine--bl" aria-hidden="true"><use href="#vine"/></svg>
+
+  <!-- پروگرام کے پیچھے ہلکا آبی رنگ -->
+  <div class="glow"></div>
+
+  <!-- ============ مضمون ============ -->
+  <div class="content" contenteditable="true" spellcheck="false">
+
+    <!-- سرنامہ -->
+    <div class="group">
+      <div class="bismi">باسمہٖ تعالیٰ</div>
+      <svg class="orn"><use href="#orn"/></svg>
+      <div class="salute">
+        <span class="salute__to">محترم / محترمہ <span class="blank">&nbsp;</span></span>
+        <span>السلام علیکم</span>
+      </div>
+      <div class="title">تقریبِ ولیمہ مسنونہ</div>
+      <div class="lead">الحمدللہ! میرے پیارے پوتے</div>
+    </div>
+
+    <!-- دولہا ‹ہمراہ› دلہن -->
+    <div class="couple">
+      <div class="person">
+        <div class="person__line"><span class="person__hon">عزیزم</span> <span class="person__name">حذیفہ فرخ</span></div>
+        <div class="person__lineage">ولد شیخ محمد فرخ چاؤلہ</div>
+        <div class="person__lineage">خلف ڈاکٹر ایس ایم صدیق چاؤلہ (مرحوم)</div>
+      </div>
+      <div class="with"><span>ہمراہ</span></div>
+      <div class="person">
+        <div class="person__line"><span class="person__hon">عزیزی</span> <span class="person__name">انابیہ سلمان</span></div>
+        <div class="person__lineage">بنت جناب سلمان نسیم پیٹرول والے</div>
+        <div class="person__lineage">خلف محمد نسیم پیٹرول والے</div>
+      </div>
+    </div>
+
+    <!-- دعوت -->
+    <div class="para">اس تقریبِ سعید میں آپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت و افتخار ہوں گی</div>
+
+    <!-- میزبان ‖ پروگرام -->
+    <div class="lower">
+      <div class="hosts">
+        <div class="hosts__group">
+          <div class="hosts__title">چشم براہ</div>
+          <div class="hosts__name">عزیز و اقارب</div>
+        </div>
+        <div class="hosts__group">
+          <div class="hosts__title">متمنی شرکت</div>
+          <div class="hosts__name">اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ</div>
+          <div class="hosts__name">اہلیہ فیروز محمد پلاسٹک والے</div>
+          <div class="hosts__name">اہلیہ و جناب محمد فرخ چاؤلہ</div>
+        </div>
+      </div>
+
+      <span class="vrule" aria-hidden="true"></span>
+
+      <div class="prog">
+        <div class="prog__head">پروگرام ان شاء اللہ تعالیٰ</div>
+        <div class="prog__aud">( برائے احباب و خواتین )</div>
+        <div class="prog__date">۱۷ جنوری ۲۰۲۷ء بروز اتوار</div>
+        <div class="times">
+          <div class="times__row"><span class="times__label">اجتماع</span><span class="leader"></span><span class="times__time">۱۰:۰۰ شب</span></div>
+          <div class="times__row"><span class="times__label">عشائیہ</span><span class="leader"></span><span class="times__time">۱۰:۳۰ شب</span></div>
+        </div>
+        <div class="venue">
+          <span class="venue__name">گرینڈ پیلس</span>
+          <span class="venue__addr">شاہراہِ فیصل، کراچی</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- اختتامی گزارشات -->
+    <div class="group">
+      <svg class="orn"><use href="#orn"/></svg>
+      <div class="notes">پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</div>
+      <div class="notes">براہِ مہربانی موبائل فون سے تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</div>
+    </div>
+
+  </div>
+
+  <!-- QR کوڈ (مقام) — کونے میں ایک چھوٹی سہولت؛ event.config.json میں card.qr سے منتخب، npm run sync سے تازہ -->
+  <figure class="qr">
+    <div class="qr-code" data-qr="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-label="QR code: venue location on Google Maps" shape-rendering="crispEdges" data-qr-version="3" data-qr-ecc="M"><rect width="37" height="37" fill="#FFFDF8"/><path fill="#1F1A12" d="M4 4h7v1h-7zM14 4h1v1h-1zM18 4h2v1h-2zM21 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h4v1h-4zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM15 6h2v1h-2zM19 6h1v1h-1zM22 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h4v1h-4zM18 7h2v1h-2zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h3v1h-3zM16 8h1v1h-1zM21 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM17 9h4v1h-4zM22 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM14 11h1v1h-1zM17 11h6v1h-6zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h3v1h-3zM20 12h2v1h-2zM23 12h2v1h-2zM28 12h1v1h-1zM31 12h1v1h-1zM4 13h2v1h-2zM7 13h2v1h-2zM11 13h1v1h-1zM14 13h2v1h-2zM20 13h1v1h-1zM25 13h3v1h-3zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h2v1h-2zM8 14h1v1h-1zM10 14h2v1h-2zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h2v1h-2zM25 14h1v1h-1zM27 14h1v1h-1zM30 14h3v1h-3zM8 15h1v1h-1zM13 15h6v1h-6zM21 15h1v1h-1zM24 15h4v1h-4zM31 15h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h2v1h-2zM15 16h3v1h-3zM21 16h1v1h-1zM23 16h5v1h-5zM29 16h1v1h-1zM31 16h2v1h-2zM4 17h3v1h-3zM11 17h1v1h-1zM13 17h3v1h-3zM19 17h2v1h-2zM24 17h3v1h-3zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM10 18h2v1h-2zM13 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM21 18h1v1h-1zM26 18h1v1h-1zM28 18h2v1h-2zM31 18h2v1h-2zM6 19h1v1h-1zM8 19h1v1h-1zM12 19h2v1h-2zM16 19h2v1h-2zM19 19h4v1h-4zM24 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM7 20h6v1h-6zM14 20h1v1h-1zM17 20h2v1h-2zM21 20h7v1h-7zM29 20h1v1h-1zM31 20h2v1h-2zM7 21h1v1h-1zM9 21h1v1h-1zM13 21h3v1h-3zM17 21h2v1h-2zM20 21h3v1h-3zM24 21h1v1h-1zM26 21h1v1h-1zM29 21h2v1h-2zM32 21h1v1h-1zM4 22h1v1h-1zM8 22h3v1h-3zM14 22h1v1h-1zM17 22h1v1h-1zM21 22h2v1h-2zM26 22h3v1h-3zM31 22h2v1h-2zM5 23h2v1h-2zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h2v1h-2zM16 23h2v1h-2zM19 23h4v1h-4zM24 23h2v1h-2zM27 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM7 24h4v1h-4zM12 24h1v1h-1zM14 24h3v1h-3zM18 24h1v1h-1zM20 24h2v1h-2zM24 24h5v1h-5zM12 25h1v1h-1zM15 25h2v1h-2zM20 25h5v1h-5zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM13 26h2v1h-2zM16 26h2v1h-2zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM19 27h1v1h-1zM21 27h2v1h-2zM24 27h1v1h-1zM28 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h4v1h-4zM21 28h1v1h-1zM24 28h5v1h-5zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM14 29h1v1h-1zM17 29h1v1h-1zM19 29h3v1h-3zM23 29h2v1h-2zM27 29h2v1h-2zM30 29h3v1h-3zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h3v1h-3zM18 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM27 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h6v1h-6zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h2v1h-2zM17 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h2v1h-2zM31 32h2v1h-2z"/></svg></div>
+    <figcaption class="qr__cap" data-bind="d.cardQr.ur">مقام کا نقشہ</figcaption>
+  </figure>
+</div>
+</div>
+
+<script>
+  // ترمیم شدہ کارڈ کو نئی فائل کی صورت میں محفوظ کرتا ہے
+  function downloadCard() {
+    var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    var blob = new Blob([html], { type: 'text/html' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Walima Card.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+</script>
+</body>
+</html>

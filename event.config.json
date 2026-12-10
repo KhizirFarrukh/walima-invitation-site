@@ -1,0 +1,84 @@
+{
+  "$schema": "./tools/event.schema.json",
+  "site": {
+    "url": "https://example.invalid/",
+    "icsFile": "walima-huzaifa-anabia.ics",
+    "lang": "ur"
+  },
+  "event": {
+    "uid": "walima-huzaifa-anabia-20270117@walima-invitation",
+    "timezone": "Asia/Karachi",
+    "start": "2027-01-17T22:00:00+05:00",
+    "meal": "2027-01-17T22:30:00+05:00",
+    "reminders": ["-P1D", "-PT1H", "PT0S"],
+    "calendarTitle": "Walima: Huzaifa & Anabia",
+    "sequence": 0
+  },
+  "couple": {
+    "groom": {
+      "ur": { "honorific": "عزیزم", "name": "حذیفہ فرخ", "lineage": ["ولد شیخ محمد فرخ چاؤلہ", "خلف ڈاکٹر ایس ایم صدیق چاؤلہ (مرحوم)"] },
+      "en": { "honorific": "", "name": "Huzaifa Farrukh", "lineage": ["son of Sheikh Muhammad Farrukh Chawla", "grandson of Dr S. M. Siddiq Chawla (late)"] },
+      "short": { "ur": "حذیفہ", "en": "Huzaifa" }
+    },
+    "bride": {
+      "ur": { "honorific": "عزیزی", "name": "انابیہ سلمان", "lineage": ["بنت جناب سلمان نسیم پیٹرول والے", "خلف محمد نسیم پیٹرول والے"] },
+      "en": { "honorific": "", "name": "Anabia Salman", "lineage": ["daughter of Mr Salman Naseem Petrol Wale", "granddaughter of Muhammad Naseem Petrol Wale"] },
+      "short": { "ur": "انابیہ", "en": "Anabia" }
+    }
+  },
+  "hosts": {
+    "awaiting": {
+      "ur": { "title": "چشم براہ", "names": ["عزیز و اقارب"] },
+      "en": { "title": "Awaiting you", "names": ["Family and friends"] }
+    },
+    "hoping": {
+      "ur": { "title": "متمنی شرکت", "names": ["اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ", "اہلیہ فیروز محمد پلاسٹک والے", "اہلیہ و جناب محمد فرخ چاؤلہ"] },
+      "en": { "title": "Hoping for your presence", "names": ["Mrs Dr S. M. Siddiq Chawla", "Mrs Feroz Muhammad Plastic Wale", "Mr & Mrs Muhammad Farrukh Chawla"] }
+    }
+  },
+  "display": {
+    "ur": {
+      "date": "۱۷ جنوری ۲۰۲۷ء",
+      "weekday": "بروز اتوار",
+      "dateLine": "۱۷ جنوری ۲۰۲۷ء بروز اتوار",
+      "startTime": "۱۰:۰۰ شب",
+      "mealTime": "۱۰:۳۰ شب",
+      "startLabel": "اجتماع",
+      "mealLabel": "عشائیہ",
+      "audience": "برائے احباب و خواتین"
+    },
+    "en": {
+      "date": "17 January 2027",
+      "weekday": "Sunday",
+      "dateLine": "Sunday, 17 January 2027",
+      "startTime": "10:00 pm",
+      "mealTime": "10:30 pm",
+      "startLabel": "Gathering",
+      "mealLabel": "Dinner",
+      "audience": "For gentlemen and ladies"
+    }
+  },
+  "venue": {
+    "ur": { "name": "گرینڈ پیلس", "address": "شاہراہِ فیصل، کراچی" },
+    "en": { "name": "Grand Palace", "address": "Shahrah-e-Faisal, Karachi" },
+    "fullAddress": "Grand Palace, 42-1/C Main Shahrah-e-Faisal, Block 6 PECHS, Karachi, Pakistan",
+    "mapQuery": "Grand Palace, Shahrah-e-Faisal, Block 6 PECHS, Karachi",
+    "qrQuery": "Grand Palace PECHS Karachi",
+    "mapUrl": "https://maps.app.goo.gl/no3qevQeuReFauoh6",
+    "geo": { "lat": 24.8621536, "lng": 67.0676295 }
+  },
+  "contact": {
+    "show": false,
+    "name": { "ur": "", "en": "" },
+    "phone": "",
+    "whatsapp": ""
+  },
+  "card": {
+    "qr": "map",
+    "qrUrl": ""
+  },
+  "features": {
+    "rsvp": false,
+    "hijri": ""
+  }
+}

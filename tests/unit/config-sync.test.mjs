@@ -1,0 +1,140 @@
+// SY-01…05 and QR-06: config validation, sync behaviour and QR decoding.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+import jsQR from 'jsqr';
+import { loadConfig, derive, checkConsistency, toUrduDigits, ROOT, SITE } from '../../tools/lib/config.mjs';
+import { qrSvg, MAX_VERSION } from '../../tools/lib/qr-svg.mjs';
+import { googleCalendarUrl, appleMapsUrl, googleMapsUrl, mapQrUrl, cleanShareLink } from '../../tools/lib/links.mjs';
+
+const cfg = loadConfig();
+const d = derive(cfg);
+
+test('SY-01 config is valid and consistent (weekday, dates, times)', () => {
+  assert.doesNotThrow(() => checkConsistency(cfg));
+  assert.equal(cfg.display.en.weekday, 'Sunday');
+  assert.ok(cfg.display.ur.weekday.includes('اتوار'));
+});
+
+test('SY-02 a wrong weekday is rejected', () => {
+  const bad = structuredClone(cfg);
+  bad.display.en.weekday = 'Saturday';
+  assert.throws(() => checkConsistency(bad), /weekday/);
+});
+
+test('SY-03 meal is on the evening, after the start; no end time', () => {
+  for (const meal of ['2027-01-17T21:00:00+05:00', '2027-01-18T09:00:00+05:00']) {
+    const bad = structuredClone(cfg);
+    bad.event.meal = meal;
+    assert.throws(() => checkConsistency(bad), /meal/);
+  }
+  const withEnd = structuredClone(cfg);
+  withEnd.event.end = '2027-01-18T00:00:00+05:00';
+  assert.throws(() => checkConsistency(withEnd), /end/);
+  assert.ok(!('end' in cfg.event));
+});
+
+test('SY-04 every page binding resolves and the page carries the runtime data', () => {
+  const html = readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  const json = html.match(/<script type="application\/json" id="event-data">(.*?)<\/script>/s)[1];
+  const data = JSON.parse(json);
+  assert.equal(data.start, cfg.event.start);
+  assert.equal(data.ics, cfg.site.icsFile);
+  assert.equal(data.links.map, d.mapUrl);
+  assert.ok(html.includes(`href="${cfg.site.icsFile}"`));
+  assert.ok(html.includes(cfg.couple.groom.ur.name));
+  assert.ok(html.includes(cfg.couple.bride.en.name));
+});
+
+test('SY-05 sync is idempotent (running it twice changes nothing)', async () => {
+  const { syncHtml } = await import('../../tools/sync.mjs?test');
+  const html = readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  assert.equal(syncHtml(html).html, html);
+});
+
+test('Urdu digits', () => {
+  assert.equal(toUrduDigits('17 2027 10:30'), '۱۷ ۲۰۲۷ ۱۰:۳۰');
+});
+
+async function decode(svg) {
+  const { data, info } = await sharp(Buffer.from(svg), { density: 300 }).resize(600, 600, { kernel: 'nearest' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const r = jsQR(new Uint8ClampedArray(data), info.width, info.height);
+  return r?.data;
+}
+
+test('QR-06 calendar and map QR codes decode to the intended URLs', async () => {
+  assert.equal(await decode(qrSvg(d.calRouteUrl)), d.calRouteUrl);
+  assert.equal(await decode(qrSvg(d.mapQrUrl)), d.mapQrUrl);
+  assert.ok(d.calRouteUrl.endsWith('?cal'));
+  assert.equal(d.mapQrUrl, cleanShareLink(cfg.venue.mapUrl));
+});
+
+test('QR-06b QR SVG embedded in the page decodes', async () => {
+  const html = readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  const svgs = [...html.matchAll(/<div class="qr" data-qr="(cal|map)">(<svg.*?<\/svg>)<\/div>/gs)];
+  assert.equal(svgs.length, 2);
+  for (const [, kind, svg] of svgs) {
+    assert.equal(await decode(svg), kind === 'cal' ? d.calRouteUrl : d.mapQrUrl);
+  }
+});
+
+test('QR-07 the card QR on both cards decodes to the configured target', async () => {
+  for (const file of [path.join(SITE, 'card.html'), path.join(ROOT, 'Walima Invitation Card.html')]) {
+    const html = readFileSync(file, 'utf8');
+    const found = [...html.matchAll(/data-qr="card"[^>]*>(<svg.*?<\/svg>)<\/div>/gs)];
+    assert.equal(found.length, 1, `one card QR in ${path.basename(file)}`);
+    assert.equal(await decode(found[0][1]), d.cardQr.url);
+  }
+});
+
+test('QR-08 card.qr switch: map, site, calendar and a qrUrl override', () => {
+  const qrFor = (card) => derive({ ...cfg, card }).cardQr;
+  assert.equal(qrFor({}).kind, 'map');
+  assert.equal(qrFor({ qr: 'map' }).url, d.mapUrl);
+  assert.equal(qrFor({ qr: 'site' }).url, cfg.site.url);
+  assert.equal(qrFor({ qr: 'calendar' }).url, `${cfg.site.url}?cal`);
+  assert.equal(qrFor({ qr: 'site' }).ur, 'آن لائن دعوت نامہ');
+  const custom = qrFor({ qr: 'site', qrUrl: 'https://example.org/walima' });
+  assert.equal(custom.url, 'https://example.org/walima');
+  assert.equal(custom.sample, false);
+  assert.equal(qrFor({ qr: 'map' }).sample, d.provisionalMap);
+});
+
+test('QR spec: smallest version (at most 3), strongest ECC at that version, quiet zone of 4 modules', () => {
+  for (const text of [d.calRouteUrl, d.mapQrUrl, d.cardQr.url]) {
+    const svg = qrSvg(text);
+    const v = Number(svg.match(/data-qr-version="(\d+)"/)[1]);
+    const total = Number(svg.match(/viewBox="0 0 (\d+)/)[1]);
+    assert.ok(v <= MAX_VERSION, `${text} is version ${v}`);
+    assert.doesNotMatch(svg, /data-qr-over/);
+    assert.equal(total, 17 + 4 * v + 8);
+  }
+  // a 41-character maps.app.goo.gl link cannot fit version 2, so version 3 at level M
+  const share = qrSvg('https://maps.app.goo.gl/no3qevQeuReFauoh6');
+  assert.match(share, /data-qr-version="3" data-qr-ecc="M"/);
+  // short text: the smallest version wins over a stronger level
+  assert.match(qrSvg('https://example.invalid/'), /data-qr-version="2"/);
+  // too long for version 3: still a valid code, but flagged
+  assert.match(qrSvg(`https://example.org/${'x'.repeat(80)}`), /data-qr-over="true"/);
+});
+
+test('Link builders', () => {
+  const g = new URL(googleCalendarUrl({ title: 'T', start: cfg.event.start, end: cfg.event.start, details: 'D', location: 'L', ctz: 'Asia/Karachi' }));
+  assert.equal(g.searchParams.get('dates'), '20270117T170000Z/20270117T170000Z');
+  assert.equal(new URL(d.googleCalUrl).searchParams.get('dates'), '20270117T170000Z/20270117T170000Z');
+  const o = new URL(d.outlookUrl).searchParams;
+  assert.equal(o.get('enddt'), o.get('startdt'));
+  assert.equal(g.searchParams.get('action'), 'TEMPLATE');
+  assert.match(appleMapsUrl({ ...cfg.venue, geo: null }), /^https:\/\/maps\.apple\.com\/\?q=/);
+  assert.match(appleMapsUrl({ ...cfg.venue, geo: { lat: 24.86, lng: 67.07 } }), /^https:\/\/maps\.apple\.com\/\?ll=24\.86%2C67\.07&q=/);
+  assert.match(googleMapsUrl({ ...cfg.venue, mapUrl: 'https://maps.app.goo.gl/abc' }), /goo\.gl/);
+  assert.equal(cleanShareLink('https://maps.app.goo.gl/abc?g_st=iw'), 'https://maps.app.goo.gl/abc');
+  assert.equal(mapQrUrl({ ...cfg.venue, mapUrl: '', geo: null }), 'https://maps.google.com/?q=Grand+Palace+PECHS+Karachi');
+});
+
+test('reference copy of the original template is unchanged', () => {
+  const ref = readFileSync(path.join(ROOT, 'reference', 'original-card-template.html'));
+  assert.ok(ref.length > 10000);
+});

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host tools · Walima invitations</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0E3B2E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&amp;display=swap">
+<style>
+@layer reset, tokens, base, components;
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ul, figure { margin: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+}
+@layer tokens {
+  :root {
+    --emerald-900: #0E3B2E; --emerald-800: #134A39; --emerald-700: #1B5E47;
+    --gold-100: #F3E6C4; --gold-200: #E8D5A3; --gold-500: #C9A24A; --gold-600: #B5892E; --gold-text: #82631F;
+    --ink-900: #1F1A12; --ink-700: #3A2E15; --ink-500: #5B4D33; --line: #E3D3A8;
+    --ivory: #FFFDF8; --parchment: #F6F0E4; --sand: #EFE9DD; --warn: #7A1F2B;
+    --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-ur: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
+    --radius: .75rem;
+  }
+}
+@layer base {
+  body { font-family: var(--font-ui); background: var(--sand); color: var(--ink-900); line-height: 1.5; }
+  :focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; }
+  .sr-only { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  [hidden] { display: none !important; }
+  .ur, [dir="rtl"] { font-family: var(--font-ur); line-height: 2.1; }
+}
+@layer components {
+  .top { background: var(--emerald-900); color: var(--gold-100); padding: 1rem clamp(1rem, 4vw, 2rem); }
+  .top__inner { max-inline-size: 64rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+  .top h1 { font-size: 1.25rem; font-weight: 600; }
+  .top p { font-size: .9rem; color: var(--gold-200); }
+  main { max-inline-size: 64rem; margin-inline: auto; padding: 1.25rem clamp(.75rem, 4vw, 2rem) 4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .banner { display: flex; gap: .75rem; align-items: flex-start; padding: .85rem 1rem; border-radius: var(--radius); background: #FBEAEC; color: var(--warn); border: 1px solid #E9B8C0; font-size: .95rem; }
+  .banner strong { display: block; }
+  .panel { background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.5rem); box-shadow: 0 1px 2px rgb(31 26 18 / .05); }
+  .panel > h2 { font-size: 1.1rem; color: var(--emerald-900); margin-block-end: .25rem; }
+  .panel > .hint { color: var(--ink-500); font-size: .9rem; margin-block-end: 1rem; }
+  .grid { display: grid; gap: .9rem 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .field { display: grid; gap: .3rem; }
+  .field > span { font-size: .85rem; font-weight: 600; color: var(--ink-700); }
+  .field--wide { grid-column: 1 / -1; }
+  input[type="text"], input[type="tel"], select, textarea { inline-size: 100%; border: 1px solid #CDBB8E; border-radius: .5rem; background: #fff; padding: .55rem .7rem; min-block-size: 2.75rem; }
+  input[dir="auto"] { font-family: var(--font-ur), var(--font-ui); }
+  textarea { resize: vertical; min-block-size: 8rem; font-family: var(--font-ur), var(--font-ui); line-height: 2; }
+  .seg { display: inline-flex; border: 1px solid #CDBB8E; border-radius: .5rem; overflow: hidden; background: #fff; }
+  .seg label { display: inline-flex; align-items: center; padding: .45rem .9rem; cursor: pointer; min-block-size: 2.75rem; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label:has(input:checked) { background: var(--emerald-800); color: var(--gold-100); }
+  .seg label:has(input:focus-visible) { outline: 3px solid var(--gold-500); outline-offset: -3px; }
+  .out { margin-block-start: 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .linkbox { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; padding: .6rem .8rem; border-radius: .5rem; background: var(--parchment); border: 1px dashed var(--gold-500); }
+  .linkbox code { flex: 1 1 18rem; min-inline-size: 0; font-size: .85rem; overflow-wrap: anywhere; direction: ltr; }
+  .preview { white-space: pre-wrap; overflow-wrap: anywhere; padding: .9rem 1rem; border-radius: .5rem; background: #fff; border: 1px solid var(--line); font-size: .95rem; }
+  .preview[dir="rtl"] { font-size: 1rem; line-height: 2.2; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-block-size: 2.75rem; padding: .45rem 1rem; border-radius: 999px; border: 1px solid var(--emerald-800); background: #fff; color: var(--emerald-900); font-weight: 600; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: var(--parchment); }
+  .btn--primary { background: var(--emerald-800); color: var(--gold-100); }
+  .btn--primary:hover { background: var(--emerald-700); }
+  .btn--wa { background: #1F7A4C; border-color: #1F7A4C; color: #fff; }
+  .btn--wa:hover { background: #176A40; }
+  .btn--small { min-block-size: 2.25rem; padding: .25rem .75rem; font-size: .85rem; }
+  .btn--quiet { border-color: transparent; color: var(--warn); }
+  details.templates { border-block-start: 1px solid var(--line); padding-block-start: .75rem; }
+  details.templates summary { cursor: pointer; font-weight: 600; color: var(--emerald-900); }
+  .tokens { font-size: .85rem; color: var(--ink-500); margin-block: .5rem; }
+  .tokens code { background: var(--parchment); padding: 0 .3rem; border-radius: .25rem; }
+  .table-wrap { overflow-x: auto; margin-block-start: 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+  table { inline-size: 100%; border-collapse: collapse; background: #fff; font-size: .9rem; }
+  th, td { padding: .5rem .65rem; border-block-end: 1px solid var(--line); text-align: start; vertical-align: middle; }
+  th { background: var(--parchment); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-500); }
+  td.name { font-family: var(--font-ur), var(--font-ui); line-height: 2; min-inline-size: 10rem; }
+  td.acts { white-space: nowrap; }
+  td.acts .btn + .btn { margin-inline-start: .3rem; }
+  tr.is-sent td { background: #F2F7F3; }
+  tr.is-sent td.name { color: var(--ink-500); }
+  .sent-toggle { inline-size: 1.3rem; block-size: 1.3rem; accent-color: var(--emerald-800); }
+  .summary { margin-block-start: .75rem; color: var(--ink-500); font-size: .9rem; }
+  .bulk-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: 1rem; }
+  .err { color: var(--warn); font-size: .9rem; }
+  .toast { position: fixed; inset-inline: 0; inset-block-end: 1.25rem; margin-inline: auto; inline-size: max-content; max-inline-size: calc(100% - 2rem); padding: .6rem 1.1rem; border-radius: 999px; background: var(--ink-900); color: #fff; font-size: .9rem; opacity: 0; transform: translateY(.5rem); transition: opacity .2s, transform .2s; pointer-events: none; }
+  .toast.is-on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top__inner">
+    <h1>Host tools · walima invitations</h1>
+    <p>Private page: not linked from the invitation. Everything stays in this browser.</p>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="placeholder-banner" role="status" hidden>
+    <span aria-hidden="true">⚠</span>
+    <p><strong>The site address is not final yet.</strong> Links below point to a placeholder and will not open for guests. Set <code>site.url</code> in <code>event.config.json</code>, run <code>npm run sync</code>, deploy, and then send.</p>
+  </div>
+
+  <!-- single invite -->
+  <section class="panel" aria-labelledby="single-h">
+    <h2 id="single-h">Single invite</h2>
+    <p class="hint">Type the guest's name as it should appear on the envelope and card; the salutation is added for you (a leading محترم / Mr in the name is used as the salutation). Leave the name empty for a general link.</p>
+    <div class="grid">
+      <label class="field field--wide"><span>Guest name</span><input type="text" id="s-name" dir="auto" autocomplete="off" maxlength="60" placeholder="ناصر صاحب و اہلِ خانہ"></label>
+      <label class="field"><span>Salutation</span>
+        <select id="s-sal">
+          <option value="x">محترم / محترمہ · either</option>
+          <option value="m">محترم · Mr</option>
+          <option value="f">محترمہ · Mrs</option>
+          <option value="mm">محترم و محترمہ · family</option>
+        </select>
+      </label>
+      <div class="field"><span id="s-lang-l">Invitation language</span>
+        <div class="seg" role="radiogroup" aria-labelledby="s-lang-l">
+          <label><input type="radio" name="s-lang" value="ur" checked>اردو</label>
+          <label><input type="radio" name="s-lang" value="en">English</label>
+        </div>
+      </div>
+      <label class="field"><span>WhatsApp number (optional)</span><input type="tel" id="s-phone" inputmode="tel" autocomplete="off" placeholder="0300 1234567"></label>
+    </div>
+
+    <div class="out">
+      <div class="linkbox"><code id="s-link"></code><button type="button" class="btn btn--small" id="s-copy-link">Copy link</button></div>
+      <p class="preview" id="s-preview" aria-live="polite"></p>
+      <div class="actions">
+        <a class="btn btn--wa" id="s-wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+        <button type="button" class="btn btn--primary" id="s-copy-msg">Copy message</button>
+        <a class="btn" id="s-open" href="./" target="_blank" rel="noopener">Preview invitation</a>
+        <a class="btn" id="s-card" href="card.html" target="_blank" rel="noopener">Print card</a>
+      </div>
+      <p class="err" id="s-phone-err" hidden>That number doesn't look complete: WhatsApp will ask you to pick a contact instead.</p>
+    </div>
+
+    <details class="templates">
+      <summary>Edit message templates</summary>
+      <p class="tokens">Placeholders: <code>{salute}</code> <code>{name}</code> <code>{names}</code> <code>{date}</code> <code>{time}</code> <code>{venue}</code> <code>{link}</code>. Saved in this browser.</p>
+      <div class="grid">
+        <label class="field field--wide"><span>Urdu message</span><textarea id="tpl-ur" dir="rtl" rows="7"></textarea></label>
+        <label class="field field--wide"><span>English message</span><textarea id="tpl-en" dir="ltr" rows="7"></textarea></label>
+      </div>
+      <div class="actions"><button type="button" class="btn btn--small btn--quiet" id="tpl-reset">Reset templates</button></div>
+    </details>
+  </section>
+
+  <!-- bulk -->
+  <section class="panel" aria-labelledby="bulk-h">
+    <h2 id="bulk-h">Many guests</h2>
+    <p class="hint">One guest per line: <code>name | phone | salutation | language</code>. Only the name is required; salutation is m, f, mm or x (or محترم / محترمہ / محترم و محترمہ); language is ur or en. You can paste straight from a spreadsheet (tab-separated).</p>
+    <label class="field field--wide"><span class="sr-only">Guest list</span><textarea id="b-input" dir="auto" rows="8" placeholder="ناصر صاحب و اہلِ خانہ | 0300 1234567 | mm&#10;محترمہ شاہدہ بیگم | | f&#10;Mr Ahmed Khan | +44 7700 900123 | m | en"></textarea></label>
+    <div class="bulk-bar">
+      <button type="button" class="btn btn--primary" id="b-make">Make links</button>
+      <button type="button" class="btn" id="b-print" disabled>Print all cards</button>
+      <button type="button" class="btn" id="b-csv" disabled>Export list (CSV)</button>
+      <button type="button" class="btn btn--quiet" id="b-clear">Clear all</button>
+    </div>
+    <div class="table-wrap" id="b-wrap" hidden>
+      <table>
+        <caption class="sr-only">Guests and their invitation links</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Guest</th><th scope="col">Phone</th><th scope="col">Send</th><th scope="col">Sent</th></tr></thead>
+        <tbody id="b-rows"></tbody>
+      </table>
+    </div>
+    <p class="summary" id="b-summary" aria-live="polite"></p>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="event-data">{"start":"2027-01-17T22:00:00+05:00","meal":"2027-01-17T22:30:00+05:00","tz":"Asia/Karachi","title":"Walima: Huzaifa & Anabia","ics":"walima-huzaifa-anabia.ics","siteUrl":"https://example.invalid/","links":{"google":"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima%3A+Huzaifa+%26+Anabia&dates=20270117T170000Z%2F20270117T170000Z&details=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+pm%2C+dinner+10%3A30+pm+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fexample.invalid%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&ctz=Asia%2FKarachi","outlook":"https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+pm%2C+dinner+10%3A30+pm+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fexample.invalid%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","office":"https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+pm%2C+dinner+10%3A30+pm+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fexample.invalid%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","map":"https://maps.app.goo.gl/no3qevQeuReFauoh6","directions":"https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295","apple":"https://maps.apple.com/?ll=24.8621536%2C67.0676295&q=Grand+Palace"},"names":{"ur":"حذیفہ و انابیہ","en":"Huzaifa & Anabia"},"full":{"ur":"حذیفہ فرخ و انابیہ سلمان","en":"Huzaifa Farrukh & Anabia Salman"},"date":{"ur":"۱۷ جنوری ۲۰۲۷ء بروز اتوار","en":"Sunday, 17 January 2027"},"venue":{"ur":"گرینڈ پیلس، شاہراہِ فیصل، کراچی","en":"Grand Palace, Shahrah-e-Faisal, Karachi"},"times":{"ur":"اجتماع ۱۰:۰۰ شب، عشائیہ ۱۰:۳۰ شب","en":"Gathering 10:00 pm, dinner 10:30 pm"},"contact":null,"rsvp":false,"cardQr":{"kind":"map","sample":false}}</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const data = JSON.parse($('#event-data').textContent || '{}');
+  const SITE = data.siteUrl || `${location.origin}${location.pathname.replace(/[^/]*$/, '')}`;
+  const placeholder = /example\.invalid/.test(SITE);
+  $('#placeholder-banner').hidden = !placeholder;
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(`walima.host.${k}`); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(`walima.host.${k}`, JSON.stringify(v)); } catch { /* private mode */ } },
+    del(k) { try { localStorage.removeItem(`walima.host.${k}`); } catch { /* ignore */ } },
+  };
+
+  /* ---------- helpers ---------- */
+  function cleanName(raw) {
+    if (!raw) return '';
+    const s = String(raw).normalize('NFC').replace(/[\u0000-\u001F\u007F-\u009F‎‏‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim();
+    return [...s].slice(0, 60).join('');
+  }
+  const SALUTE = { m: 'محترم', f: 'محترمہ', mm: 'محترم و محترمہ', x: 'محترم / محترمہ' };
+  const SALUTE_EN = { m: 'Mr', f: 'Mrs', mm: '', x: '' };
+  function parseSal(raw) {
+    const v = (raw || '').trim().toLowerCase();
+    if (!v) return 'x';
+    if (SALUTE[v]) return v;
+    const ur = v.replace(/\s+/g, ' ');
+    if (ur === 'محترم و محترمہ' || ur === 'محترم و  محترمہ') return 'mm';
+    if (ur === 'محترمہ' || v === 'mrs' || v === 'ms' || v === 'miss') return 'f';
+    if (ur === 'محترم' || v === 'mr') return 'm';
+    return 'x';
+  }
+  /** A name typed with its salutation ("محترمہ شاہدہ بیگم", "Mr Ahmed") → the bare name and that salutation. */
+  const LEADING = [
+    [/^محترم\s*و\s*محترمہ\s+/, 'mm'], [/^محترمہ\s+/, 'f'], [/^محترم\s+/, 'm'],
+    [/^(mr\.?\s*(&|and)\s*mrs\.?)\s+/i, 'mm'], [/^(mrs|ms|miss)\.?\s+/i, 'f'], [/^mr\.?\s+/i, 'm'],
+  ];
+  function splitSalutation(name) {
+    for (const [re, sal] of LEADING) if (re.test(name)) return { name: name.replace(re, '').trim(), sal };
+    return { name, sal: null };
+  }
+  /** name + salutation from the inputs: an explicit choice wins over one found in the name. */
+  function guestFrom(rawName, rawSal, explicit) {
+    const split = splitSalutation(cleanName(rawName));
+    const sal = explicit ? rawSal : (split.sal || rawSal);
+    return { name: split.name, sal };
+  }
+  const parseLang = (raw) => (/^(en|eng|english|انگریزی)$/i.test((raw || '').trim()) ? 'en' : 'ur');
+
+  /** WhatsApp wants digits with the country code; local Pakistani numbers are converted. */
+  function waNumber(raw) {
+    let d = String(raw || '').replace(/\D/g, '');
+    if (!d) return '';
+    if (d.startsWith('00')) d = d.slice(2);
+    else if (d.length === 11 && d.startsWith('03')) d = `92${d.slice(1)}`;
+    else if (d.length === 10 && d.startsWith('3')) d = `92${d}`;
+    return d.length >= 10 && d.length <= 15 ? d : '';
+  }
+
+  function guestLink(g) {
+    const p = new URLSearchParams();
+    if (g.name) p.set('to', g.name);
+    if (g.name && g.sal !== 'x') p.set('s', g.sal);
+    if (g.lang === 'en') p.set('lang', 'en');
+    const qs = p.toString();
+    return qs ? `${SITE}?${qs}` : SITE;
+  }
+  const localLink = (g) => guestLink(g).replace(SITE, './');
+  function cardLink(g) {
+    const p = new URLSearchParams();
+    if (g.name) p.set('to', g.name);
+    p.set('s', g.sal);
+    return `card.html?${p}`;
+  }
+
+  /* ---------- message templates ---------- */
+  const DEFAULT_TPL = {
+    ur: 'السلام علیکم {salute} {name}،\n\n{names} کی تقریبِ ولیمہ میں آپ کو دعوت دی جاتی ہے۔\n{date}\n{time}\n{venue}\n\nدعوت نامہ: {link}\n\nآپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت ہوں گی۔',
+    en: 'Assalamu alaikum {salute} {name},\n\nYou are warmly invited to the walima of {names}.\n{date}\n{time}\n{venue}\n\nYour invitation: {link}\n\nYour presence and prayers would mean a great deal to us.',
+  };
+  const tplUr = $('#tpl-ur'), tplEn = $('#tpl-en');
+  tplUr.value = store.get('tpl.ur', DEFAULT_TPL.ur);
+  tplEn.value = store.get('tpl.en', DEFAULT_TPL.en);
+  function message(g) {
+    const lang = g.lang === 'en' ? 'en' : 'ur';
+    const tpl = lang === 'en' ? tplEn.value : tplUr.value;
+    const salute = lang === 'en' ? (g.name ? SALUTE_EN[g.sal] : '') : (g.name ? SALUTE[g.sal] : '');
+    const vals = {
+      salute, name: g.name || '',
+      names: data.full?.[lang] || '', date: data.date?.[lang] || '', time: data.times?.[lang] || '', venue: data.venue?.[lang] || '',
+      link: guestLink(g),
+    };
+    return tpl.replace(/\{(\w+)\}/g, (m, k) => (k in vals ? vals[k] : m))
+      // tidy what an empty name/salutation leaves behind: "السلام علیکم  ،" -> "السلام علیکم،"
+      .replace(/[ \t]+([،,])/g, '$1').replace(/[ \t]{2,}/g, ' ').replace(/ +\n/g, '\n');
+  }
+  function waLink(g) {
+    const n = waNumber(g.phone);
+    return `https://wa.me/${n}?text=${encodeURIComponent(message(g))}`;
+  }
+
+  /* ---------- toast & clipboard ---------- */
+  let toastTimer;
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg; el.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('is-on'), 2200);
+  }
+  async function copy(text, what) {
+    try { await navigator.clipboard.writeText(text); toast(`${what} copied`); }
+    catch {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.append(ta); ta.select();
+      try { document.execCommand('copy'); toast(`${what} copied`); } catch { toast('Copy failed: select and copy by hand'); }
+      ta.remove();
+    }
+  }
+
+  /* ---------- single invite ---------- */
+  let salTouched = false;
+  $('#s-sal').addEventListener('change', () => { salTouched = true; });
+  const single = () => ({
+    ...guestFrom($('#s-name').value, $('#s-sal').value, salTouched),
+    lang: document.querySelector('input[name="s-lang"]:checked').value,
+    phone: $('#s-phone').value,
+  });
+  function renderSingle() {
+    const g = single();
+    $('#s-link').textContent = guestLink(g);
+    const msg = message(g);
+    const pv = $('#s-preview');
+    pv.textContent = msg;
+    pv.dir = g.lang === 'en' ? 'ltr' : 'rtl';
+    pv.lang = g.lang;
+    $('#s-wa').href = waLink(g);
+    $('#s-open').href = localLink(g);
+    $('#s-card').href = cardLink(g);
+    $('#s-phone-err').hidden = !g.phone.trim() || !!waNumber(g.phone);
+  }
+  ['#s-name', '#s-sal', '#s-phone'].forEach((s) => $(s).addEventListener('input', renderSingle));
+  document.querySelectorAll('input[name="s-lang"]').forEach((r) => r.addEventListener('change', renderSingle));
+  $('#s-copy-link').addEventListener('click', () => copy(guestLink(single()), 'Link'));
+  $('#s-copy-msg').addEventListener('click', () => copy(message(single()), 'Message'));
+  [tplUr, tplEn].forEach((ta) => ta.addEventListener('input', () => {
+    store.set(ta === tplUr ? 'tpl.ur' : 'tpl.en', ta.value);
+    renderSingle(); renderBulk();
+  }));
+  $('#tpl-reset').addEventListener('click', () => {
+    tplUr.value = DEFAULT_TPL.ur; tplEn.value = DEFAULT_TPL.en;
+    store.del('tpl.ur'); store.del('tpl.en');
+    renderSingle(); renderBulk(); toast('Templates reset');
+  });
+
+  /* ---------- bulk ---------- */
+  const input = $('#b-input');
+  input.value = store.get('bulk', '');
+  let guests = [];
+  let sent = store.get('sent', {});
+  const keyOf = (g) => `${g.name}|${waNumber(g.phone)}`;
+
+  function parseBulk(text) {
+    return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
+      // split on single separators so empty columns (two tabs in a row) keep their place
+      const parts = (line.includes('|') ? line.split('|') : line.split('\t')).map((p) => p.trim());
+      const g = guestFrom(parts[0], parseSal(parts[2]), !!(parts[2] || '').trim());
+      return { ...g, phone: (parts[1] || '').trim(), lang: parseLang(parts[3]) };
+    }).filter((g) => g.name).slice(0, 500);
+  }
+  function renderBulk() {
+    const body = $('#b-rows');
+    body.textContent = '';
+    guests.forEach((g, i) => {
+      const tr = document.createElement('tr');
+      const isSent = !!sent[keyOf(g)];
+      tr.classList.toggle('is-sent', isSent);
+      const td = (cls) => { const c = document.createElement('td'); if (cls) c.className = cls; tr.append(c); return c; };
+      td().textContent = String(i + 1);
+      const name = td('name'); name.dir = 'auto';
+      name.textContent = `${g.lang === 'en' ? (SALUTE_EN[g.sal] ? `${SALUTE_EN[g.sal]} ` : '') : `${SALUTE[g.sal]} `}${g.name}`;
+      const ph = td(); ph.textContent = g.phone ? (waNumber(g.phone) ? `+${waNumber(g.phone)}` : `${g.phone} (?)`) : '—';
+      const acts = td('acts');
+      const wa = document.createElement('a');
+      wa.className = 'btn btn--wa btn--small'; wa.href = waLink(g); wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'WhatsApp';
+      wa.setAttribute('aria-label', `WhatsApp ${g.name}`);
+      wa.addEventListener('click', () => { sent[keyOf(g)] = Date.now(); store.set('sent', sent); renderBulk(); });
+      const cp = document.createElement('button');
+      cp.type = 'button'; cp.className = 'btn btn--small'; cp.textContent = 'Copy';
+      cp.setAttribute('aria-label', `Copy message for ${g.name}`);
+      cp.addEventListener('click', () => copy(message(g), 'Message'));
+      const pv = document.createElement('a');
+      pv.className = 'btn btn--small'; pv.href = localLink(g); pv.target = '_blank'; pv.rel = 'noopener'; pv.textContent = 'Preview';
+      pv.setAttribute('aria-label', `Preview invitation for ${g.name}`);
+      acts.append(wa, cp, pv);
+      const sentTd = td();
+      const box = document.createElement('input');
+      box.type = 'checkbox'; box.className = 'sent-toggle'; box.checked = isSent;
+      box.setAttribute('aria-label', `Sent to ${g.name}`);
+      box.addEventListener('change', () => {
+        if (box.checked) sent[keyOf(g)] = Date.now(); else delete sent[keyOf(g)];
+        store.set('sent', sent); renderBulk();
+      });
+      sentTd.append(box);
+      body.append(tr);
+    });
+    const done = guests.filter((g) => sent[keyOf(g)]).length;
+    $('#b-wrap').hidden = !guests.length;
+    $('#b-print').disabled = $('#b-csv').disabled = !guests.length;
+    $('#b-summary').textContent = guests.length ? `${guests.length} guests · ${done} sent · ${guests.length - done} to go` : '';
+  }
+  function makeLinks() {
+    store.set('bulk', input.value);
+    guests = parseBulk(input.value);
+    renderBulk();
+    if (!guests.length) $('#b-summary').textContent = 'No names found: write one guest per line.';
+  }
+  $('#b-make').addEventListener('click', makeLinks);
+  input.addEventListener('input', () => store.set('bulk', input.value));
+
+  $('#b-print').addEventListener('click', () => {
+    // localStorage, not sessionStorage: a window opened with noopener does not inherit session storage
+    try { localStorage.setItem('walima.batch', JSON.stringify(guests.map((g) => ({ name: g.name, s: g.sal })))); }
+    catch { toast('Could not hand the list to the card page'); return; }
+    window.open('card.html?batch=1', '_blank', 'noopener');
+  });
+
+  function csvCell(v) {
+    let s = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; // keep spreadsheets from running it as a formula
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+  $('#b-csv').addEventListener('click', () => {
+    // the phone as typed, plus a WhatsApp link (a bare "+92…" would be read as a formula or a number)
+    const rows = [['Name', 'Salutation', 'Language', 'Phone', 'WhatsApp', 'Link', 'Sent']];
+    guests.forEach((g) => rows.push([g.name, SALUTE[g.sal], g.lang, g.phone, waNumber(g.phone) ? `https://wa.me/${waNumber(g.phone)}` : '', guestLink(g), sent[keyOf(g)] ? 'yes' : '']));
+    const csv = `﻿${rows.map((r) => r.map(csvCell).join(',')).join('\r\n')}\r\n`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'walima-guests.csv';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  $('#b-clear').addEventListener('click', () => {
+    if (!confirm('Clear the guest list and all "sent" ticks saved in this browser?')) return;
+    input.value = ''; guests = []; sent = {};
+    store.del('bulk'); store.del('sent');
+    renderBulk();
+  });
+
+  renderSingle();
+  if (input.value.trim()) makeLinks();
+  window.WalimaHost = { waNumber, parseBulk, guestLink, message, csvCell };
+})();
+</script>
+</body>
+</html>

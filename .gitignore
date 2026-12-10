@@ -1,0 +1,27 @@
+# dependencies and local tooling
+node_modules/
+.venv/
+.vercel/
+
+# generated: screenshots, test results, PDFs, font cache
+artifacts/
+tests/.font-cache/
+test-results/
+playwright-report/
+
+# private source documents (kept on this computer only)
+#   - the scanned draft and WhatsApp photo of the invitation
+#   - the design reference card belongs to another family: never commit it
+Scanned-Invitation.pdf
+WhatsApp Image *.jpeg
+design-reference-ONLY-*
+reference/finalized-draft-*
+
+# editor / OS / misc
+.claude/settings.local.json
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

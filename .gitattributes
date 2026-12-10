@@ -1,0 +1,16 @@
+# Text files are stored with LF line endings.
+* text=auto eol=lf
+
+# Calendar files must keep CRLF line endings (RFC 5545): store them byte for byte.
+*.ics -text
+
+# The untouched copy of the original card template stays byte for byte too.
+reference/original-card-template.html -text
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+*.woff2 binary

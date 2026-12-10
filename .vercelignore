@@ -1,0 +1,14 @@
+# Only site/ is published (vercel.json → outputDirectory). Keep everything else,
+# especially the private scans and photos, out of CLI uploads.
+node_modules
+.venv
+artifacts
+tests
+plans
+reference
+tools
+*.pdf
+*.jpeg
+*.jpg
+!site/**
+Walima Invitation Card.html

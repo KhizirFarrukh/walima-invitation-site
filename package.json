@@ -1,0 +1,35 @@
+{
+  "name": "walima-invitation-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static walima invitation site with a printable invitation card.",
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "serve:lan": "node tools/serve.mjs --lan",
+    "sync": "node tools/sync.mjs",
+    "sync:check": "node tools/sync.mjs --check",
+    "images": "node tools/make-images.mjs",
+    "test": "playwright test",
+    "test:quick": "playwright test --project=android-chrome --project=desktop-chrome --grep-invert @slow",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "validate": "html-validate site/*.html",
+    "pdf": "node tools/print-pdf.mjs",
+    "shots": "node tools/shots.mjs",
+    "check": "npm run sync:check && npm run test:unit && npm run validate && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "ajv": "^8.20.0",
+    "html-validate": "^11.28.0",
+    "ical.js": "^2.2.1",
+    "jsqr": "^1.4.0",
+    "parse5": "^8.1.1",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6"
+  }
+}

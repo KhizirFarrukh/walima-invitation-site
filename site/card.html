@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" data-paper="square">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوت نامہ · حذیفہ و انابیہ</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0E3B2E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Gulzar&amp;family=Noto+Nastaliq+Urdu:wght@400;600;700&amp;display=swap">
+<style id="page-size">@page { size: 203.2mm 203.2mm; margin: 0; }</style>
+<style>
+@layer reset, tokens, base, toolbar, card, print;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  svg { display: block; }
+  button, select { font: inherit; color: inherit; }
+}
+
+@layer tokens {
+  :root {
+    --emerald-950: #0A2A21; --emerald-900: #0E3B2E; --emerald-800: #134A39; --emerald-700: #1B5E47;
+    --gold-100: #F3E6C4; --gold-200: #E8D5A3; --gold-300: #DCC082; --gold-500: #C9A24A; --gold-600: #B5892E;
+    --gold-text: #82631F; --gold-ink: #9A7426; --wax: #7A1F2B;
+    --ivory: #FFFDF8; --parchment: #F6F0E4; --sand: #EFE9DD;
+    --ink-900: #1F1A12; --ink-700: #3A2E15; --ink-500: #5B4D33; --line: #E3D3A8;
+    --font-ur: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Gulzar', serif;
+    --font-ur-display: 'Gulzar', 'Noto Nastaliq Urdu', serif;
+    --font-naskh: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+    --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --foil: linear-gradient(180deg, #E4C77F 0%, #C9A24A 34%, #93702A 60%, #C49A45 82%, #E2C27A 100%);
+  }
+}
+
+@layer base {
+  html { background: var(--sand); }
+  body { font-family: var(--font-ui); color: var(--ink-900); min-height: 100vh; }
+  [hidden] { display: none !important; }
+  .sr-only { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; }
+}
+
+@layer toolbar {
+  .sprite { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+  .toolbar { position: sticky; inset-block-start: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding: .7rem 1rem; background: var(--emerald-900); color: var(--gold-100); box-shadow: 0 2px 12px rgb(0 0 0 / .15); }
+  .toolbar__group { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  .tb-btn { display: inline-flex; align-items: center; gap: .45rem; min-block-size: 2.5rem; padding: .3rem 1rem; border-radius: 999px; border: 1px solid rgb(232 213 163 / .4); background: rgb(255 253 248 / .08); color: var(--gold-100); text-decoration: none; font-size: .95rem; font-weight: 600; cursor: pointer; }
+  .tb-btn:hover { background: rgb(255 253 248 / .16); }
+  .tb-btn--primary { background: var(--gold-500); color: var(--ink-900); border-color: var(--gold-500); }
+  .tb-btn--primary:hover { background: var(--gold-300); }
+  .tb-btn[aria-pressed="true"] { background: var(--gold-100); color: var(--ink-900); }
+  .tb-btn svg { inline-size: 1.15em; block-size: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tb-label { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; }
+  .tb-select { min-block-size: 2.5rem; border-radius: 999px; border: 1px solid rgb(232 213 163 / .4); background: var(--emerald-800); color: var(--gold-100); padding: .2rem .8rem; }
+  :lang(ur) .tb-btn, :lang(ur) .tb-label { font-family: var(--font-ur); line-height: 1.8; padding-block-end: .45rem; }
+  .edit-hint { inline-size: 100%; font-size: .85rem; color: var(--gold-200); }
+  .qr-note { inline-size: 100%; font-size: .85rem; color: var(--ink-900); background: var(--gold-200); border-radius: .5rem; padding: .25rem .8rem .45rem; }
+  :lang(ur) .qr-note { font-family: var(--font-ur); line-height: 2.1; }
+  .qr-note code { font-family: ui-monospace, Consolas, monospace; font-size: .85em; direction: ltr; unicode-bidi: isolate; }
+  :lang(ur) .edit-hint { font-family: var(--font-ur); line-height: 2; }
+  .stage { padding: clamp(.75rem, 3vw, 2.5rem) clamp(.5rem, 3vw, 2rem) 3rem; display: grid; justify-items: center; gap: 2rem; }
+}
+
+@layer card {
+  /* Square artboard (1:1, like a classic Pakistani invitation card).
+     1u = 1% of the card width: 2.03 mm on the 8-inch print size. */
+  .sheet { position: relative; inline-size: min(100%, 203.2mm); container-type: inline-size; }
+  .card {
+    --u: 1cqi;
+    /* type scale, sizes on the 8-inch card:
+       xs 8.6pt · s 10.4pt · m 12.1pt · l 14.7pt · xl 18.4pt · venue 20.7pt · display 32pt */
+    --fs-xs: calc(var(--u) * 1.5); --fs-s: calc(var(--u) * 1.8); --fs-m: calc(var(--u) * 2.1);
+    --fs-l: calc(var(--u) * 2.55); --fs-xl: calc(var(--u) * 3.2); --fs-venue: calc(var(--u) * 3.6); --fs-display: calc(var(--u) * 5.6);
+    position: relative; inline-size: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+    background: var(--ivory); color: var(--ink-900);
+    box-shadow: 0 1px 2px rgb(31 26 18 / .08), 0 18px 50px rgb(31 26 18 / .18);
+    font-family: var(--font-ur); font-size: var(--fs-m); line-height: 2;
+    direction: rtl; text-align: center;
+  }
+  .no-cq .card { --u: calc(var(--card-w, 768px) / 100); }
+
+  /* frame: gold rule + inner hairline, rosettes at the corners, vines in the top corners */
+  .frame { position: absolute; inset: calc(var(--u) * 2); border: calc(var(--u) * .38) solid var(--gold-500); pointer-events: none; }
+  .frame::after { content: ""; position: absolute; inset: calc(var(--u) * .75); border: max(.5px, calc(var(--u) * .1)) solid var(--gold-300); }
+  .corner { position: absolute; inline-size: calc(var(--u) * 4); block-size: calc(var(--u) * 4); color: var(--gold-600); background: var(--ivory); border-radius: 50%; padding: calc(var(--u) * .4); }
+  .corner--tl { inset-block-start: calc(var(--u) * -2.2); inset-inline-start: calc(var(--u) * -2.2); }
+  .corner--tr { inset-block-start: calc(var(--u) * -2.2); inset-inline-end: calc(var(--u) * -2.2); }
+  .corner--bl { inset-block-end: calc(var(--u) * -2.2); inset-inline-start: calc(var(--u) * -2.2); }
+  .corner--br { inset-block-end: calc(var(--u) * -2.2); inset-inline-end: calc(var(--u) * -2.2); }
+  .vine { position: absolute; inline-size: calc(var(--u) * 9.5); aspect-ratio: 240 / 520; pointer-events: none; opacity: .85; }
+  .vine--a { inset-block-start: calc(var(--u) * 3.2); inset-inline-start: calc(var(--u) * 3.2); }
+  .vine--b { inset-block-start: calc(var(--u) * 3.2); inset-inline-end: calc(var(--u) * 3.2); transform: scaleX(-1); }
+
+  .content { position: absolute; inset: calc(var(--u) * 4.2) calc(var(--u) * 6) calc(var(--u) * 3.6); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .grp { display: flex; flex-direction: column; align-items: center; inline-size: 100%; }
+  [contenteditable="true"] { outline: 1px dashed rgb(201 162 74 / .6); outline-offset: 2px; border-radius: 2px; }
+  [contenteditable="true"]:focus { outline: 2px solid var(--gold-500); background: rgb(243 230 196 / .35); }
+
+  /* header */
+  .bismi { font-family: var(--font-ur-display); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.65; }
+  .salute { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * 1.4); inline-size: 100%; font-size: var(--fs-m); line-height: 1.9; margin-block-start: calc(var(--u) * -.6); }
+  .salute__blank { flex: 0 1 calc(var(--u) * 32); min-inline-size: calc(var(--u) * 16); min-block-size: 1.3em; border-block-end: max(1px, calc(var(--u) * .14)) solid var(--ink-700); text-align: center; font-weight: 700; font-size: 1.05em; line-height: 2.2; color: var(--ink-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: flex-end; margin-block-end: .35em; }
+  .salute__blank.has-name { border-block-end-style: dotted; padding-inline: .3em; }
+  /* calligraphic title: small – large – small, stepping down like a hand-lettered heading */
+  .title { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * .5); color: var(--emerald-900); font-weight: 400; margin-block: calc(var(--u) * -.2) calc(var(--u) * -1.5); }
+  .title span { font-family: var(--font-ur-display); }
+  .title__a { font-size: var(--fs-xl); line-height: 1.5; align-self: flex-start; margin-block-start: calc(var(--u) * .3); }
+  .title__b { font-size: calc(var(--fs-display) * 1.15); line-height: 1.55; }
+  .title__c { font-size: var(--fs-xl); line-height: 1.6; align-self: flex-end; }
+  .lead { font-size: var(--fs-l); color: var(--gold-text); font-weight: 600; line-height: 1.75; }
+
+  /* couple */
+  .person { display: grid; justify-items: center; }
+  .person__name { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * 1.2); }
+  .person__hon { font-size: var(--fs-m); color: var(--ink-700); font-family: var(--font-ur); }
+  .gold { font-family: var(--font-naskh); font-weight: 700; font-size: var(--fs-display); line-height: 1.35; color: var(--gold-ink);
+    background: var(--foil); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-inline: .1em; }
+  .lineage { font-size: var(--fs-s); color: var(--ink-700); margin-block-start: calc(var(--u) * -.8); line-height: 1.75; }
+  .with { font-family: var(--font-naskh); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.45; margin-block: calc(var(--u) * .1) calc(var(--u) * -.5); }
+
+  .para { font-size: var(--fs-m); font-weight: 600; line-height: 1.8; max-inline-size: calc(var(--u) * 84); }
+
+  /* lower band: hosts ‖ programme */
+  .lower { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.12fr); column-gap: calc(var(--u) * 1.5); align-items: center; inline-size: 100%; }
+  .rule2 { align-self: stretch; inline-size: calc(var(--u) * .9); border-inline: max(1px, calc(var(--u) * .2)) solid var(--ink-900); margin-block: calc(var(--u) * 1.2); }
+  .hosts { text-align: start; justify-self: stretch; }
+  .hosts__group + .hosts__group { margin-block-start: calc(var(--u) * .5); }
+  .hosts__title { font-size: var(--fs-s); font-weight: 600; color: var(--gold-text); line-height: 1.9; }
+  .hosts li { font-size: var(--fs-m); font-weight: 600; line-height: 1.85; white-space: nowrap; }
+  .prog { display: grid; justify-items: center; }
+  .prog__head { font-family: var(--font-ur-display); font-weight: 400; font-size: var(--fs-xl); line-height: 1.65; color: var(--emerald-900); white-space: nowrap; }
+  .prog__aud { font-size: var(--fs-s); color: var(--ink-700); line-height: 1.8; margin-block-start: calc(var(--u) * -.6); }
+  .prog__date { display: flex; align-items: flex-end; gap: calc(var(--u) * .8); font-size: var(--fs-l); font-weight: 700; line-height: 2; white-space: nowrap; }
+  .sanah { position: relative; display: inline-grid; justify-items: center; font-size: .62em; line-height: 1; padding-block-end: .55em; margin-inline: .1em; }
+  .sanah__y { font-weight: 700; transform: translateY(-.1em); }
+  .sanah svg { position: absolute; inset-inline: -.35em; inset-block-end: .05em; inline-size: calc(100% + .7em); block-size: .75em; color: var(--ink-900); overflow: visible; }
+  .times { display: grid; margin-block-start: calc(var(--u) * -.3); }
+  .times__row { display: grid; grid-template-columns: auto calc(var(--u) * 7) auto; align-items: center; column-gap: calc(var(--u) * .9); font-size: var(--fs-m); line-height: 1.95; white-space: nowrap; }
+  .times__label { text-align: start; min-inline-size: calc(var(--u) * 6.5); }
+  .times__rule { block-size: 0; border-block-start: max(1px, calc(var(--u) * .14)) solid var(--ink-900); }
+  .times__time { font-weight: 700; }
+  .venue { display: grid; justify-items: center; margin-block-start: calc(var(--u) * -.2); }
+  .venue__name { font-family: var(--font-ur-display); font-size: var(--fs-venue); line-height: 1.6; color: var(--ink-900); }
+  .venue__addr { font-size: var(--fs-m); font-weight: 700; line-height: 1.8; margin-block-start: calc(var(--u) * -.6); }
+  /* QR: a small extra tucked into the bottom corner, outside the reading flow */
+  .qr { position: absolute; inset-inline-end: calc(var(--u) * 4.3); inset-block-end: calc(var(--u) * 3.9); display: grid; justify-items: center; margin: 0; }
+  .qr__code { inline-size: calc(var(--u) * 8.4); aspect-ratio: 1; }
+  .qr__code svg { display: block; inline-size: 100%; block-size: 100%; }
+  .qr__cap { font-size: var(--fs-xs); line-height: 1.6; color: var(--ink-500); white-space: nowrap; margin-block-start: calc(var(--u) * -.2); }
+
+  .notes { display: grid; justify-items: center; padding-block-start: calc(var(--u) * .3); border-block-start: max(.5px, calc(var(--u) * .1)) solid var(--line); inline-size: 80%; }
+  .notes p { font-size: var(--fs-s); color: var(--ink-700); line-height: 1.8; }
+
+  /* trim marks (shown only when printing a square card on A4/Letter) */
+  .trim { position: absolute; inset: -7mm; pointer-events: none; display: none; }
+  .trim i { position: absolute; inline-size: 7mm; block-size: 7mm; }
+  .trim i::before, .trim i::after { content: ""; position: absolute; background: #000; }
+  .trim i::before { inline-size: .2mm; block-size: 5.5mm; }
+  .trim i::after { inline-size: 5.5mm; block-size: .2mm; }
+  .trim .t1 { inset-block-start: 0; inset-inline-start: 0; } .t1::before { inset-block-start: 0; inset-inline-end: 0; } .t1::after { inset-block-end: 0; inset-inline-start: 0; }
+  .trim .t2 { inset-block-start: 0; inset-inline-end: 0; } .t2::before { inset-block-start: 0; inset-inline-start: 0; } .t2::after { inset-block-end: 0; inset-inline-end: 0; }
+  .trim .t3 { inset-block-end: 0; inset-inline-start: 0; } .t3::before { inset-block-end: 0; inset-inline-end: 0; } .t3::after { inset-block-start: 0; inset-inline-start: 0; }
+  .trim .t4 { inset-block-end: 0; inset-inline-end: 0; } .t4::before { inset-block-end: 0; inset-inline-start: 0; } .t4::after { inset-block-start: 0; inset-inline-end: 0; }
+
+  /* card stack (batch mode) */
+  .card-label { font: .85rem var(--font-ui); color: var(--ink-500); text-align: center; margin-block-end: .4rem; direction: ltr; }
+}
+
+@layer print {
+  @media print {
+    /* no screen min-height in print (100vh would add a page), and the sheet's top margin stays inside .stage */
+    html, body { background: #fff !important; margin: 0; min-block-size: 0 !important; }
+    .toolbar, .card-label, .screen-only { display: none !important; }
+    .stage { display: flow-root; padding: 0; }
+    .sheet { inline-size: 203.2mm; margin: 0 auto; break-after: page; page-break-after: always; }
+    .sheet:last-child { break-after: auto; page-break-after: auto; }
+    html[data-paper="a4"] .sheet, html[data-paper="letter"] .sheet { inline-size: 190mm; }
+    html[data-paper="a4"] .sheet { margin-block-start: 53.5mm; }
+    html[data-paper="letter"] .sheet { margin-block-start: 44.7mm; }
+    html[data-paper="a4"] .trim, html[data-paper="letter"] .trim { display: block; }
+    .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+    [contenteditable] { outline: none !important; background: none !important; }
+    *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    /* gradient text is unreliable in some print engines: print solid gold ink */
+    .gold { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--gold-ink) !important; }
+  }
+}
+</style>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="lf"><path d="M0,0 C6,-9 20,-10 30,0 C20,10 6,9 0,0Z" fill="#f6ead0" stroke="#b5892e" stroke-width="1.3"/><path d="M3,0 L26,0" stroke="#b5892e" stroke-width=".8"/></g>
+    <g id="bud"><circle r="6" fill="#f6ead0" stroke="#b5892e" stroke-width="1.3"/><path d="M-6,0 C-4,-10 4,-10 6,0 M0,-6 L0,6" fill="none" stroke="#b5892e" stroke-width=".9"/></g>
+    <symbol id="vine" viewBox="0 0 240 520">
+      <g fill="none" stroke="#b5892e" stroke-linecap="round">
+        <path d="M235,5 C190,60 200,130 165,200 C135,260 150,330 120,400 C100,450 105,490 95,515" stroke-width="1.8"/>
+        <path d="M183,165 C160,150 130,165 100,145" stroke-width="1.3"/>
+        <path d="M150,250 C175,262 195,262 215,285" stroke-width="1.3"/>
+        <path d="M128,375 C105,370 85,380 65,365" stroke-width="1.3"/>
+      </g>
+      <use href="#lf" transform="translate(218,30) rotate(195)"/><use href="#lf" transform="translate(205,55) rotate(-20)"/>
+      <use href="#lf" transform="translate(198,85) rotate(200)"/><use href="#lf" transform="translate(197,105) rotate(-15)"/>
+      <use href="#lf" transform="translate(194,130) rotate(190)"/><use href="#lf" transform="translate(190,150) rotate(10)"/>
+      <use href="#lf" transform="translate(172,190) rotate(200)"/><use href="#lf" transform="translate(168,205) rotate(20)"/>
+      <use href="#lf" transform="translate(155,232) rotate(195)"/><use href="#lf" transform="translate(147,300) rotate(195)"/>
+      <use href="#lf" transform="translate(143,330) rotate(15)"/><use href="#lf" transform="translate(138,350) rotate(200)"/>
+      <use href="#lf" transform="translate(124,400) rotate(10)"/><use href="#lf" transform="translate(118,420) rotate(195)"/>
+      <use href="#lf" transform="translate(110,450) rotate(20)"/><use href="#lf" transform="translate(106,470) rotate(200)"/>
+      <use href="#lf" transform="translate(102,495) rotate(15)"/>
+      <use href="#lf" transform="translate(165,158) rotate(240) scale(.85)"/><use href="#lf" transform="translate(150,157) rotate(115) scale(.85)"/>
+      <use href="#lf" transform="translate(135,160) rotate(235) scale(.85)"/><use href="#lf" transform="translate(120,155) rotate(125) scale(.8)"/>
+      <use href="#lf" transform="translate(165,258) rotate(-45) scale(.85)"/><use href="#lf" transform="translate(178,262) rotate(60) scale(.85)"/>
+      <use href="#lf" transform="translate(192,266) rotate(-35) scale(.8)"/><use href="#lf" transform="translate(112,373) rotate(235) scale(.85)"/>
+      <use href="#lf" transform="translate(98,375) rotate(130) scale(.8)"/>
+      <use href="#bud" transform="translate(100,145)"/><use href="#bud" transform="translate(215,285)"/>
+      <use href="#bud" transform="translate(65,365)"/><use href="#bud" transform="translate(95,515)"/>
+    </symbol>
+    <symbol id="rosette" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="10" y="10" width="20" height="20"/><rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="4"/></g><circle cx="20" cy="20" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="orn" viewBox="0 0 200 32"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 16 H72 M128 16 H196" stroke-width="1.2"/><path d="M72 16 C80 6 90 6 100 16 C110 26 120 26 128 16" stroke-width="1.2"/><path d="M72 16 C80 26 90 26 100 16 C110 6 120 6 128 16" stroke-width="1.2"/></g><g fill="currentColor"><path d="M100 9 l4 7 -4 7 -4 -7z"/><circle cx="66" cy="16" r="2.2"/><circle cx="134" cy="16" r="2.2"/><circle cx="56" cy="16" r="1.4"/><circle cx="144" cy="16" r="1.4"/></g></symbol>
+    <symbol id="sanah" viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M98 4 C96 14 90 18 80 18 H8 C4 18 2 16 3 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14.5h10V21H7z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
+  </defs>
+</svg>
+
+<div class="toolbar" role="toolbar" aria-label="Card tools">
+  <div class="toolbar__group">
+    <a class="tb-btn js-back" href="./"><svg><use href="#i-back"/></svg><span>دعوت نامے پر واپس</span></a>
+  </div>
+  <div class="toolbar__group">
+    <label class="tb-label" for="paper">کاغذ</label>
+    <select class="tb-select" id="paper">
+      <option value="square">مربع ۸ انچ (پرنٹنگ پریس)</option>
+      <option value="a4">A4 (کاٹنے کے نشانات کے ساتھ)</option>
+      <option value="letter">Letter (کاٹنے کے نشانات کے ساتھ)</option>
+    </select>
+    <button type="button" class="tb-btn" id="edit-toggle" aria-pressed="false"><svg><use href="#i-edit"/></svg><span>ترمیم</span></button>
+    <button type="button" class="tb-btn" id="save-html" hidden><svg><use href="#i-save"/></svg><span>محفوظ کریں</span></button>
+    <button type="button" class="tb-btn tb-btn--primary" id="print"><svg><use href="#i-print"/></svg><span>پرنٹ / پی ڈی ایف</span></button>
+  </div>
+  <p class="qr-note" id="qr-note" hidden>کارڈ پر موجود QR کوڈ ابھی نمونہ ہے۔ گوگل میپس کا لنک یا ویب سائٹ کا پتا ملنے پر <code>event.config.json</code> میں درج کر کے <code>npm run sync</code> چلائیں۔</p>
+  <p class="edit-hint" id="edit-hint" hidden>کارڈ پر کسی بھی تحریر کو چھو کر تبدیل کیجیے۔ پرنٹ کرنے سے پہلے «محفوظ کریں» سے اپنی نقل محفوظ کر لیں۔</p>
+</div>
+
+<main class="stage" id="stage">
+  <div class="sheet" id="sheet-template">
+    <article class="card" aria-label="Walima invitation card">
+      <div class="frame" aria-hidden="true">
+        <svg class="corner corner--tl"><use href="#rosette"/></svg>
+        <svg class="corner corner--tr"><use href="#rosette"/></svg>
+        <svg class="corner corner--bl"><use href="#rosette"/></svg>
+        <svg class="corner corner--br"><use href="#rosette"/></svg>
+      </div>
+      <svg class="vine vine--a" aria-hidden="true"><use href="#vine"/></svg>
+      <svg class="vine vine--b" aria-hidden="true"><use href="#vine"/></svg>
+
+      <div class="content">
+        <div class="grp grp--head">
+          <p class="bismi" data-edit>باسمہٖ تعالیٰ</p>
+          <p class="salute">
+            <span class="js-salute" data-edit>محترم / محترمہ</span>
+            <span class="salute__blank js-guest"></span>
+            <span data-edit>السلام علیکم</span>
+          </p>
+          <h1 class="title">
+            <span class="title__a" aria-hidden="true">تقریبِ</span>
+            <span class="title__b" aria-hidden="true">ولیمہ</span>
+            <span class="title__c" aria-hidden="true">مسنونہ</span>
+          </h1>
+          <p class="lead" data-edit>الحمدللہ! میرے پیارے پوتے</p>
+        </div>
+
+        <div class="grp grp--couple">
+          <div class="person">
+            <p class="person__name"><span class="person__hon" data-bind="couple.groom.ur.honorific">عزیزم</span><span class="gold" data-bind="couple.groom.ur.name">حذیفہ فرخ</span></p>
+            <p class="lineage" data-edit><span data-bind="couple.groom.ur.lineage.0">ولد شیخ محمد فرخ چاؤلہ</span> <span data-bind="couple.groom.ur.lineage.1">خلف ڈاکٹر ایس ایم صدیق چاؤلہ (مرحوم)</span></p>
+          </div>
+          <p class="with"><span aria-hidden="true">ہـــــــمـــــــراہ</span><span class="sr-only">ہمراہ</span></p>
+          <div class="person">
+            <p class="person__name"><span class="person__hon" data-bind="couple.bride.ur.honorific">عزیزی</span><span class="gold" data-bind="couple.bride.ur.name">انابیہ سلمان</span></p>
+            <p class="lineage" data-edit><span data-bind="couple.bride.ur.lineage.0">بنت جناب سلمان نسیم پیٹرول والے</span> <span data-bind="couple.bride.ur.lineage.1">خلف محمد نسیم پیٹرول والے</span></p>
+          </div>
+        </div>
+
+        <p class="para" data-edit>اس تقریبِ سعید میں آپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت و افتخار ہوں گی</p>
+
+        <div class="lower">
+          <div class="hosts">
+            <div class="hosts__group">
+              <h2 class="hosts__title"><span data-bind="hosts.awaiting.ur.title">چشم براہ</span>:</h2>
+              <ul data-edit><li data-bind="hosts.awaiting.ur.names.0">عزیز و اقارب</li></ul>
+            </div>
+            <div class="hosts__group">
+              <h2 class="hosts__title" data-bind="hosts.hoping.ur.title">متمنی شرکت</h2>
+              <ul data-edit>
+                <li data-bind="hosts.hoping.ur.names.0">اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ</li>
+                <li data-bind="hosts.hoping.ur.names.1">اہلیہ فیروز محمد پلاسٹک والے</li>
+                <li data-bind="hosts.hoping.ur.names.2">اہلیہ و جناب محمد فرخ چاؤلہ</li>
+              </ul>
+            </div>
+          </div>
+          <span class="rule2" aria-hidden="true"></span>
+          <div class="prog">
+            <h2 class="prog__head">پروگرام ان شاء اللہ تعالیٰ</h2>
+            <p class="prog__aud" data-bind="display.ur.audience">برائے احباب و خواتین</p>
+            <p class="prog__date"><span>۱۷ جنوری</span><span class="sanah"><span class="sanah__y">۲۰۲۷</span><svg aria-hidden="true"><use href="#sanah"/></svg><span class="sr-only">ء</span></span><span data-bind="display.ur.weekday">بروز اتوار</span></p>
+            <div class="times">
+              <p class="times__row"><span class="times__label" data-bind="display.ur.startLabel">اجتماع</span><span class="times__rule"></span><span class="times__time" data-bind="display.ur.startTime">۱۰:۰۰ شب</span></p>
+              <p class="times__row"><span class="times__label" data-bind="display.ur.mealLabel">عشائیہ</span><span class="times__rule"></span><span class="times__time" data-bind="display.ur.mealTime">۱۰:۳۰ شب</span></p>
+            </div>
+            <p class="venue"><span class="venue__name" data-bind="venue.ur.name">گرینڈ پیلس</span><span class="venue__addr" data-bind="venue.ur.address">شاہراہِ فیصل، کراچی</span></p>
+          </div>
+        </div>
+
+        <div class="notes" data-edit>
+          <p>پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</p>
+          <p>براہِ مہربانی موبائل فون سے تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</p>
+        </div>
+      </div>
+      <figure class="qr">
+        <div class="qr__code" data-qr="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-label="QR code: venue location on Google Maps" shape-rendering="crispEdges" data-qr-version="3" data-qr-ecc="M"><rect width="37" height="37" fill="#FFFDF8"/><path fill="#1F1A12" d="M4 4h7v1h-7zM14 4h1v1h-1zM18 4h2v1h-2zM21 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h4v1h-4zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM15 6h2v1h-2zM19 6h1v1h-1zM22 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h4v1h-4zM18 7h2v1h-2zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h3v1h-3zM16 8h1v1h-1zM21 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM17 9h4v1h-4zM22 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM14 11h1v1h-1zM17 11h6v1h-6zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h3v1h-3zM20 12h2v1h-2zM23 12h2v1h-2zM28 12h1v1h-1zM31 12h1v1h-1zM4 13h2v1h-2zM7 13h2v1h-2zM11 13h1v1h-1zM14 13h2v1h-2zM20 13h1v1h-1zM25 13h3v1h-3zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h2v1h-2zM8 14h1v1h-1zM10 14h2v1h-2zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h2v1h-2zM25 14h1v1h-1zM27 14h1v1h-1zM30 14h3v1h-3zM8 15h1v1h-1zM13 15h6v1h-6zM21 15h1v1h-1zM24 15h4v1h-4zM31 15h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h2v1h-2zM15 16h3v1h-3zM21 16h1v1h-1zM23 16h5v1h-5zM29 16h1v1h-1zM31 16h2v1h-2zM4 17h3v1h-3zM11 17h1v1h-1zM13 17h3v1h-3zM19 17h2v1h-2zM24 17h3v1h-3zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM10 18h2v1h-2zM13 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM21 18h1v1h-1zM26 18h1v1h-1zM28 18h2v1h-2zM31 18h2v1h-2zM6 19h1v1h-1zM8 19h1v1h-1zM12 19h2v1h-2zM16 19h2v1h-2zM19 19h4v1h-4zM24 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM7 20h6v1h-6zM14 20h1v1h-1zM17 20h2v1h-2zM21 20h7v1h-7zM29 20h1v1h-1zM31 20h2v1h-2zM7 21h1v1h-1zM9 21h1v1h-1zM13 21h3v1h-3zM17 21h2v1h-2zM20 21h3v1h-3zM24 21h1v1h-1zM26 21h1v1h-1zM29 21h2v1h-2zM32 21h1v1h-1zM4 22h1v1h-1zM8 22h3v1h-3zM14 22h1v1h-1zM17 22h1v1h-1zM21 22h2v1h-2zM26 22h3v1h-3zM31 22h2v1h-2zM5 23h2v1h-2zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h2v1h-2zM16 23h2v1h-2zM19 23h4v1h-4zM24 23h2v1h-2zM27 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM7 24h4v1h-4zM12 24h1v1h-1zM14 24h3v1h-3zM18 24h1v1h-1zM20 24h2v1h-2zM24 24h5v1h-5zM12 25h1v1h-1zM15 25h2v1h-2zM20 25h5v1h-5zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM13 26h2v1h-2zM16 26h2v1h-2zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM19 27h1v1h-1zM21 27h2v1h-2zM24 27h1v1h-1zM28 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h4v1h-4zM21 28h1v1h-1zM24 28h5v1h-5zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM14 29h1v1h-1zM17 29h1v1h-1zM19 29h3v1h-3zM23 29h2v1h-2zM27 29h2v1h-2zM30 29h3v1h-3zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h3v1h-3zM18 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM27 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h6v1h-6zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h2v1h-2zM17 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h2v1h-2zM31 32h2v1h-2z"/></svg></div>
+        <figcaption class="qr__cap" data-bind="d.cardQr.ur">مقام کا نقشہ</figcaption>
+      </figure>
+    </article>
+    <div class="trim" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i></div>
+  </div>
+</main>
+
+<script type="application/json" id="event-data">{"start":"2027-01-17T22:00:00+05:00","meal":"2027-01-17T22:30:00+05:00","tz":"Asia/Karachi","title":"Walima: Huzaifa & Anabia","ics":"walima-huzaifa-anabia.ics","siteUrl":"https://example.invalid/","links":{"google":"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima%3A+Huzaifa+%26+Anabia&dates=20270117T170000Z%2F20270117T170000Z&details=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+pm%2C+dinner+10%3A30+pm+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fexample.invalid%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&ctz=Asia%2FKarachi","outlook":"https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+pm%2C+dinner+10%3A30+pm+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fexample.invalid%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","office":"https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+pm%2C+dinner+10%3A30+pm+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fexample.invalid%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","map":"https://maps.app.goo.gl/no3qevQeuReFauoh6","directions":"https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295","apple":"https://maps.apple.com/?ll=24.8621536%2C67.0676295&q=Grand+Palace"},"names":{"ur":"حذیفہ و انابیہ","en":"Huzaifa & Anabia"},"full":{"ur":"حذیفہ فرخ و انابیہ سلمان","en":"Huzaifa Farrukh & Anabia Salman"},"date":{"ur":"۱۷ جنوری ۲۰۲۷ء بروز اتوار","en":"Sunday, 17 January 2027"},"venue":{"ur":"گرینڈ پیلس، شاہراہِ فیصل، کراچی","en":"Grand Palace, Shahrah-e-Faisal, Karachi"},"times":{"ur":"اجتماع ۱۰:۰۰ شب، عشائیہ ۱۰:۳۰ شب","en":"Gathering 10:00 pm, dinner 10:30 pm"},"contact":null,"rsvp":false,"cardQr":{"kind":"map","sample":false}}</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const html = document.documentElement;
+  const params = new URLSearchParams(location.search);
+
+  /* container-query fallback (very old browsers) */
+  if (!(window.CSS && CSS.supports('container-type: inline-size'))) {
+    html.classList.add('no-cq');
+    const setW = () => $$('.card').forEach((c) => c.style.setProperty('--card-w', `${c.offsetWidth}px`));
+    addEventListener('resize', setW); setW();
+  }
+
+  /* the card's QR is a stand-in until the real map / site link is set */
+  try {
+    const data = JSON.parse($('#event-data').textContent);
+    if (data.cardQr?.sample) $('#qr-note').hidden = false;
+  } catch { /* the card still works without it */ }
+
+  /* guest personalisation */
+  function cleanName(raw) {
+    if (!raw) return '';
+    const s = raw.normalize('NFC').replace(/[\u0000-\u001F\u007F-\u009F‎‏‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim();
+    return [...s].slice(0, 60).join('');
+  }
+  const SALUTE = { m: 'محترم', f: 'محترمہ', mm: 'محترم و محترمہ', x: 'محترم / محترمہ' };
+  function personalise(sheet, name, sal) {
+    const g = $('.js-guest', sheet);
+    g.textContent = name || '';
+    g.classList.toggle('has-name', !!name);
+    $('.js-salute', sheet).textContent = SALUTE[sal] || SALUTE.x;
+  }
+  const template = $('#sheet-template');
+  const sal = (params.get('s') || 'x').toLowerCase();
+  // ?batch=1: the list handed over by host.html (name + salutation each); ?batch=a|b: names in the URL
+  function readBatch() {
+    const raw = params.get('batch');
+    if (raw === '1') {
+      try {
+        const list = JSON.parse(localStorage.getItem('walima.batch') || '[]');
+        return Array.isArray(list) ? list.map((g) => ({ name: cleanName(g?.name), s: String(g?.s || 'x') })).filter((g) => g.name) : [];
+      } catch { return []; }
+    }
+    return (raw || '').split(/[|\n]/).map(cleanName).filter(Boolean).map((name) => ({ name, s: sal }));
+  }
+  const batch = readBatch().slice(0, 500);
+  if (batch.length) {
+    // one card per guest (host tool → batch printing)
+    batch.forEach((g, i) => {
+      const sheet = i === 0 ? template : template.cloneNode(true);
+      sheet.removeAttribute('id');
+      personalise(sheet, g.name, g.s.toLowerCase());
+      const label = document.createElement('p');
+      label.className = 'card-label';
+      label.textContent = `${i + 1} / ${batch.length}`;
+      sheet.prepend(label);
+      if (i > 0) $('#stage').append(sheet);
+    });
+    document.title = `Walima cards (${batch.length})`;
+  } else {
+    const guest = cleanName(params.get('to'));
+    personalise(template, guest, sal);
+    if (guest) {
+      document.title = `دعوت نامہ · ${guest}`;
+      const back = new URLSearchParams({ to: guest, s: sal });
+      $('.js-back').href = `./?${back}`;
+    }
+  }
+
+  /* paper size */
+  const PAGE = { square: '203.2mm 203.2mm', a4: 'A4 portrait', letter: 'letter portrait' };
+  const paper = $('#paper');
+  function setPaper(p) {
+    if (!PAGE[p]) p = 'square';
+    html.dataset.paper = p;
+    paper.value = p;
+    $('#page-size').textContent = `@page { size: ${PAGE[p]}; margin: 0; }`;
+  }
+  paper.addEventListener('change', () => setPaper(paper.value));
+  setPaper((params.get('paper') || 'square').toLowerCase());
+
+  /* print with a fonts-ready guard so Nastaliq is never substituted in the PDF */
+  async function printCard() {
+    try {
+      await Promise.all([
+        document.fonts.load('400 20px "Gulzar"', 'ولیمہ'),
+        document.fonts.load('400 20px "Noto Nastaliq Urdu"', 'دعوت'),
+        document.fonts.load('700 20px "Noto Nastaliq Urdu"', 'دعوت'),
+        document.fonts.load('700 20px "Amiri"', 'حذیفہ'),
+      ]);
+      await document.fonts.ready;
+    } catch (e) { /* print anyway */ }
+    window.print();
+  }
+  $('#print').addEventListener('click', printCard);
+
+  /* edit mode (text changes stay on this device; save a copy as HTML) */
+  const editBtn = $('#edit-toggle');
+  function setEdit(on) {
+    editBtn.setAttribute('aria-pressed', String(on));
+    $('#save-html').hidden = !on;
+    $('#edit-hint').hidden = !on;
+    $$('[data-edit], .js-guest, .gold, .person__hon, .venue span, .prog__aud, .prog__date > span:not(.sanah), .sanah__y, .times__row span:not(.times__rule), .qr__cap, .hosts__title').forEach((el) => {
+      if (on) { el.setAttribute('contenteditable', 'true'); el.spellcheck = false; } else el.removeAttribute('contenteditable');
+    });
+  }
+  editBtn.addEventListener('click', () => setEdit(editBtn.getAttribute('aria-pressed') !== 'true'));
+  if (params.has('edit')) setEdit(true);
+  $('#save-html').addEventListener('click', () => {
+    setEdit(false);
+    const doc = '<!DOCTYPE html>\n' + html.outerHTML;
+    setEdit(true);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([doc], { type: 'text/html' }));
+    a.download = 'walima-card-edited.html';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  if (params.has('print')) addEventListener('load', () => setTimeout(printCard, 300));
+
+  window.WalimaCard = { setPaper, cleanName, printCard };
+})();
+</script>
+</body>
+</html>
