@@ -31,6 +31,7 @@
 | 6 | Host tool, assets & extras | M | `host.html`, OG/card images, icons, meta, headers | — |
 | 7 | QA, polish & docs | M | Release candidate, README | **E: release candidate** |
 | 8 | Deploy & verify (with you) | S–M | Live site, real-device results, print test | Go-live |
+| 9 | English default, language switch, dark mode ([11](11-language-and-theme.md)) | M | Pill switches (English / اردو, sun / crescent), cookies, no-flash head script, fast top-to-bottom reveal, dark tokens; the card stays untouched | **F: switches** (after your go) |
 
 Core value is delivered in Phases 1–5. Phase 6 extras are prioritised Must → Should → Could ([01](01-brief-and-requirements.md) §5).
 
@@ -163,6 +164,21 @@ Core value is delivered in Phases 1–5. Phase 6 extras are prioritised Must →
 | P8-7 | Family content sign-off → final PDFs → start sending links via `host.html` | You |
 
 **Exit:** Release Definition of Done ([08](08-testing-strategy.md) §10).
+
+### Phase 9 — English default, language switch & dark mode (added 2026-12-11; spec: [11](11-language-and-theme.md))
+| ID | Task |
+|---|---|
+| P9-1 | Head script: read cookies `walima_lang` / `walima_theme` and set `lang`, `dir`, `data-theme` before first paint; precedence: saved choice → `?lang=` → English; migrate the old local-storage value |
+| P9-2 | Default English in the markup (`lang="en" dir="ltr"`), `translate="no"` + `notranslate` meta; OG/title in English |
+| P9-3 | Pill switch component (radiogroup, sliding thumb, 44 px, keyboard), English / اردو and sun / crescent; top bar + footer of the invitation, header of the host tool |
+| P9-4 | Speed: idle warm-up of the other language's fonts (not on Save-Data/2G), ≤ 300 ms font wait on tap, `content-visibility: auto` below the fold, scroll anchoring |
+| P9-5 | Top-to-bottom reveal (language) and circle reveal (theme) with View Transitions; instant without support or with reduce motion |
+| P9-6 | Dark tokens in `tools/tokens.css`, `theme-color`, `color-scheme`; AA contrast fixes; QR tiles stay light |
+| P9-7 | The invitation card is never affected (card page, mini card, PDFs, image): verified pixel-identical |
+| P9-8 | Host link carries `?lang=ur` for Urdu messages; README/editing guide updated |
+| P9-9 | Tests LG-01…10, TH-01…06; update tests that assumed Urdu by default; Lighthouse again (preload moves to Cormorant) |
+
+**Exit:** all LG/TH tests green on every project; Lighthouse thresholds still met; **Checkpoint F**: screenshots of both languages × both themes, and a screen recording of the switch.
 
 ---
 

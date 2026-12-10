@@ -259,6 +259,8 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 | A11Y-05 | Screen-reader spot check (NVDA + Edge, by me; VoiceOver optional, by you) | Sensible reading order and labels |
 | PF-01 | Lighthouse mobile | Perf ≥ 90, A11y ≥ 95, Best Practices ≥ 95 |
 | PF-02 | LCP (slow 4G sim) | ≤ 2.0 s |
+| LG-01…10 | English default, language switch, cookies, no flash, speed, reveal, a11y, fonts warm-up, card untouched | See [11](11-language-and-theme.md) §7 |
+| TH-01…06 | Dark mode: default from the system, toggle + cookie, contrast, print, QR, theme colour | See [11](11-language-and-theme.md) §7 |
 | AS-01 | `og-image.jpg` | 1200×630, ≤ 250 KB |
 | AS-02 | `card-preview.webp` | 600 w, ≤ 80 KB |
 | AS-03 | Card image | 1654×2339, ≤ 700 KB |

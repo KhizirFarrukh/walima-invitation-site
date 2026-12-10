@@ -1,6 +1,6 @@
 # Walima Invitation Site — Project Plan
 
-**Status:** 🟢 Built and tested (phases 0–7). Waiting for the final site address, then deploy (phase 8). See **[progress-log.md](progress-log.md)** for what was built and every change from this plan.
+**Status:** 🟢 Built, tested and **live at https://walima-huzaifa-2027.vercel.app/** (phases 0–8; every push to `main` deploys). Phase 9 (English default, language switch, dark mode) is planned and waiting for your go. See **[progress-log.md](progress-log.md)** for what was built and every change from this plan.
 **Plan date:** 2026-12-10
 
 > **Note:** the detailed documents below were written before the real details were known. Names and dates in them (Umar & Abeera, March 2027) are placeholders; the real ones are in `event.config.json` (Huzaifa & Anabia, 17 January 2027). Where a decision changed, the document carries an *Update* note.
@@ -23,6 +23,7 @@ A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **
 | 08 | [Testing strategy](08-testing-strategy.md) | Test loops, tools, device matrix, **~125 automated test cases + a 19-step real-device checklist**, print/QR procedure, Definition of Done |
 | 09 | [Work plan](09-work-plan.md) | Working agreements, phases 0–8 with tasks, checkpoints, dependencies, risk register |
 | 10 | [Open questions](10-open-questions.md) | What I need from you (none of it blocks starting) and my default decisions |
+| 11 | [English default, language switch & dark mode](11-language-and-theme.md) | Added 2026-12-11: English / اردو and sun / crescent pill switches, cookies, fast no-reload switching, dark theme; the card never changes. **Planned — waiting for your go** |
 
 | — | [Progress log](progress-log.md) | What was built, changes from the plan, test results, open items |
 
