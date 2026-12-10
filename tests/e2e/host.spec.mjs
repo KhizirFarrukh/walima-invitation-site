@@ -1,7 +1,7 @@
 // HO-*: the private host tool (site/host.html).
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
-import { test, expect } from './helpers.mjs';
+import { test, expect, isMobile } from './helpers.mjs';
 
 async function openHost(page) {
   await page.goto('/host.html');
@@ -116,5 +116,21 @@ test.describe('host tool', () => {
     const results = await new AxeBuilder({ page }).analyze();
     const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  });
+  test('HO-08 every control is at least 44 × 44 px on touch screens; the card toolbar too', async ({ page }) => {
+    test.skip(!isMobile(test.info()), 'touch devices');
+    const small = (scope) => page.evaluate((sel) => [...document.querySelectorAll(sel)]
+      .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[hidden]'))
+      .map((el) => {
+        // a checkbox or radio counts with its label, which is the real tap target
+        const target = /^(checkbox|radio)$/.test(el.type) && el.closest('label') ? el.closest('label') : el;
+        const r = target.getBoundingClientRect();
+        return { el: `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}.${String(el.className).split(' ')[0]}`, w: Math.round(r.width), h: Math.round(r.height) };
+      })
+      .filter((r) => r.w < 44 || r.h < 44), scope);
+    await openHost(page);
+    expect(await small('main a, main button, main select, main input, main textarea')).toEqual([]);
+    await page.goto('/card.html');
+    expect(await small('.toolbar a, .toolbar button, .toolbar select')).toEqual([]);
   });
 });
