@@ -46,3 +46,12 @@
 - **Site address** (`site.url`): not final. Needed before sending links; drives the website's calendar QR, share links and the link-preview image. The card is not blocked.
 - **Real-device checks** (doc 08 checklist) once deployed, plus one new item: on an **iPhone**, add the event from the site and confirm it imports without an end time and keeps its three alerts.
 - WebKit and Firefox automated runs.
+
+## 2026-12-11 — Deployed (P8-2, P8-3)
+
+- **Live:** https://walima-huzaifa-2027.vercel.app/ — Vercel project `walima-huzaifa-2027`. `site.url` in `event.config.json` now points here, so the OG tags, calendar descriptions and host links use the real address.
+- `.vercelignore` is now an allow-list: only `site/` and `vercel.json` are uploaded, so the private scans and photos can never leave the machine.
+- `npm run verify:prod` (`tools/verify-prod.mjs`) checks the live site: 200s and file types, `text/calendar` for the `.ics`, security headers, http → https, OG tags on the real address, private and source files answering 404, and a real envelope open in Chromium (Android) and WebKit (iPhone) with no script or CSP errors. **All checks pass.**
+- **Still to do (owner):** connect GitHub to Vercel (Account Settings → Authentication → GitHub, then the project's Git settings → connect `KhizirFarrukh/walima-invitation-site`). Until then, redeploy with `vercel deploy --prod`.
+- WebKit fixes found on the way: the calendar sheet now returns focus to the button that opened it (Safari does not focus a clicked button), and its Tab trap moves focus itself (Safari's Tab skips links). Test-only: font loading is polled (WebKit resolves `fonts.ready` early), MO-04 scrolls like a reader (jumps skip sections, which reveal when reached).
+- Timing tests IN-02 and MO-03 pass alone but can miss their limits when all projects run in parallel on a busy machine; rerun them on their own before treating a failure as real.
