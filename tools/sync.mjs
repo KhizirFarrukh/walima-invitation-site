@@ -133,15 +133,22 @@ export function syncHtml(html) {
   return { html: out, count: edits.length };
 }
 
-// Shared design tokens: tools/tokens.css is copied between the tokens:start / tokens:end markers.
-const TOKENS = readFileSync(path.join(ROOT, 'tools', 'tokens.css'), 'utf8').replace(/^\/\*[\s\S]*?\*\/\n/, '');
-export function syncTokens(html) {
-  const a = html.indexOf('/* tokens:start');
+// Shared regions: tools/tokens.css (design tokens) and tools/fonts.css (self-hosted @font-face)
+// are copied between their start / end markers in every page.
+const shared = (file) => readFileSync(path.join(ROOT, 'tools', file), 'utf8').replace(/^\/\*[\s\S]*?\*\/\n/, '');
+const TOKENS = shared('tokens.css');
+const FONTS = existsSync(path.join(ROOT, 'tools', 'fonts.css')) ? shared('fonts.css') : '';
+function syncRegion(html, start, end, content) {
+  const a = html.indexOf(start);
   if (a < 0) return html;
   const from = html.indexOf('\n', a) + 1;
-  const to = html.indexOf('    /* tokens:end */', from);
-  if (to < 0) throw new Error('tokens:start without a matching tokens:end');
-  return html.slice(0, from) + TOKENS + html.slice(to);
+  const to = html.indexOf(end, from);
+  if (to < 0) throw new Error(`${start} without a matching end marker`);
+  return html.slice(0, from) + content + html.slice(to);
+}
+/** Both shared regions (the name is kept from when tokens were the only one). */
+export function syncTokens(html) {
+  return syncRegion(syncRegion(html, '/* tokens:start', '    /* tokens:end */', TOKENS), '/* fonts:start', '/* fonts:end */', FONTS);
 }
 
 function main() {
