@@ -25,8 +25,13 @@ test('ST-02 every internal href/src points to a file that exists', () => {
   }
 });
 
-test('ST-03 payload budgets: index ≤ 130 KB, card ≤ 70 KB (raw)', () => {
-  const kb = (f) => statSync(path.join(SITE, f)).size / 1024;
+test('ST-03 payload budgets: index ≤ 130 KB, card ≤ 70 KB (raw, fonts excluded as in brief G7)', () => {
+  // the synced @font-face block is font declarations, which the budget excludes like the fonts themselves
+  const kb = (f) => {
+    const s = readFileSync(path.join(SITE, f), 'utf8');
+    const a = s.indexOf('/* fonts:start'), b = s.indexOf('/* fonts:end */');
+    return Buffer.byteLength(a >= 0 && b > a ? s.slice(0, a) + s.slice(b) : s) / 1024;
+  };
   assert.ok(kb('index.html') <= 130, `index.html is ${kb('index.html').toFixed(1)} KB`);
   assert.ok(kb('card.html') <= 70, `card.html is ${kb('card.html').toFixed(1)} KB`);
 });

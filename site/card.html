@@ -102,7 +102,7 @@
   :lang(ur) .qr-note { font-family: var(--font-ur); line-height: 2.1; }
   .qr-note code { font-family: ui-monospace, Consolas, monospace; font-size: .85em; direction: ltr; unicode-bidi: isolate; }
   :lang(ur) .edit-hint { font-family: var(--font-ur); line-height: 2; }
-  [data-ui="en"] { display: none; }
+  body [data-ui="en"] { display: none; } /* not the root, which carries data-ui itself */
   html[data-ui="en"] [data-ui="ur"] { display: none; }
   html[data-ui="en"] [data-ui="en"] { display: revert; }
   .tb-btn [data-ui] { display: inline; }
@@ -402,8 +402,10 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
   };
 
-  /* toolbar language follows the invitation's (Urdu by default); the card itself stays Urdu */
-  const ui = (params.get('lang') || store.get('walima-lang')) === 'en' ? 'en' : 'ur';
+  /* the toolbar's words follow the guest's language (saved choice → ?lang= → English, as on the invitation);
+     the card itself never changes: it is the Urdu card, on paper colours, whatever the language or theme */
+  const saved = (document.cookie.match(/(?:^|; )walima_lang=([^;]*)/) || [])[1];
+  const ui = (saved || store.get('walima-lang') || params.get('lang')) === 'ur' ? 'ur' : 'en';
   html.dataset.ui = ui;
   const toolbar = $('.toolbar');
   if (ui === 'en') { toolbar.lang = 'en'; toolbar.dir = 'ltr'; }

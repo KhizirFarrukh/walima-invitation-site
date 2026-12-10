@@ -16,13 +16,13 @@ test.describe('host tool', () => {
     const link = new URL(await page.locator('#s-link').textContent());
     expect(link.searchParams.get('to')).toBe('ناصر صاحب و اہلِ خانہ');
     expect(link.searchParams.get('s')).toBe('mm');
-    expect(link.searchParams.has('lang')).toBe(false);
+    expect(link.searchParams.get('lang')).toBe('ur'); // the site opens in English unless the link says Urdu
     const preview = page.locator('#s-preview');
     await expect(preview).toHaveAttribute('dir', 'rtl');
     await expect(preview).toContainText('السلام علیکم محترم و محترمہ ناصر صاحب و اہلِ خانہ،');
     await expect(preview).toContainText(link.href);
     await page.locator('label:has(input[value="en"])').click();
-    expect(new URL(await page.locator('#s-link').textContent()).searchParams.get('lang')).toBe('en');
+    expect(new URL(await page.locator('#s-link').textContent()).searchParams.has('lang')).toBe(false); // English is the default
     await expect(preview).toHaveAttribute('dir', 'ltr');
     await expect(preview).toContainText('walima of Huzaifa Farrukh & Anabia Salman');
     // preview and print open the local pages with the same guest
@@ -63,8 +63,9 @@ test.describe('host tool', () => {
     const pv = new URL(await rows.nth(1).getByRole('link', { name: /Preview/ }).getAttribute('href'), 'http://x/');
     expect(pv.searchParams.get('to')).toBe('شاہدہ بیگم');
     expect(pv.searchParams.get('s')).toBe('f');
-    const enHref = await rows.nth(2).locator('a.btn--wa').getAttribute('href');
-    expect(decodeURIComponent(enHref)).toContain('lang=en');
+    const enHref = decodeURIComponent(await rows.nth(2).locator('a.btn--wa').getAttribute('href'));
+    expect(enHref).not.toContain('lang=');
+    expect(decodeURIComponent(await rows.nth(0).locator('a.btn--wa').getAttribute('href'))).toContain('lang=ur');
     await expect(page.locator('#b-summary')).toHaveText('3 guests · 0 sent · 3 to go');
   });
 

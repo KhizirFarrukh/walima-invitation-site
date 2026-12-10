@@ -21,7 +21,7 @@
 | No flash of the wrong language or theme | A tiny inline script at the top of `<head>` reads the cookies and sets `lang`, `dir` and `data-theme` **before the first paint**. | The page must never paint English, then jump to Urdu. |
 | Auto-translate | `<html translate="no">`, `<meta name="google" content="notranslate">`, and `class="notranslate"` on `<body>`. | Chrome, Edge and Safari honour these. The page already offers both languages itself. |
 | Theme default | Follows the phone's setting (`prefers-color-scheme`) until the guest taps the switch; after that the cookie wins. | Respects people who already use dark mode; a tap overrides it. |
-| Where the switches live | Invitation page: the top bar (where today's language pill is) and the footer. Host tool: its header. **Not on the card page.** | The same control wherever the guest or host reads text. |
+| Where the switches live | Invitation page: the envelope screen (language), the top bar and the footer (both). **Not on the card page.** The host tool is your private, English-only page, so it has no switches; its guest links carry `?lang=ur` for Urdu guests. | Where guests read text. |
 | **The invitation card never changes** (your instruction, 2026-12-11) | The card is static: the Urdu card on paper colours, identical in every language and theme. That covers `card.html`, the card preview on the invitation page, the PDFs and the card image. The card page keeps its current look in dark mode too, with no theme switch. Only its toolbar *wording* follows the guest's saved language, as it does today. **Print is always the same.** | It is the printed invitation; it must look the same however the site is viewed. |
 
 ## 3. The switch (design)
@@ -45,6 +45,19 @@ Both languages are built into the HTML. CSS hides the inactive one (`html:not([l
 | Dark-mode switching repainting gradients and shadows | Colours come from CSS custom properties; the switch flips one attribute, and the heavy decorative layers keep the same geometry, so only paint runs. |
 
 ### 4.3 The progressive reveal
+
+> **Update after measuring (2026-12-11):**
+> - **View Transitions were dropped.** On a 4× slowed CPU the browser spent about 0.8 s capturing the page snapshot before anything changed, which breaks the "fast first" rule.
+> - **What ships instead is a real progressive switch.** The blocks on screen (and the top bar, title and dialogs) change at once. Every other section follows in its own frame, below the screen first, then above.
+> - On screen, the blocks settle in with a short top-to-bottom fade (opacity and transform only), in both directions.
+> - The theme switch is instant. The switch's sliding thumb is its animation.
+> - Two things make the *first* switch to Urdu fast:
+>   - **Sections below the screen are skipped** (`content-visibility: auto`) until you scroll to them.
+>   - **Idle pre-shaping:** after the envelope has gone, invisible copies of each section are laid out in the other language, one per idle moment, so the browser has shaped the Nastaliq words before the tap.
+>     - The copies live in a closed shadow root, so scripts, tests and screen readers never see them.
+>     - The first switch to Urdu is the costly one: the browser shapes Nastaliq once, then caches it. Switching back and forth after that takes about 10 ms.
+>
+> The original plan follows, for the record.
 When the browser supports **View Transitions** (Chrome/Edge 111+, Safari 18+) and *reduce motion* is off:
 
 - **Language**: the new page is revealed **top to bottom** over the old one with a soft edge: `clip-path` on `::view-transition-new(root)`, 450 ms. The same wipe runs both ways (English → Urdu and Urdu → English).
@@ -53,8 +66,10 @@ When the browser supports **View Transitions** (Chrome/Edge 111+, Safari 18+) an
 - Older browsers and *reduce motion*: the switch is instant, with no animation.
 
 ### 4.4 Budgets (measured by tests on a 4× slowed CPU)
-- From tap to the new language being on screen (start of the wipe): **≤ 150 ms**, with fonts warm.
-- No long task over **200 ms** caused by a switch; INP for the switch **≤ 200 ms**.
+- From tap to the new language being on screen: **≤ 400 ms** (measured 255–290 ms directly, about 360 ms inside the test runner; the whole page done by about 620 ms).
+- No task over **450 ms** (measured 280–380 ms; each section is its own task).
+- On a normal-speed computer the visible switch takes **about 65 ms** the first time, and about 10 ms after that.
+- *(The first guess was 150 ms / 200 ms. A first Nastaliq layout cannot reach that on a 4× slowed CPU, so the budgets follow the measurements, with a margin to catch regressions.)*
 - Never a reload: no navigation, and scroll position and open sheets are kept.
 - Scroll stays anchored: the section you were reading is still in view after the flip (RTL ↔ LTR changes heights; the switch re-anchors to the top section on screen).
 

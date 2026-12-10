@@ -1,28 +1,29 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دعوتِ ولیمہ · حذیفہ و انابیہ</title>
+<title>Walima Invitation · Huzaifa &amp; Anabia</title>
 <meta name="description" content="Walima invitation: Huzaifa Farrukh & Anabia Salman, Sunday 17 January 2027, Grand Palace, Shahrah-e-Faisal, Karachi.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0E3B2E">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="google" content="notranslate">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
-<meta property="og:title" content="دعوتِ ولیمہ · Walima Invitation">
+<meta property="og:title" content="Walima Invitation · دعوتِ ولیمہ">
 <meta property="og:description" content="Huzaifa & Anabia · Sunday 17 January 2027 · Grand Palace, Karachi">
 <meta property="og:url" content="https://walima-huzaifa-2027.vercel.app/" data-bind-content="d.pageUrl">
 <meta property="og:image" content="https://walima-huzaifa-2027.vercel.app/assets/og-image.jpg" data-bind-content="d.ogImage">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Walima invitation card in ivory, gold and emerald">
-<meta property="og:locale" content="ur_PK">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ur_PK">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/gulzar-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* fonts:start (self-hosted fonts: made by tools/fetch-fonts.mjs, copied in by npm run sync) */
 @font-face { font-family: 'Amiri'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/amiri-400-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
@@ -52,14 +53,28 @@
 /* fonts:end */
 </style>
 <script>
-/* boot: language, intro decision (runs before first paint) */
+/* boot (runs before first paint): language, theme, intro decision, the fonts the first screen needs.
+   Language: the guest's saved choice (cookie) → ?lang= in the link → English. Theme: cookie → the device setting. */
 (function () {
-  var d = document.documentElement, q = new URLSearchParams(location.search), l = q.get('lang'), seen = false;
+  var d = document.documentElement, q = new URLSearchParams(location.search), seen = false, l = null, legacy = null;
+  var cookie = function (n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? m[1] : null; };
   d.classList.add('js');
-  try { l = l || localStorage.getItem('walima-lang'); seen = localStorage.getItem('walima-opened') === '1'; } catch (e) {}
-  if (l === 'en') { d.lang = 'en'; d.dir = 'ltr'; }
+  try { legacy = localStorage.getItem('walima-lang'); seen = localStorage.getItem('walima-opened') === '1'; } catch (e) {}
+  l = cookie('walima_lang') || legacy || q.get('lang');
+  if (l === 'ur') { d.lang = 'ur'; d.dir = 'rtl'; }
+  var th = cookie('walima_theme');
+  d.setAttribute('data-theme', th === 'dark' || th === 'light' ? th : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   var force = q.get('intro') === '1';
-  if (!force && (q.has('cal') || q.has('map') || q.get('intro') === '0' || seen)) d.classList.add('no-intro');
+  var intro = force || !(q.has('cal') || q.has('map') || q.get('intro') === '0' || seen);
+  if (!intro) d.classList.add('no-intro');
+  // preload only what the first screen shows: the envelope's calligraphy, or the hero in the chosen language
+  var pre = intro ? ['gulzar-400-arabic'].concat(l === 'ur' ? [] : ['cormorant-garamond-italic-500-latin'])
+    : (l === 'ur' ? ['amiri-700-arabic', 'gulzar-400-arabic'] : ['cormorant-garamond-500-latin']);
+  pre.forEach(function (f) {
+    var k = document.createElement('link');
+    k.rel = 'preload'; k.as = 'font'; k.type = 'font/woff2'; k.crossOrigin = 'anonymous'; k.href = 'assets/fonts/' + f + '.woff2';
+    document.head.appendChild(k);
+  });
 })();
 </script>
 <style>
@@ -104,13 +119,32 @@
     /* tokens:end */
   }
   :root { --dock-h: 0px; } /* set by the dock script */
+  /* colour roles for the light sections (the emerald hero, envelope, card band and footer are dark in both themes) */
+  :root {
+    color-scheme: light;
+    --surface: var(--ivory); --surface-2: var(--parchment); --raised: var(--ivory); --raised-2: #fff;
+    --text: var(--ink-900); --text-2: var(--ink-700); --text-3: var(--ink-500);
+    --heading: var(--emerald-900); --accent-text: var(--gold-text); --link: var(--emerald-800); --link-2: var(--emerald-700);
+    --border: var(--line); --note-bg: rgb(255 253 248 / .7); --dock-bg: rgb(255 253 248 / .92);
+    --btn-primary: var(--emerald-800); --btn-primary-fg: var(--ivory); --btn-primary-hover: var(--emerald-700);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #0D3329; --surface-2: #0A2A21; --raised: #11392E; --raised-2: #154536;
+    --text: #F6F0E4; --text-2: #DCD2B8; --text-3: #BFB394;
+    --heading: var(--gold-200); --accent-text: var(--gold-300); --link: var(--gold-200); --link-2: var(--gold-200);
+    --border: rgb(228 199 127 / .24); --note-bg: rgb(255 253 248 / .04); --dock-bg: rgb(10 42 33 / .92);
+    --btn-primary: var(--gold-500); --btn-primary-fg: var(--ink-900); --btn-primary-hover: var(--gold-300);
+    --shadow-1: 0 1px 2px rgb(0 0 0 / .25), 0 2px 8px rgb(0 0 0 / .2);
+    --shadow-2: 0 2px 6px rgb(0 0 0 / .3), 0 12px 32px rgb(0 0 0 / .35);
+  }
 }
 
 @layer base {
   html { background: var(--emerald-950); scroll-behavior: smooth; scroll-padding-block-end: calc(var(--dock-h) + 1rem); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    min-height: 100svh; background: var(--ivory); color: var(--ink-900);
+    min-height: 100svh; background: var(--surface); color: var(--text);
     font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.6;
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
@@ -123,7 +157,7 @@
   ::selection { background: var(--gold-200); color: var(--ink-900); }
   [hidden] { display: none !important; }
   /* language switching: only the active language is shown */
-  html:not([lang="ur"]) [data-lang="ur"], html:not([lang="en"]) [data-lang="en"] { display: none !important; }
+  [data-lang="ur"]:not(:lang(ur)), [data-lang="en"]:not(:lang(en)) { display: none !important; }
   .num { font-variant-numeric: tabular-nums; }
   bdi { unicode-bidi: isolate; }
 }
@@ -132,9 +166,13 @@
   .wrap { inline-size: min(100% - 2.5rem, 44rem); margin-inline: auto; }
   .wrap--wide { inline-size: min(100% - 2.5rem, 64rem); }
   .section { padding-block: clamp(3.5rem, 9vw, 6rem); position: relative; }
+  /* sections off screen are laid out only when they come near: a language switch shapes just what is visible
+     (Nastaliq is expensive to lay out); their last size is remembered so nothing jumps */
+  .js .section, .js .footer { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
+  @media print { .js .section, .js .footer { content-visibility: visible; } }
   .stack > * + * { margin-block-start: var(--stack, var(--s-4)); }
   .center { text-align: center; }
-  .skip-link { position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem; z-index: 100; background: var(--ivory); color: var(--ink-900); padding: .5rem 1rem; border-radius: var(--radius-s); box-shadow: var(--shadow-2); }
+  .skip-link { position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem; z-index: 100; background: var(--surface); color: var(--text); padding: .5rem 1rem; border-radius: var(--radius-s); box-shadow: var(--shadow-2); }
   .skip-link:focus { inset-block-start: 1rem; }
   .sr-only { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .sprite { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
@@ -147,7 +185,7 @@
 
   /* buttons */
   .btn {
-    --btn-bg: var(--emerald-800); --btn-fg: var(--ivory); --btn-bd: transparent;
+    --btn-bg: var(--btn-primary); --btn-fg: var(--btn-primary-fg); --btn-bd: transparent;
     display: inline-flex; align-items: center; justify-content: center; gap: .6em;
     min-block-size: 3rem; padding: .55em 1.35em; border-radius: var(--radius-pill);
     background: var(--btn-bg); color: var(--btn-fg); border: 1.5px solid var(--btn-bd);
@@ -156,17 +194,17 @@
     -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none;
   }
   :lang(ur) .btn { font-family: var(--font-ur); font-weight: 600; font-size: .98rem; padding-block: .35em .75em; }
-  .btn:hover { box-shadow: var(--shadow-2); background: var(--emerald-700); }
+  .btn:hover { box-shadow: var(--shadow-2); background: var(--btn-primary-hover); }
   .btn:active { transform: scale(.97); }
   .btn--gold { --btn-bg: var(--gold-500); --btn-fg: var(--ink-900); }
   .btn--gold:hover { background: var(--gold-300); }
-  .btn--ghost { --btn-bg: transparent; --btn-fg: var(--emerald-800); --btn-bd: var(--gold-300); box-shadow: none; }
-  .btn--ghost:hover { background: var(--parchment); box-shadow: none; }
+  .btn--ghost { --btn-bg: transparent; --btn-fg: var(--link); --btn-bd: var(--gold-300); box-shadow: none; }
+  .btn--ghost:hover { background: var(--surface-2); box-shadow: none; }
   .btn--on-dark.btn--ghost { --btn-fg: var(--gold-100); --btn-bd: rgb(232 213 163 / .45); }
   .btn--on-dark.btn--ghost:hover { background: rgb(255 253 248 / .08); }
   .btn--block { inline-size: 100%; }
   .btn--small { min-block-size: 2.75rem; font-size: .9rem; padding-inline: 1em; }
-  .link-btn { display: inline-flex; align-items: center; gap: .4em; min-block-size: 2.75rem; background: none; border: 0; padding: .4em .2em; color: var(--emerald-700); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold-300); text-underline-offset: .3em; font-size: .95rem; }
+  .link-btn { display: inline-flex; align-items: center; gap: .4em; min-block-size: 2.75rem; background: none; border: 0; padding: .4em .2em; color: var(--link-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold-300); text-underline-offset: .3em; font-size: .95rem; }
   .link-btn:hover { text-decoration-color: currentColor; }
 
   /* ornament divider */
@@ -177,9 +215,9 @@
   .divider svg { inline-size: 1.4rem; block-size: 1.4rem; }
 
   /* section heading */
-  .eyebrow { display: block; color: var(--gold-text); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+  .eyebrow { display: block; color: var(--accent-text); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
   :lang(ur) .eyebrow { letter-spacing: 0; text-transform: none; font-size: .95rem; font-weight: 600; }
-  .section-title { font-size: clamp(1.8rem, 5vw, 2.4rem); color: var(--emerald-900); }
+  .section-title { font-size: clamp(1.8rem, 5vw, 2.4rem); color: var(--heading); }
   :lang(ur) .section-title { font-size: clamp(1.7rem, 5vw, 2.2rem); }
 
   /* toast */
@@ -191,26 +229,26 @@
   .toast.is-on { opacity: 1; transform: none; }
 
   /* bottom sheet dialog */
-  .sheet { inline-size: min(100%, 30rem); max-block-size: min(88svh, 40rem); margin: auto auto 0; border-radius: var(--radius-l) var(--radius-l) 0 0; background: var(--ivory); color: var(--ink-900); box-shadow: var(--shadow-3); padding: 0; overflow: auto; }
+  .sheet { inline-size: min(100%, 30rem); max-block-size: min(88svh, 40rem); margin: auto auto 0; border-radius: var(--radius-l) var(--radius-l) 0 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow-3); padding: 0; overflow: auto; }
   @media (min-width: 640px) { .sheet { margin: auto; border-radius: var(--radius-l); } }
   .sheet::backdrop { background: rgb(10 42 33 / .55); backdrop-filter: blur(2px); }
   .sheet__inner { padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
   .sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: .75rem; }
-  .sheet__title { font-size: 1.5rem; color: var(--emerald-900); }
+  .sheet__title { font-size: 1.5rem; color: var(--heading); }
   :lang(ur) .sheet__title { font-size: 1.35rem; }
-  .sheet__close { inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; border: 1px solid var(--line); background: var(--ivory); display: grid; place-items: center; color: var(--ink-700); }
-  .sheet__close:hover { background: var(--parchment); }
-  .option { display: flex; align-items: center; gap: .9rem; inline-size: 100%; padding: .9rem 1rem; border-radius: var(--radius-m); border: 1px solid var(--line); background: #fff; text-decoration: none; color: var(--ink-900); text-align: start; transition: background-color var(--dur-2), border-color var(--dur-2), transform var(--dur-1); }
+  .sheet__close { inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); display: grid; place-items: center; color: var(--text-2); }
+  .sheet__close:hover { background: var(--surface-2); }
+  .option { display: flex; align-items: center; gap: .9rem; inline-size: 100%; padding: .9rem 1rem; border-radius: var(--radius-m); border: 1px solid var(--border); background: var(--raised-2); text-decoration: none; color: var(--text); text-align: start; transition: background-color var(--dur-2), border-color var(--dur-2), transform var(--dur-1); }
   .option + .option { margin-block-start: .6rem; }
-  .option:hover { background: var(--parchment); border-color: var(--gold-300); }
+  .option:hover { background: var(--surface-2); border-color: var(--gold-300); }
   .option:active { transform: scale(.99); }
-  .option--primary { border-color: var(--gold-500); background: linear-gradient(180deg, #fff, var(--parchment)); box-shadow: var(--shadow-1); }
+  .option--primary { border-color: var(--gold-500); background: linear-gradient(180deg, var(--raised-2), var(--surface-2)); box-shadow: var(--shadow-1); }
   .option__icon { inline-size: 2.6rem; block-size: 2.6rem; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--emerald-900); color: var(--gold-200); }
   .option__text { display: grid; gap: .1rem; }
   .option__title { font-weight: 600; }
-  .option__sub { font-size: .85rem; color: var(--ink-500); }
+  .option__sub { font-size: .85rem; color: var(--text-3); }
   :lang(ur) .option__sub { font-size: .82rem; line-height: 1.9; }
-  .help { margin-block-start: 1rem; padding: .8rem 1rem; border-radius: var(--radius-m); background: var(--parchment); color: var(--ink-700); font-size: .92rem; border-inline-start: 3px solid var(--gold-500); }
+  .help { margin-block-start: 1rem; padding: .8rem 1rem; border-radius: var(--radius-m); background: var(--surface-2); color: var(--text-2); font-size: .92rem; border-inline-start: 3px solid var(--gold-500); }
 
   /* banner (in-app browsers) */
   .banner { position: sticky; inset-block-start: 0; z-index: 40; background: var(--gold-100); color: var(--ink-900); border-block-end: 1px solid var(--gold-300); padding: .6rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; font-size: .92rem; text-align: center; }
@@ -236,6 +274,24 @@
   .pill [lang="ur"] { font-family: var(--font-ur); line-height: 1.6; padding-block-end: .2em; }
   .pill [lang="en"] { font-family: var(--font-ui); }
 
+  /* ---------- switches: English / اردو and sun / crescent (a pill with a sliding thumb) ---------- */
+  .switch { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch; direction: ltr;
+    min-block-size: calc(2.75rem + 2px); padding: 0; border-radius: var(--radius-pill); border: 1px solid rgb(232 213 163 / .45); background: rgb(255 253 248 / .06); isolation: isolate; }
+  .switch::before { content: ""; position: absolute; inset-block: 3px; inset-inline-start: 3px; inline-size: calc(50% - 3px); border-radius: var(--radius-pill);
+    background: var(--gold-500); box-shadow: 0 1px 3px rgb(0 0 0 / .25); z-index: -1; transition: transform 220ms var(--ease-out); }
+  .switch[data-on="1"]::before { transform: translateX(100%); }
+  .switch__opt { position: relative; display: grid; place-items: center; min-inline-size: 2.75rem; padding: 0 .8rem; border-radius: var(--radius-pill);
+    color: var(--gold-100); font: 600 .88rem/1 var(--font-ui); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 220ms; user-select: none; }
+  .switch__opt input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .switch__opt.is-on { color: var(--ink-900); }
+  .switch__opt:has(input:focus-visible) { outline: 3px solid var(--gold-200); outline-offset: 1px; }
+  .switch__opt:lang(ur) { font-family: var(--font-ur-display); font-weight: 400; font-size: 1.05rem; line-height: 1; padding-block-end: .2em; }
+  .switch--icons .switch__opt { padding: 0 .55rem; }
+  .switch--icons .icon { inline-size: 1.15rem; block-size: 1.15rem; }
+  @media (prefers-reduced-motion: reduce) { .switch::before, .switch__opt { transition: none; } }
+  @media (max-width: 359px) { .topbar__mark { display: none; } }
+  @media (max-width: 420px) { .topbar .js-share > span { display: none; } .topbar .js-share { padding-inline: 0; min-inline-size: 2.75rem; justify-content: center; } }
+
   /* ---------- hero ---------- */
   .hero {
     position: relative; isolation: isolate; overflow: hidden; color: var(--gold-100);
@@ -249,8 +305,8 @@
   .arch__frame path { vector-effect: non-scaling-stroke; }
   .hero__bismi { font-family: var(--font-ur-display); font-size: 1.35rem; color: var(--gold-200); line-height: 2; }
   .hero__label { margin-block-start: .4rem; }
-  .hero__label [lang="ur"] { font-family: var(--font-ur-display); font-size: 1.45rem; color: var(--gold-200); }
-  .hero__label [lang="en"] { font-family: var(--font-ui); font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-300); }
+  .hero__label [data-lang="ur"] { font-family: var(--font-ur-display); font-size: 1.45rem; color: var(--gold-200); }
+  .hero__label [data-lang="en"] { font-family: var(--font-ui); font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-300); }
   .hero__names { margin-block: 1.25rem 1rem; color: var(--ivory); }
   .hero__name { display: block; font-size: clamp(2.6rem, 11vw, 3.6rem); line-height: 1.15; }
   :lang(ur) .hero__name { font-family: var(--font-naskh); font-weight: 700; font-size: clamp(2.6rem, 11.5vw, 3.6rem); line-height: 1.45; }
@@ -272,75 +328,75 @@
   .scroll-cue { position: absolute; inset-block-end: max(1rem, env(safe-area-inset-bottom)); inset-inline: 0; margin-inline: auto; inline-size: 2.75rem; block-size: 2.75rem; display: grid; place-items: center; color: var(--gold-300); border-radius: 50%; }
 
   /* ---------- letter ---------- */
-  .letter { background: var(--ivory); overflow: hidden; }
+  .letter { background: var(--surface); overflow: hidden; }
   .letter__vine { position: absolute; inline-size: clamp(6rem, 20vw, 10rem); aspect-ratio: 240 / 520; pointer-events: none; opacity: .75; }
   .letter__vine--a { inset-block-start: -.5rem; inset-inline-end: -1.5rem; }
   .letter__vine--b { inset-block-end: -.5rem; inset-inline-start: -1.5rem; transform: rotate(180deg); }
   [dir="ltr"] .letter__vine--a { transform: scaleX(-1); }
   [dir="ltr"] .letter__vine--b { transform: rotate(180deg) scaleX(-1); }
   .letter__body { position: relative; text-align: center; }
-  .salutation { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; color: var(--ink-700); font-size: 1.02rem; }
-  .salutation__name { font-weight: 700; color: var(--ink-900); }
-  .salutation__blank { display: inline-block; inline-size: 6rem; border-block-end: 1.5px dotted var(--ink-500); vertical-align: middle; }
-  .letter__title { font-size: clamp(2rem, 7vw, 2.7rem); color: var(--emerald-900); margin-block-start: .6rem; }
+  .salutation { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; color: var(--text-2); font-size: 1.02rem; }
+  .salutation__name { font-weight: 700; color: var(--text); }
+  .salutation__blank { display: inline-block; inline-size: 6rem; border-block-end: 1.5px dotted var(--text-3); vertical-align: middle; }
+  .letter__title { font-size: clamp(2rem, 7vw, 2.7rem); color: var(--heading); margin-block-start: .6rem; }
   :lang(ur) .letter__title { font-size: clamp(1.9rem, 7vw, 2.5rem); }
-  .letter__lead { color: var(--gold-text); font-weight: 600; font-size: 1.1rem; }
+  .letter__lead { color: var(--accent-text); font-weight: 600; font-size: 1.1rem; }
   :lang(en) .letter__lead { font-family: var(--font-en-display); font-style: italic; font-size: 1.35rem; font-weight: 500; }
   .person { margin-block-start: 1.2rem; }
-  .person__name { font-size: clamp(2rem, 8vw, 2.8rem); color: var(--ink-900); line-height: 1.5; }
+  .person__name { font-size: clamp(2rem, 8vw, 2.8rem); color: var(--text); line-height: 1.5; }
   :lang(ur) .person__name { font-family: var(--font-ur-display); font-weight: 400; font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.85; }
   :lang(en) .person__name { font-family: var(--font-en-display); font-weight: 600; line-height: 1.2; }
-  .person__hon { font-size: .55em; color: var(--ink-700); margin-inline-end: .1em; }
-  .person__lineage { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4rem; color: var(--ink-700); font-size: .98rem; }
+  .person__hon { font-size: .55em; color: var(--text-2); margin-inline-end: .1em; }
+  .person__lineage { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4rem; color: var(--text-2); font-size: .98rem; }
   :lang(en) .person__lineage { font-size: 1rem; margin-block-start: .35rem; }
-  .with { display: flex; align-items: center; gap: .9rem; max-inline-size: 22rem; margin: 1rem auto 0; color: var(--ink-700); }
-  .with::before, .with::after { content: ""; flex: 1; block-size: 1px; background: var(--line); }
+  .with { display: flex; align-items: center; gap: .9rem; max-inline-size: 22rem; margin: 1rem auto 0; color: var(--text-2); }
+  .with::before, .with::after { content: ""; flex: 1; block-size: 1px; background: var(--border); }
   .with span { font-family: var(--font-ur-display); font-size: 1.2rem; }
   :lang(en) .with span { font-family: var(--font-en-display); font-style: italic; font-size: 1.3rem; }
-  .letter__text { margin-block-start: 1.6rem; font-weight: 600; color: var(--ink-900); font-size: 1.08rem; max-inline-size: 34rem; margin-inline: auto; text-wrap: balance; }
+  .letter__text { margin-block-start: 1.6rem; font-weight: 600; color: var(--text); font-size: 1.08rem; max-inline-size: 34rem; margin-inline: auto; text-wrap: balance; }
   :lang(en) .letter__text { font-family: var(--font-en-display); font-size: 1.3rem; font-weight: 500; line-height: 1.5; }
-  .hosts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin-block-start: 2rem; padding-block: 1.25rem; border-block: 1px solid var(--line); text-align: start; }
-  .hosts__title { font-weight: 700; color: var(--emerald-900); font-size: 1.05rem; }
+  .hosts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin-block-start: 2rem; padding-block: 1.25rem; border-block: 1px solid var(--border); text-align: start; }
+  .hosts__title { font-weight: 700; color: var(--heading); font-size: 1.05rem; }
   :lang(en) .hosts__title { font-family: var(--font-en-display); font-size: 1.2rem; font-weight: 600; }
-  .hosts li { color: var(--ink-700); font-size: .98rem; }
+  .hosts li { color: var(--text-2); font-size: .98rem; }
   :lang(en) .hosts li { font-size: 1rem; line-height: 1.5; margin-block-start: .2rem; }
   @media (max-width: 420px) { .hosts { grid-template-columns: 1fr; text-align: center; } }
 
   /* ---------- programme ---------- */
-  .programme { background: var(--parchment); }
+  .programme { background: var(--surface-2); }
   .programme::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); background-size: 64px; opacity: .35; pointer-events: none; }
   .programme > * { position: relative; }
-  .details { margin-block-start: 2rem; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow-1); padding: clamp(1.25rem, 4vw, 2rem); text-align: center; }
-  .details__audience { color: var(--ink-500); font-size: .95rem; }
-  .details__date { font-size: 1.35rem; font-weight: 700; color: var(--emerald-900); margin-block-start: .15rem; }
+  .details { margin-block-start: 2rem; background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-l); box-shadow: var(--shadow-1); padding: clamp(1.25rem, 4vw, 2rem); text-align: center; }
+  .details__audience { color: var(--text-3); font-size: .95rem; }
+  .details__date { font-size: 1.35rem; font-weight: 700; color: var(--heading); margin-block-start: .15rem; }
   :lang(en) .details__date { font-family: var(--font-en-display); font-size: 1.7rem; font-weight: 600; }
   .timeline { display: grid; gap: .25rem; max-inline-size: 20rem; margin: 1rem auto 0; }
   .timeline li { display: flex; align-items: center; gap: .75rem; padding-block: .3rem; }
   .timeline__dot { inline-size: .7rem; block-size: .7rem; border-radius: 50%; border: 2px solid var(--gold-500); flex: none; }
-  .timeline__label { color: var(--ink-700); }
+  .timeline__label { color: var(--text-2); }
   .timeline__line { flex: 1; border-block-end: 1.5px dotted var(--gold-300); }
-  .timeline__time { font-weight: 700; color: var(--ink-900); font-size: 1.05rem; }
-  .pk-note { font-size: .8rem; color: var(--ink-500); }
-  .details__venue { margin-block-start: 1.1rem; padding-block-start: 1.1rem; border-block-start: 1px solid var(--line); }
-  .details__venue-name { font-size: 1.6rem; color: var(--ink-900); line-height: 1.6; }
+  .timeline__time { font-weight: 700; color: var(--text); font-size: 1.05rem; }
+  .pk-note { font-size: .8rem; color: var(--text-3); }
+  .details__venue { margin-block-start: 1.1rem; padding-block-start: 1.1rem; border-block-start: 1px solid var(--border); }
+  .details__venue-name { font-size: 1.6rem; color: var(--text); line-height: 1.6; }
   :lang(ur) .details__venue-name { font-family: var(--font-ur-display); font-size: 1.7rem; line-height: 1.9; }
   :lang(en) .details__venue-name { font-family: var(--font-en-display); font-weight: 600; font-size: 1.8rem; line-height: 1.3; }
-  .details__venue-addr { color: var(--ink-700); }
-  .localtime { margin-block-start: .9rem; font-size: .92rem; color: var(--gold-text); }
+  .details__venue-addr { color: var(--text-2); }
+  .localtime { margin-block-start: .9rem; font-size: .92rem; color: var(--accent-text); }
 
   .actions { display: grid; gap: 1rem; margin-block-start: 1.5rem; }
   @media (min-width: 640px) { .actions { grid-template-columns: 1fr 1fr; } }
-  .tile { background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1.25rem; box-shadow: var(--shadow-1); display: grid; gap: .8rem; align-content: start; text-align: center; transition: box-shadow var(--dur-3) var(--ease-out), border-color var(--dur-3); }
+  .tile { background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-l); padding: 1.25rem; box-shadow: var(--shadow-1); display: grid; gap: .8rem; align-content: start; text-align: center; transition: box-shadow var(--dur-3) var(--ease-out), border-color var(--dur-3); }
   .tile.is-highlight { border-color: var(--gold-500); box-shadow: 0 0 0 4px rgb(201 162 74 / .25), var(--shadow-2); }
-  .tile__head { display: flex; align-items: center; justify-content: center; gap: .5rem; color: var(--emerald-900); font-weight: 700; }
+  .tile__head { display: flex; align-items: center; justify-content: center; gap: .5rem; color: var(--heading); font-weight: 700; }
   :lang(en) .tile__head { font-family: var(--font-en-display); font-size: 1.3rem; font-weight: 600; }
-  .tile__note { font-size: .85rem; color: var(--ink-500); }
+  .tile__note { font-size: .85rem; color: var(--text-3); }
   :lang(ur) .tile__note { font-size: .85rem; line-height: 1.9; }
   .tile__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1rem; }
   .qr-box { display: grid; justify-items: center; gap: .4rem; }
   .qr { inline-size: 9.5rem; aspect-ratio: 1; padding: .4rem; background: #fff; border-radius: var(--radius-m); border: 1px solid var(--line); }
   .qr svg { inline-size: 100%; block-size: 100%; }
-  .qr-caption { font-size: .8rem; color: var(--ink-500); }
+  .qr-caption { font-size: .8rem; color: var(--text-3); }
   /* on phones the QR codes are tucked away (you can't scan your own screen) */
   .qr-toggle { display: none; }
   @media (max-width: 767px) {
@@ -351,7 +407,7 @@
 
   .etiquette { display: grid; gap: .75rem; margin-block-start: 1.5rem; }
   @media (min-width: 640px) { .etiquette { grid-template-columns: 1fr 1fr; } }
-  .note { display: flex; align-items: flex-start; gap: .8rem; padding: .9rem 1rem; border-radius: var(--radius-m); background: rgb(255 253 248 / .7); border: 1px dashed var(--gold-300); color: var(--ink-700); font-size: .95rem; text-align: start; }
+  .note { display: flex; align-items: flex-start; gap: .8rem; padding: .9rem 1rem; border-radius: var(--radius-m); background: var(--note-bg); border: 1px dashed var(--gold-300); color: var(--text-2); font-size: .95rem; text-align: start; }
   .note .icon { color: var(--gold-600); margin-block-start: .3em; }
   :lang(ur) .note .icon { margin-block-start: .55em; }
 
@@ -376,15 +432,16 @@
   .footer__names { font-family: var(--font-ur-display); font-size: 1.5rem; color: var(--gold-100); line-height: 2; }
   :lang(en) .footer__names { font-family: var(--font-en-display); font-size: 1.7rem; line-height: 1.4; }
   .footer__date { font-size: .95rem; opacity: .85; }
-  .footer__actions { margin-block-start: 1.25rem; display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
+  .footer__switches { margin-block-start: 1.25rem; display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
+  .footer__actions { margin-block-start: 1rem; display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
 
   /* ---------- dock (phones) ---------- */
-  .dock { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 35; display: none; padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom)); background: rgb(255 253 248 / .92); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-block-start: 1px solid var(--line); box-shadow: 0 -6px 24px rgb(31 26 18 / .08); transform: translateY(110%); transition: transform var(--dur-3) var(--ease-out); }
+  .dock { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 35; display: none; padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom)); background: var(--dock-bg); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-block-start: 1px solid var(--border); box-shadow: 0 -6px 24px rgb(31 26 18 / .08); transform: translateY(110%); transition: transform var(--dur-3) var(--ease-out); }
   .dock.is-on { transform: none; }
   .dock__row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; max-inline-size: 30rem; margin-inline: auto; }
-  .dock__btn { display: grid; justify-items: center; gap: .1rem; padding: .35rem .25rem; border-radius: var(--radius-m); background: none; border: 0; color: var(--emerald-800); text-decoration: none; font-size: .78rem; font-weight: 600; min-block-size: 3rem; }
+  .dock__btn { display: grid; justify-items: center; gap: .1rem; padding: .35rem .25rem; border-radius: var(--radius-m); background: none; border: 0; color: var(--link); text-decoration: none; font-size: .78rem; font-weight: 600; min-block-size: 3rem; }
   :lang(ur) .dock__btn { font-size: .78rem; line-height: 1.7; }
-  .dock__btn:active { background: var(--parchment); }
+  .dock__btn:active { background: var(--surface-2); }
   .dock__btn .icon { inline-size: 1.4rem; block-size: 1.4rem; }
   @media (max-width: 767px) { .js .dock { display: block; } }
 
@@ -436,8 +493,8 @@
 
   /* ---------- contact ---------- */
   .contact { display: grid; justify-items: center; gap: .6rem; margin-block-start: 1.5rem; }
-  .contact__title { color: var(--ink-700); }
-  .contact__name { font-weight: 700; color: var(--ink-900); }
+  .contact__title { color: var(--text-2); }
+  .contact__name { font-weight: 700; color: var(--text); }
   .contact__phone { font-family: var(--font-ui); direction: ltr; unicode-bidi: isolate; }
   .contact__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 
@@ -447,7 +504,7 @@
 
 @layer utilities {
   .mt-1 { margin-block-start: var(--s-2); } .mt-2 { margin-block-start: var(--s-4); } .mt-3 { margin-block-start: var(--s-5); }
-  .muted { color: var(--ink-500); }
+  .muted { color: var(--text-3); }
 }
 
 @layer motion {
@@ -471,7 +528,10 @@
 @layer utilities {
   @media (forced-colors: active) {
     .hero__name { background: none; -webkit-text-fill-color: currentColor; color: CanvasText; }
-    .btn, .pill, .dock__btn, .option, .link-btn { border: 1px solid ButtonText; }
+    .btn, .pill, .dock__btn, .option, .link-btn, .switch { border: 1px solid ButtonText; }
+    .switch::before { display: none; }
+    .switch__opt { color: CanvasText; }
+    .switch__opt.is-on { color: CanvasText; outline: 2px solid Highlight; outline-offset: -4px; }
     .icon { color: currentColor; }
   }
 }
@@ -480,7 +540,12 @@
   @media print {
     .intro, .dock, .topbar, .toast, .banner, .scroll-cue, .hero__cta, .card-promo__actions, .qr-toggle, .footer__actions, .tile .btn, .tile__links, .contact__actions, dialog { display: none !important; }
     #tile-cal { display: grid !important; }
-    html, body { background: #fff; }
+    html, body { background: #fff; color: var(--ink-900); }
+    :root[data-theme="dark"] { color-scheme: light;
+      --surface: var(--ivory); --surface-2: var(--parchment); --raised: var(--ivory); --raised-2: #fff;
+      --text: var(--ink-900); --text-2: var(--ink-700); --text-3: var(--ink-500);
+      --heading: var(--emerald-900); --accent-text: var(--gold-text); --link: var(--emerald-800); --link-2: var(--emerald-700);
+      --border: var(--line); --note-bg: rgb(255 253 248 / .7); --btn-primary: var(--emerald-800); --btn-primary-fg: var(--ivory); }
     .hero { min-block-size: auto; background: #fff; color: var(--ink-900); padding-block: 1rem; }
     .hero::before, .programme::before, .card-promo::before { display: none; }
     .hero__name, .hero__date, .chip__n { color: var(--ink-900); }
@@ -492,7 +557,7 @@
 }
 </style>
 </head>
-<body>
+<body class="notranslate">
 <a class="skip-link" href="#letter"><span data-lang="ur">دعوت نامے پر جائیں</span><span data-lang="en">Skip to invitation</span></a>
 
 <!-- Icon sprite and ornaments -->
@@ -501,6 +566,8 @@
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.2v4M10 15.2h4"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
     <symbol id="i-card" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 8h7M8.5 11.5h7M10 15h4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M15.5 3.6a8.6 8.6 0 1 0 4.9 13.9A7 7 0 0 1 15.5 3.6z"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
     <symbol id="i-nocam" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M9 5h6l1.5 2H19a1.5 1.5 0 0 1 1.5 1.5v8.5M17.5 19.5h-12A1.5 1.5 0 0 1 4 18V8.5A1.5 1.5 0 0 1 5.5 7"/><path d="M10 10.3a3 3 0 0 0 4 4"/></symbol>
@@ -545,7 +612,7 @@
 
 <!-- ============ Intro envelope ============ -->
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
-  <button type="button" class="pill intro__lang js-lang"><span lang="en" data-lang="ur">English</span><span lang="ur" data-lang="en">اردو</span></button>
+  <div class="intro__lang"><div class="switch js-lang-switch" role="radiogroup" aria-label="Language"><label class="switch__opt" lang="en"><input type="radio" name="lang-intro" value="en" checked>English</label><label class="switch__opt" lang="ur"><input type="radio" name="lang-intro" value="ur">اردو</label></div></div>
   <button type="button" class="pill intro__skip js-skip"><span data-lang="ur">آگے بڑھیں</span><span data-lang="en">Skip</span></button>
   <div class="intro__stage">
     <h2 class="intro__title" id="intro-title"><span data-lang="ur">آپ کے نام ایک دعوت نامہ</span><span data-lang="en">An invitation for you</span></h2>
@@ -630,7 +697,8 @@
   <span class="topbar__mark" aria-hidden="true"><svg class="icon icon--gold"><use href="#star8"/></svg></span>
   <div class="topbar__actions">
     <button type="button" class="pill js-share"><svg class="icon"><use href="#i-share"/></svg><span data-lang="ur">بھیجیں</span><span data-lang="en">Share</span></button>
-    <button type="button" class="pill js-lang"><span lang="en" data-lang="ur">English</span><span lang="ur" data-lang="en">اردو</span></button>
+    <div class="switch js-lang-switch" role="radiogroup" aria-label="Language"><label class="switch__opt" lang="en"><input type="radio" name="lang-top" value="en" checked>English</label><label class="switch__opt" lang="ur"><input type="radio" name="lang-top" value="ur">اردو</label></div>
+    <div class="switch switch--icons js-theme-switch" role="radiogroup" aria-label="Theme"><label class="switch__opt"><input type="radio" name="theme-top" value="light" checked aria-label="Light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></label><label class="switch__opt"><input type="radio" name="theme-top" value="dark" aria-label="Dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></label></div>
   </div>
 </header>
 
@@ -811,9 +879,9 @@
   <svg class="icon icon--gold footer__star" aria-hidden="true"><use href="#star8"/></svg>
   <p class="footer__names"><span data-lang="ur">حذیفہ و انابیہ</span><span data-lang="en">Huzaifa &amp; Anabia</span></p>
   <p class="footer__date"><span data-lang="ur" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</span><span data-lang="en" data-bind="display.en.dateLine">Sunday, 17 January 2027</span></p>
+  <div class="footer__switches"><div class="switch js-lang-switch" role="radiogroup" aria-label="Language"><label class="switch__opt" lang="en"><input type="radio" name="lang-foot" value="en" checked>English</label><label class="switch__opt" lang="ur"><input type="radio" name="lang-foot" value="ur">اردو</label></div><div class="switch switch--icons js-theme-switch" role="radiogroup" aria-label="Theme"><label class="switch__opt"><input type="radio" name="theme-foot" value="light" checked aria-label="Light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></label><label class="switch__opt"><input type="radio" name="theme-foot" value="dark" aria-label="Dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></label></div></div>
   <div class="footer__actions">
     <button type="button" class="btn btn--small btn--ghost btn--on-dark js-share"><svg class="icon"><use href="#i-share"/></svg><span data-lang="ur">دعوت نامہ بھیجیں</span><span data-lang="en">Share invitation</span></button>
-    <button type="button" class="btn btn--small btn--ghost btn--on-dark js-lang"><span lang="en" data-lang="ur">English</span><span lang="ur" data-lang="en">اردو</span></button>
     <button type="button" class="btn btn--small btn--ghost btn--on-dark js-replay"><svg class="icon"><use href="#i-mail"/></svg><span data-lang="ur">لفافہ دوبارہ کھولیں</span><span data-lang="en">Open the envelope again</span></button>
   </div>
 </footer>
@@ -872,6 +940,11 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   };
+  // the guest's own choices, remembered for a year (preferences only: nothing else is stored)
+  const cookie = {
+    get(n) { const m = document.cookie.match(new RegExp(`(?:^|; )${n}=([^;]*)`)); return m ? m[1] : null; },
+    set(n, v) { document.cookie = `${n}=${v}; Max-Age=31536000; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`; },
+  };
 
   /* ---------------- environment ---------------- */
   function detectEnv(ua, touchPoints) {
@@ -912,6 +985,7 @@
       copyFail: 'لنک کاپی نہیں ہو سکا',
       shareText: 'دعوتِ ولیمہ: {names}\n{date}\n{venue}',
       rsvp: 'السلام علیکم! ان شاء اللہ ہم {date} کو ولیمہ کی تقریب میں شرکت کریں گے۔',
+      langLabel: 'زبان', themeLabel: 'رنگ', light: 'روشن', dark: 'تاریک', share: 'بھیجیں',
       help: {
         'ios-safari': 'فون کا کیلنڈر منتخب کریں، پھر اگلی اسکرین پر «Add All» دبائیں۔ تینوں یاد دہانیاں شامل ہو جائیں گی۔',
         'ios-other': 'آئی فون پر کیلنڈر میں شامل کرنے کا بہترین طریقہ سفاری ہے۔ لنک کاپی کر کے سفاری میں کھولیں، یا گوگل کیلنڈر استعمال کریں۔',
@@ -934,6 +1008,7 @@
       copyFail: 'Could not copy the link',
       shareText: 'Walima invitation: {names}\n{date}\n{venue}',
       rsvp: 'Assalamu alaikum! In sha Allah we will attend the Walima on {date}.',
+      langLabel: 'Language', themeLabel: 'Theme', light: 'Light', dark: 'Dark', share: 'Share',
       help: {
         'ios-safari': 'Choose Phone calendar, then tap “Add All” on the next screen. All three reminders are included.',
         'ios-other': 'On iPhone, adding to Calendar works best in Safari. Copy the link and open it in Safari, or use Google Calendar.',
@@ -947,11 +1022,154 @@
   const lang = () => (html.lang === 'en' ? 'en' : 'ur');
   const t = (key) => dict[lang()][key];
   const fmtNum = (n) => (lang() === 'ur' ? urNum(n) : String(n));
-  function setLang(l, persist = true) {
+  // the page's big blocks; each carries its own lang/dir, so a switch can move through them one frame at a time
+  const zones = () => [...$$('#main > section'), $('.footer')].filter(Boolean);
+  const setZone = (z, l) => { z.lang = l; z.dir = l === 'ur' ? 'rtl' : 'ltr'; };
+  function setLang(l, persist = true, only = zones()) {
     html.lang = l; html.dir = l === 'ur' ? 'rtl' : 'ltr';
+    only.forEach((z) => setZone(z, l));
     document.title = dict[l].title;
-    if (persist) store.set('walima-lang', l);
+    if (persist) {
+      cookie.set('walima_lang', l);
+      try { localStorage.removeItem('walima-lang'); } catch (e) { /* the cookie is the record now */ }
+    }
+    syncSwitches();
+    $$('.topbar .js-share').forEach((b) => b.setAttribute('aria-label', t('share'))); // its words hide on small phones
     renderCountdown(); renderLocalTime(); renderHelp(); applySalutation(); renderContact();
+  }
+
+  /* ---------------- switches: language and theme ---------------- */
+  const theme = () => (html.dataset.theme === 'dark' ? 'dark' : 'light');
+  function syncSwitches() {
+    const sync = (sel, value, label, name) => $$(sel).forEach((g) => {
+      g.dataset.on = $$('input', g)[1].value === value ? '1' : '0';
+      g.setAttribute('aria-label', t(label));
+      $$('input', g).forEach((i) => {
+        i.checked = i.value === value;
+        i.closest('label').classList.toggle('is-on', i.checked);
+        if (name) i.setAttribute('aria-label', t(i.value));
+      });
+    });
+    sync('.js-lang-switch', lang(), 'langLabel', false);
+    sync('.js-theme-switch', theme(), 'themeLabel', true);
+  }
+  // the other language's fonts, so a switch never waits on the network
+  const FONTS = {
+    ur: ['400 1em "Noto Nastaliq Urdu"', '600 1em "Noto Nastaliq Urdu"', '700 1em "Noto Nastaliq Urdu"', '400 1em "Gulzar"', '700 1em "Amiri"'],
+    en: ['500 1em "Cormorant Garamond"', '600 1em "Cormorant Garamond"', 'italic 500 1em "Cormorant Garamond"'],
+  };
+  const SAMPLE = { ur: 'ولیمہ', en: 'Walima' };
+  const warmed = {};
+  // Downloading is half of it: the first layout of each word in a Nastaliq font also shapes it (costly on a
+  // slow phone); the browser then caches the shaped words. So, in idle moments after the envelope has opened,
+  // each section is laid out once in the other language, invisibly, inside a closed shadow root (out of reach of
+  // scripts, tests and screen readers) that carries the page's styles: one section per idle moment.
+  const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 150));
+  function preShape(l) {
+    if (!window.CSSStyleSheet || !('adoptedStyleSheets' in ShadowRoot.prototype)) return Promise.resolve();
+    return new Promise((done) => {
+      const host = document.createElement('div');
+      host.setAttribute('aria-hidden', 'true'); host.inert = true;
+      host.style.cssText = 'position:absolute;inset-inline-start:-300vw;inset-block-start:0;inline-size:100vw;visibility:hidden;pointer-events:none;overflow:hidden;block-size:0';
+      const shadow = host.attachShadow({ mode: 'closed' });
+      const sheet = new CSSStyleSheet();
+      try { sheet.replaceSync($$('style').map((st) => st.textContent).join('\n')); } catch (e) { done(); return; }
+      shadow.adoptedStyleSheets = [sheet];
+      document.body.append(host);
+      const queue = zones();
+      const step = () => {
+        const z = queue.shift();
+        if (!z) { host.remove(); done(); return; }
+        const copy = z.cloneNode(true);
+        copy.removeAttribute('id'); copy.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
+        copy.style.inlineSize = `${z.offsetWidth}px`; copy.style.contentVisibility = 'visible';
+        setZone(copy, l);
+        const top = document.createElement('div'); top.className = 'js'; top.append(copy);
+        shadow.replaceChildren(top);
+        void copy.offsetHeight; // lay it out: this is what shapes the words
+        idle(step);
+      };
+      idle(step);
+    });
+  }
+  function warmFonts(l) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    warmed[l] = warmed[l] || Promise.all(FONTS[l].map((f) => document.fonts.load(f, SAMPLE[l]))).then(() => preShape(l)).catch(() => {});
+    return warmed[l];
+  }
+  const slowNet = () => { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))); };
+  // After a language switch the blocks on screen settle in from top to bottom: opacity and transform only (GPU),
+  // started after the switch itself, so it never delays it. (A View Transition snapshot cost ~0.8 s on a slow phone.)
+  function cascade() {
+    if (reduceMotion.matches || !Element.prototype.animate) return;
+    const vh = innerHeight;
+    // look inside on-screen sections only: measuring inside an off-screen one would force its layout
+    const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.height && r.bottom > 0 && r.top < vh; };
+    const blocks = [$('.topbar'), ...$$('.hero, #main > .section, .footer').filter(onScreen)
+      .flatMap((sec) => $$(sec.matches('.footer') ? ':scope > *' : '.hero-item, .reveal.is-in', sec))];
+    blocks.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (!r.height || r.bottom <= 0 || r.top >= vh) return;
+      el.animate([{ opacity: 0.12, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 320, delay: Math.round((Math.max(0, r.top) / vh) * 260), easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' });
+    });
+  }
+  // keep the section being read in place when the direction flips (RTL ↔ LTR changes heights)
+  function anchorScroll(run) {
+    const top = [...$$('#main > section, #main > header, .hero')].find((el) => el.getBoundingClientRect().bottom > 0);
+    const before = top ? top.getBoundingClientRect().top : 0;
+    run();
+    if (top && scrollY > 0) window.scrollTo({ top: scrollY + top.getBoundingClientRect().top - before, behavior: 'instant' });
+  }
+  let switching = false, switchId = 0;
+  const nextFrame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+  // Progressive switch: what is on screen (and the top bar, title, dialogs) changes at once; every other block
+  // follows in its own frame, below the screen first, top to bottom. Laying out Urdu for the first time is
+  // costly (Nastaliq), so this keeps each step short and the page responsive.
+  async function switchLang(l) {
+    // a newer tap always wins: an older switch still moving through the page stops where it is
+    const id = ++switchId;
+    const pending = zones().some((z) => z.lang !== lang());
+    if (l === lang() && !pending) { syncSwitches(); return; }
+    switching = true;
+    // at most 300 ms for the new fonts; the text upgrades by itself if they arrive later
+    await Promise.race([warmFonts(l), new Promise((r) => setTimeout(r, 300))]);
+    if (id !== switchId) return;
+    try {
+      const all = zones(), vh = innerHeight;
+      const box = new Map(all.map((z) => [z, z.getBoundingClientRect()]));
+      const now = all.filter((z) => box.get(z).bottom > 0 && box.get(z).top < vh);
+      const below = all.filter((z) => box.get(z).top >= vh);
+      const above = all.filter((z) => box.get(z).bottom <= 0).reverse();
+      anchorScroll(() => setLang(l, true, now));
+      cascade();
+      const anchor = now[0], at = anchor ? anchor.getBoundingClientRect().top : 0;
+      for (const z of [...below, ...above]) {
+        await nextFrame();
+        if (id !== switchId) return; // a newer switch took over
+        if (z.lang === l) continue;
+        setZone(z, l);
+        // a block above the screen changed height: keep what is being read in place
+        if (anchor && box.get(z).bottom <= 0) {
+          const d = anchor.getBoundingClientRect().top - at;
+          if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+        }
+      }
+    } finally { if (id === switchId) switching = false; }
+  }
+  function setTheme(th, persist = true) {
+    html.dataset.theme = th;
+    if (persist) cookie.set('walima_theme', th);
+    syncSwitches();
+  }
+  function switchTheme(th) {
+    if (th !== theme()) setTheme(th); // instant: one attribute, colours come from custom properties
+  }
+  // native radio groups: tap, or arrow keys (the browser moves the choice); warm the fonts on first touch
+  function wireSwitch(g, act) {
+    g.addEventListener('pointerdown', () => warmFonts(lang() === 'ur' ? 'en' : 'ur'), { once: true, passive: true });
+    g.addEventListener('focusin', () => warmFonts(lang() === 'ur' ? 'en' : 'ur'), { once: true });
+    g.addEventListener('change', (e) => { if (e.target.checked) act(e.target.value, e.target.closest('label')); });
   }
 
   /* ---------------- contact & RSVP (only when a number is configured) ---------------- */
@@ -1159,8 +1377,20 @@
   if (env.inApp) $('#inapp-banner').hidden = false;
   $('.js-banner-close').addEventListener('click', () => { $('#inapp-banner').hidden = true; });
 
-  /* ---------------- language toggle ---------------- */
-  $$('.js-lang').forEach((b) => b.addEventListener('click', () => setLang(lang() === 'ur' ? 'en' : 'ur')));
+  /* ---------------- language and theme switches ---------------- */
+  $$('.js-lang-switch').forEach((g) => wireSwitch(g, (l) => switchLang(l)));
+  $$('.js-theme-switch').forEach((g) => wireSwitch(g, (th) => switchTheme(th)));
+  // no saved theme: follow the device when it changes (e.g. at sunset)
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (e) => { if (!cookie.get('walima_theme')) setTheme(e.matches ? 'dark' : 'light', false); });
+  // warm the other language's fonts once the page is quiet (not on Save-Data or 2G)
+  addEventListener('load', () => {
+    if (slowNet()) return;
+    const go = () => (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => warmFonts(lang() === 'ur' ? 'en' : 'ur'), { timeout: 4000 });
+    // not while the envelope is opening: wait until it has gone (closing it adds .no-intro to <html>)
+    if (html.classList.contains('no-intro')) go();
+    else new MutationObserver((_, o) => { if (html.classList.contains('no-intro')) { o.disconnect(); setTimeout(go, 1000); } })
+      .observe(html, { attributes: true, attributeFilter: ['class'] });
+  });
 
   /* ---------------- reveal on scroll ---------------- */
   const revealEls = $$('.reveal');
@@ -1397,7 +1627,7 @@
   }
 
   /* test hook */
-  window.Walima = { env, calMode: mode, detectEnv, countdownState, cleanName, setLang, openEnvelope, showIntro, openSheet, dict, data, get lang() { return lang(); } };
+  window.Walima = { env, calMode: mode, detectEnv, countdownState, cleanName, setLang, switchLang, setTheme, switchTheme, openEnvelope, showIntro, openSheet, dict, data, get lang() { return lang(); }, get theme() { return theme(); }, get switching() { return switching; }, warmed };
 })();
 </script>
 </body>

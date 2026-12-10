@@ -288,7 +288,7 @@
     const p = new URLSearchParams();
     if (g.name) p.set('to', g.name);
     if (g.name && g.sal !== 'x') p.set('s', g.sal);
-    if (g.lang === 'en') p.set('lang', 'en');
+    if (g.lang === 'ur') p.set('lang', 'ur'); // the site opens in English unless told (or the guest chose Urdu before)
     const qs = p.toString();
     return qs ? `${SITE}?${qs}` : SITE;
   }

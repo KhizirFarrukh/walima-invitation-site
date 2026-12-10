@@ -49,9 +49,13 @@ export const test = base.extend({
 });
 export { expect };
 
-/** Open the page with the intro already dismissed. */
-export async function openPage(page, query = '') {
-  await page.goto(`/?${query ? `${query}&` : ''}intro=0`);
+/** Open the page with the intro already dismissed. Tests read the Urdu page (RTL, Nastaliq, Urdu digits: the
+    harder case) unless they pass lang (null = the site's own default, English); the LG-* tests cover the default. */
+export async function openPage(page, query = '', { lang = 'ur' } = {}) {
+  const q = new URLSearchParams(query);
+  if (lang && !q.has('lang')) q.set('lang', lang);
+  q.set('intro', '0');
+  await page.goto(`/?${q}`);
   await page.waitForFunction(() => !!window.Walima);
 }
 
