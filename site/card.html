@@ -433,9 +433,10 @@
   }
   const batch = readBatch().slice(0, 500);
   if (batch.length) {
-    // one card per guest (host tool → batch printing)
+    // one card per guest (host tool → batch printing); copies come from the untouched sheet
+    const blank = template.cloneNode(true);
     batch.forEach((g, i) => {
-      const sheet = i === 0 ? template : template.cloneNode(true);
+      const sheet = i === 0 ? template : blank.cloneNode(true);
       sheet.removeAttribute('id');
       personalise(sheet, g.name, g.s.toLowerCase());
       const label = document.createElement('p');
