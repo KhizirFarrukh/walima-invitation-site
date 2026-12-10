@@ -168,8 +168,8 @@
   .section { padding-block: clamp(3.5rem, 9vw, 6rem); position: relative; }
   /* sections off screen are laid out only when they come near: a language switch shapes just what is visible
      (Nastaliq is expensive to lay out); their last size is remembered so nothing jumps */
-  .js .section, .js .footer { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
-  @media print { .js .section, .js .footer { content-visibility: visible; } }
+  .js .letter, .js .programme { content-visibility: auto; contain-intrinsic-size: auto 1400px; } /* the two long text sections */
+  @media print { .js .letter, .js .programme { content-visibility: visible; } }
   .stack > * + * { margin-block-start: var(--stack, var(--s-4)); }
   .center { text-align: center; }
   .skip-link { position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem; z-index: 100; background: var(--surface); color: var(--text); padding: .5rem 1rem; border-radius: var(--radius-s); box-shadow: var(--shadow-2); }
