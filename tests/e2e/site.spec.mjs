@@ -289,9 +289,9 @@ test.describe('motion', () => {
   test('MO-04 sections reveal once and never re-animate', async ({ page }) => {
     await openPage(page);
     await page.evaluate(() => {
-      window.__removed = 0;
+      window.__removed = [];
       new MutationObserver((ms) => ms.forEach((m) => {
-        if (m.oldValue?.includes('is-in') && !m.target.classList.contains('is-in')) window.__removed++;
+        if (m.oldValue?.split(/\s+/).includes('is-in') && !m.target.classList.contains('is-in')) window.__removed.push(`${m.target.tagName}.${m.oldValue} -> ${m.target.className}`);
       })).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
     });
     for (let pass = 0; pass < 2; pass++) {
@@ -300,10 +300,12 @@ test.describe('motion', () => {
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(300);
     }
-    await page.locator('.footer').scrollIntoViewIfNeeded();
-    expect(await page.evaluate(() => window.__removed)).toBe(0);
+    // a reader scrolling through: jumps can skip sections, which then reveal when reached
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y <= h; y += 250) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(40); }
+    expect(await page.evaluate(() => window.__removed)).toEqual([]);
     // every reveal that can be seen in this language has been revealed
-    expect(await page.locator('.reveal:not(.is-in)').evaluateAll((els) => els.filter((e) => e.getClientRects().length).length)).toBe(0);
+    await expect.poll(() => page.locator('.reveal:not(.is-in)').evaluateAll((els) => els.filter((e) => e.getClientRects().length).length)).toBe(0);
   });
 });
 
@@ -359,8 +361,12 @@ test.describe('language', () => {
     expect(await fam('.hero__name')).toBe('Amiri');
     await page.evaluate(() => window.Walima.setLang('en'));
     expect(await fam('#hero-names [data-lang="en"] .hero__name')).toBe('Cormorant Garamond');
-    const loaded = await page.evaluate(() => ['Noto Nastaliq Urdu', 'Gulzar', 'Amiri'].map((f) => document.fonts.check(`20px "${f}"`, 'ولیمہ')));
-    expect(loaded).toEqual([true, true, true]);
+    // a loaded face per family in use (WebKit's fonts.check() answers false for unicode-range subsets)
+    await page.evaluate(() => window.Walima.setLang('ur'));
+    const used = [...new Set([await fam('.letter__text [data-lang="ur"]'), await fam('.hero__label [data-lang="ur"]'), await fam('.hero__name')])];
+    // polled: WebKit resolves fonts.ready before the large Nastaliq file has arrived
+    await expect.poll(() => page.evaluate((fs) => fs.filter((f) => ![...document.fonts].some((ff) => ff.family.replace(/["']/g, '') === f && ff.status === 'loaded')), used),
+      { message: 'families in use but not loaded', timeout: 20000 }).toEqual([]);
   });
 
   test('I18-05 mixed direction: names and phone numbers are isolated', async ({ page }) => {
@@ -922,7 +928,8 @@ test.describe('accessibility', () => {
       stops.push(s);
       if (i < 6 && browserName === 'chromium') await page.screenshot({ path: `artifacts/focus/${project()}-${i}.png` });
     }
-    expect(stops.length).toBeGreaterThan(10);
+    // WebKit's Tab reaches buttons only (links need Safari's "Press Tab to highlight each item")
+    expect(stops.length).toBeGreaterThan(browserName === 'webkit' ? 4 : 10);
     expect(stops.filter((s) => !s.ring).map((s) => s.name), 'no focus ring').toEqual([]);
     expect(stops.filter((s) => !s.inView).map((s) => s.name), 'focused but off screen').toEqual([]);
   });
