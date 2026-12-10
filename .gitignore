@@ -25,3 +25,6 @@ reference/finalized-draft-*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+.vercel
+.env*

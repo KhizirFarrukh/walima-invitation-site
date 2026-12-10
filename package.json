@@ -16,7 +16,8 @@
     "validate": "html-validate site/*.html",
     "pdf": "node tools/print-pdf.mjs",
     "shots": "node tools/shots.mjs",
-    "check": "npm run sync:check && npm run test:unit && npm run validate && npm test"
+    "check": "npm run sync:check && npm run test:unit && npm run validate && npm test",
+    "verify:prod": "node tools/verify-prod.mjs"
   },
   "engines": {
     "node": ">=20"
