@@ -143,7 +143,7 @@ Priorities: **Must** = in the first release. **Should** = planned and expected. 
 | # | Assumption | Default used in development |
 |---|---|---|
 | AS1 | Event details in the template (27 Apr 2024, Tulip Lawn) are **placeholders**. | Placeholder **future** date `2027-03-27 (Saturday)`, 9 PM arrival, 10 PM dinner, clearly marked `TODO-CONFIRM`. |
-| AS2 | Event end time isn't on the card. | Calendar end = **12:00 AM (midnight)**, i.e. 3 h after arrival. |
+| AS2 | Event end time isn't on the card. | ~~Calendar end = 12:00 AM (midnight)~~ **Update (2026-12-10): no end time** — your decision; the calendar entry has only the start. |
 | AS3 | Time zone is Pakistan Standard Time (UTC+05:00, no DST). | `Asia/Karachi`. |
 | AS4 | Urdu is the primary language, with English optional. | Urdu default, English toggle. The card stays Urdu only. |
 | AS5 | One contact number is shown for WhatsApp/Call. | Placeholder `+92 3XX XXXXXXX`. Contact buttons are hidden until a real number is set. |

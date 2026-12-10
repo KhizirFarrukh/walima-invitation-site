@@ -18,7 +18,7 @@ The hardest requirement is **R7/R8**: a QR code and button that add the event, w
 - Current guides (2026) say tapping an `.ics` link in **Safari triggers a download**. You then tap the downloads arrow, tap the file, and **Calendar takes over** with an "Add to Calendar" preview. If the server sends `application/octet-stream` instead of `text/calendar`, Safari refuses to hand off to Calendar. [addcal.co]
 - **Non-Safari iOS browsers** (Firefox, Orion, likely Chrome/Edge on iOS) frequently can't pass `.ics` to Calendar. The workaround is to open the link in Safari. [orionfeedback.org, Apple Community, Mozilla support]
 - There are scattered **iOS 18** reports of an event preview with no add option, mostly from non-Safari contexts. [Apple Community thread 255910569]
-- File hygiene matters: make sure **DTEND ≠ DTSTART**, and serve a **direct `.ics` URL with `text/calendar`**. [Adalo forum]
+- File hygiene matters: make sure **DTEND ≠ DTSTART** *(Update 2026-12-10: the event now has no end time, so there is no DTEND at all; RFC 5545 reads that as zero length. Check on a real iPhone.)*, and serve a **direct `.ics` URL with `text/calendar`**. [Adalo forum]
 - **Unknown:** whether iOS keeps *all three* `VALARM`s on import. Apple Calendar supports multiple alerts per event, so this is expected to work. **⚠ verify**
 
 ### F3 — iPhone Camera understands "event" QR codes (VEVENT) natively ✅
@@ -60,7 +60,7 @@ The hardest requirement is **R7/R8**: a QR code and button that add the event, w
 | # | Decision | Rationale |
 |---|---|---|
 | **D1** | The **`.ics` file is the primary calendar mechanism** on every platform | It is the only standard that carries **our three reminders** (F1, F2, F7, F8), and it now works with **Apple, Samsung *and* Google** calendars on phones (F1). |
-| **D2** | Serve **one static `.ics` file** with `Content-Type: text/calendar; charset=utf-8`, UTC times, DTEND ≠ DTSTART, CRLF line endings | Required for Safari's hand-off (F2). UTC avoids time-zone components (Pakistan has no DST). |
+| **D2** | Serve **one static `.ics` file** with `Content-Type: text/calendar; charset=utf-8`, UTC times, ~~DTEND ≠ DTSTART~~ no DTEND (no end time, 2026-12-10), CRLF line endings | Required for Safari's hand-off (F2). UTC avoids time-zone components (Pakistan has no DST). |
 | **D3** | The **calendar QR encodes a short URL** to the site's calendar route (`https://<site>/?cal`), **not** raw VEVENT text | The route can (a) serve the `.ics` *with reminders*, (b) adapt per device (Safari vs Chrome-on-iOS vs Android vs desktop), (c) show next-step instructions and alternatives, and (d) be **improved after cards are printed** without reprinting. VEVENT-in-QR (F3) is kept as a **fallback option**, used only if device tests show the route is unreliable. |
 | **D4** | **Google Calendar template link** is offered as an **alternative**, not the primary path | No reminder support (F6). Useful for desktop users and anyone whose `.ics` import fails. |
 | **D5** | **Detect iOS non-Safari browsers and in-app browsers** and guide the user: "Open in Safari/Chrome", plus "Copy link" and the Google Calendar alternative | These contexts can't hand `.ics` to the calendar (F2, A15). |

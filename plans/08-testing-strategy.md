@@ -166,8 +166,8 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 ### 5.6 Calendar (CA)
 | ID | Test | Expected |
 |---|---|---|
-| CA-01 **[Q]** | Parse `.ics` with ical.js | 1 VEVENT; UID, DTSTAMP, DTSTART, DTEND, SUMMARY present |
-| CA-02 | Times | DTSTART/DTEND = config in UTC; DTEND > DTSTART |
+| CA-01 **[Q]** | Parse `.ics` with ical.js | 1 VEVENT; UID, DTSTAMP, DTSTART, SUMMARY present; *(updated)* no DTEND/DURATION |
+| CA-02 | Times | DTSTART = config in UTC; *(updated)* end equals start (no end time) |
 | CA-03 **[Q]** | Alarms | Exactly 3 `VALARM`: `-P1D`, `-PT1H`, `PT0S`; `ACTION:DISPLAY` + DESCRIPTION |
 | CA-04 | Format | CRLF only; lines ≤ 75 octets; unfolding restores values; no split UTF-8 |
 | CA-05 | Escaping (unit, tricky strings) | `, ; \ newline` escaped correctly |
@@ -284,7 +284,7 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 | ID | Device / app | Steps | Expected |
 |---|---|---|---|
 | RD-01 | iPhone · Safari (from WhatsApp) | Open link → intro → open → read | Smooth, readable, correct |
-| RD-02 | iPhone · Safari | Add to calendar | Event added; alerts present (note how many the UI shows) |
+| RD-02 | iPhone · Safari | Add to calendar | Event added; alerts present (note how many the UI shows). *(Updated 2026-12-10)* the event has no end time: note how the iPhone shows it (start only / zero length) and that all three alerts survive |
 | RD-03 | iPhone · Safari | Reminder-firing test | Alerts fire as scheduled |
 | RD-04 | iPhone · Chrome | Add to calendar | Guidance shown; Google option works |
 | RD-05 | iPhone | Directions / Apple Maps link | Google Maps app (or web) / Apple Maps |
@@ -300,7 +300,7 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 | RD-15 | Instagram/Facebook (optional) | Open the link there | Banner shows; "Copy link" works |
 | RD-16 | Android + iPhone | Share button | Share sheet → WhatsApp works |
 | RD-17 | Android + iPhone | WhatsApp/Call/RSVP buttons | Right apps, prefilled text |
-| RD-18 | Desktop Chrome/Edge | Print card A4 on paper | Colours, border, fonts correct; 1 page |
+| RD-18 | Desktop Chrome/Edge | Print card on paper (square 8 × 8 in, or A4 with trim marks) | Colours, border, fonts correct; 1 page; corner QR scans to the venue on Google Maps |
 | RD-19 | iPhone | Card → Print → Save PDF | Looks right |
 
 **Results template** (filled in `plans/progress-log.md`):

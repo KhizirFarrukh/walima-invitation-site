@@ -1,5 +1,7 @@
 # 06 — The Invitation Card (`card.html`): redesign & print specification
 
+> **Update (2026-12-10):** the card became **square (1:1)**, the design reference's ratio, instead of the A4 artboard described below; it prints 8 × 8 in (A4/Letter with trim marks as options). The two QR codes in the programme band became **one small corner QR** (map; switchable with `card.qr`). The rest of this document (personalisation, toolbar, print checks) still applies. See `progress-log.md`.
+
 > Part of the project plan. Start at [README.md](README.md).
 > Source: your template `Walima Invitation Card.html` (moved unchanged to `reference/` in Phase 0).
 

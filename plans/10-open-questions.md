@@ -11,7 +11,7 @@
 |---|---|---|
 | Q-F1 | **Date** of the Walima (and weekday) | Saturday 27 March 2027 |
 | Q-F2 | **Arrival** and **dinner** times | 9:00 PM / 10:00 PM (template) |
-| Q-F3 | **End time** (only used for calendar entries) | 12:00 AM (midnight) |
+| Q-F3 | **End time** (only used for calendar entries) | ✅ **None** — no end time anywhere (decided 2026-12-10) |
 | Q-F4 | **Venue** name and address (Urdu + English) | Tulip Lawn, Shahrah-e-Faisal, Karachi (template) |
 | Q-F5 | **Map location**: Google Maps share link of the venue (Google Maps → venue → Share → Copy link), or exact coordinates | Generic Karachi coordinates |
 | Q-F6 | **Contact** for "برائے رابطہ": name + mobile number. Is it on WhatsApp? Show it on the website too? | Hidden until provided |
@@ -51,6 +51,8 @@
 ---
 
 ## 4. Hosting & URL (needed by Phase 6, before printing)
+
+> **Update (2026-12-10):** hosting = **Vercel** (`vercel.json`). The site address is not final yet. The card's QR now points to the Google Maps link, so printing is not blocked by the address.
 
 | # | Question | Recommendation |
 |---|---|---|

@@ -346,7 +346,7 @@ Rules enforced by the writer and its tests:
 - **CRLF** line endings. Lines **folded at ≤ 75 octets** (UTF-8 aware, never splitting a multi-byte character), with continuation lines starting with one space.
 - TEXT escaping: `\` → `\\`, `;` → `\;`, `,` → `\,`, newline → `\n`.
 - Times in **UTC** (`Z`). No `VTIMEZONE` needed (PKT has no DST), and overseas calendars convert correctly.
-- `DTEND > DTSTART` (Safari hygiene, F2). `DTSTAMP` = generation time.
+- ~~`DTEND > DTSTART` (Safari hygiene, F2).~~ **Update (2026-12-10): no DTEND** (no end time, your decision; RFC 5545 reads it as zero length). Verify on a real iPhone. `DTSTAMP` = generation time.
 - **Stable `UID`**. Increase `SEQUENCE` if details change after people have imported the event.
 - No `ORGANIZER`/`ATTENDEE`, no `X-WR-CALNAME`, `METHOD:PUBLISH` ([02](02-research-findings.md) D10).
 - `SUMMARY` in English (AS8). `DESCRIPTION` bilingual.
@@ -476,6 +476,8 @@ Techniques: inline everything critical; no blocking JS (the main script sits at 
 ---
 
 ## 22. Hosting & deployment
+
+> **Update (2026-12-10):** hosting is **Vercel**. `vercel.json` (repository root) publishes `site/` with no build step and carries the headers that `_headers` was planned to hold; the dev server applies the same headers so tests run under the production CSP. See the root `README.md` for the deploy steps.
 
 **Recommendation: Cloudflare Pages (free).** It has HTTPS, `_headers` support and edge locations **inside Pakistan**, so guests get fast loads. Deploy by drag-and-drop of `site/` in the dashboard, or with `npx wrangler pages deploy site`. You will get a short URL like `https://umar-abeera.pages.dev/`, and a custom domain is optional.
 Alternatives: Netlify (drag-and-drop "Drop", `_headers`), GitHub Pages (no custom headers; `.ics` MIME should default to `text/calendar`, verified with `curl -I`), Vercel.
