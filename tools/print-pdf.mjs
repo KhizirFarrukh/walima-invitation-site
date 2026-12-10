@@ -4,6 +4,7 @@
 // Writes artifacts/print/:
 //   walima-card-square.pdf   8 × 8 in, full bleed of the square card (for the press)
 //   walima-card-a4.pdf       the card centred on A4 with trim marks (home printing)
+//   walima-card-a5.pdf       the same on A5
 //   walima-card-letter.pdf   the same on US Letter
 //   walima-card-template.pdf the root "Walima Invitation Card.html" (8 × 8 in)
 import { spawn } from 'node:child_process';
@@ -39,7 +40,7 @@ try {
   await new Promise((r) => setTimeout(r, 600));
   const q = new URLSearchParams({ s: sal });
   if (to) q.set('to', to);
-  for (const paper of ['square', 'a4', 'letter']) {
+  for (const paper of ['square', 'a4', 'a5', 'letter']) {
     q.set('paper', paper);
     await render(`http://localhost:${PORT}/card.html?${q}`, path.join(OUT, `walima-card-${paper}${suffix}.pdf`));
   }
