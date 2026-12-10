@@ -25,16 +25,29 @@
 
 @layer tokens {
   :root {
+    /* tokens:start (shared by every page: edit tools/tokens.css, then npm run sync) */
     --emerald-950: #0A2A21; --emerald-900: #0E3B2E; --emerald-800: #134A39; --emerald-700: #1B5E47;
     --gold-100: #F3E6C4; --gold-200: #E8D5A3; --gold-300: #DCC082; --gold-500: #C9A24A; --gold-600: #B5892E;
-    --gold-text: #82631F; --gold-ink: #9A7426; --wax: #7A1F2B;
+    --gold-text: #82631F; --gold-ink: #9A7426; --wax: #7A1F2B; --wax-dark: #5C1520;
     --ivory: #FFFDF8; --parchment: #F6F0E4; --sand: #EFE9DD;
     --ink-900: #1F1A12; --ink-700: #3A2E15; --ink-500: #5B4D33; --line: #E3D3A8;
     --font-ur: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Gulzar', serif;
     --font-ur-display: 'Gulzar', 'Noto Nastaliq Urdu', serif;
+    --font-en-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
     --font-naskh: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
-    --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --foil-light: linear-gradient(180deg, #F6E7BC 0%, #E2C47C 38%, #C29A45 62%, #EBD49A 100%);
     --foil: linear-gradient(180deg, #E4C77F 0%, #C9A24A 34%, #93702A 60%, #C49A45 82%, #E2C27A 100%);
+    --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem;
+    --radius-s: 8px; --radius-m: 14px; --radius-l: 22px; --radius-pill: 999px;
+    --shadow-1: 0 1px 2px rgb(31 26 18 / .06), 0 2px 8px rgb(31 26 18 / .06);
+    --shadow-2: 0 2px 6px rgb(31 26 18 / .08), 0 12px 32px rgb(31 26 18 / .12);
+    --shadow-3: 0 24px 60px rgb(10 42 33 / .35);
+    --ease-out: cubic-bezier(.2, .7, .2, 1);
+    --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+    --dur-1: 150ms; --dur-2: 250ms; --dur-3: 450ms; --dur-4: 650ms;
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-opacity='.16'%3E%3Cpath d='M32 10l6.4 15.6L54 32l-15.6 6.4L32 54l-6.4-15.6L10 32l15.6-6.4z'/%3E%3Crect x='21' y='21' width='22' height='22' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 0l10 10M64 0L54 10M0 64l10-10M64 64L54 54'/%3E%3C/g%3E%3C/svg%3E");
+    /* tokens:end */
   }
 }
 
@@ -50,20 +63,29 @@
   .sprite { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
   .toolbar { position: sticky; inset-block-start: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding: .7rem 1rem; background: var(--emerald-900); color: var(--gold-100); box-shadow: 0 2px 12px rgb(0 0 0 / .15); }
   .toolbar__group { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-  .tb-btn { display: inline-flex; align-items: center; gap: .45rem; min-block-size: 2.5rem; padding: .3rem 1rem; border-radius: 999px; border: 1px solid rgb(232 213 163 / .4); background: rgb(255 253 248 / .08); color: var(--gold-100); text-decoration: none; font-size: .95rem; font-weight: 600; cursor: pointer; }
+  .tb-btn { display: inline-flex; align-items: center; gap: .45rem; min-block-size: 2.75rem; padding: .3rem 1rem; border-radius: 999px; border: 1px solid rgb(232 213 163 / .4); background: rgb(255 253 248 / .08); color: var(--gold-100); text-decoration: none; font-size: .95rem; font-weight: 600; cursor: pointer; }
   .tb-btn:hover { background: rgb(255 253 248 / .16); }
   .tb-btn--primary { background: var(--gold-500); color: var(--ink-900); border-color: var(--gold-500); }
   .tb-btn--primary:hover { background: var(--gold-300); }
   .tb-btn[aria-pressed="true"] { background: var(--gold-100); color: var(--ink-900); }
   .tb-btn svg { inline-size: 1.15em; block-size: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .tb-label { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; }
-  .tb-select { min-block-size: 2.5rem; border-radius: 999px; border: 1px solid rgb(232 213 163 / .4); background: var(--emerald-800); color: var(--gold-100); padding: .2rem .8rem; }
+  .tb-select { min-block-size: 2.75rem; border-radius: 999px; border: 1px solid rgb(232 213 163 / .4); background: var(--emerald-800); color: var(--gold-100); padding: .2rem .8rem; }
   :lang(ur) .tb-btn, :lang(ur) .tb-label { font-family: var(--font-ur); line-height: 1.8; padding-block-end: .45rem; }
   .edit-hint { inline-size: 100%; font-size: .85rem; color: var(--gold-200); }
   .qr-note { inline-size: 100%; font-size: .85rem; color: var(--ink-900); background: var(--gold-200); border-radius: .5rem; padding: .25rem .8rem .45rem; }
   :lang(ur) .qr-note { font-family: var(--font-ur); line-height: 2.1; }
   .qr-note code { font-family: ui-monospace, Consolas, monospace; font-size: .85em; direction: ltr; unicode-bidi: isolate; }
   :lang(ur) .edit-hint { font-family: var(--font-ur); line-height: 2; }
+  [data-ui="en"] { display: none; }
+  html[data-ui="en"] [data-ui="ur"] { display: none; }
+  html[data-ui="en"] [data-ui="en"] { display: revert; }
+  .tb-btn [data-ui] { display: inline; }
+  html[data-ui="en"] .tb-btn [data-ui="ur"], html:not([data-ui="en"]) .tb-btn [data-ui="en"] { display: none; }
+  /* the card fades in once its fonts are ready (at most 1.2 s), so no font swap is seen */
+  .fonts-wait .stage { opacity: 0; }
+  .fonts-ok .stage { opacity: 1; transition: opacity .35s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .fonts-ok .stage { transition: none; } }
   .stage { padding: clamp(.75rem, 3vw, 2.5rem) clamp(.5rem, 3vw, 2rem) 3rem; display: grid; justify-items: center; gap: 2rem; }
 }
 
@@ -89,10 +111,10 @@
   .frame { position: absolute; inset: calc(var(--u) * 2); border: calc(var(--u) * .38) solid var(--gold-500); pointer-events: none; }
   .frame::after { content: ""; position: absolute; inset: calc(var(--u) * .75); border: max(.5px, calc(var(--u) * .1)) solid var(--gold-300); }
   .corner { position: absolute; inline-size: calc(var(--u) * 4); block-size: calc(var(--u) * 4); color: var(--gold-600); background: var(--ivory); border-radius: 50%; padding: calc(var(--u) * .4); }
-  .corner--tl { inset-block-start: calc(var(--u) * -2.2); inset-inline-start: calc(var(--u) * -2.2); }
-  .corner--tr { inset-block-start: calc(var(--u) * -2.2); inset-inline-end: calc(var(--u) * -2.2); }
-  .corner--bl { inset-block-end: calc(var(--u) * -2.2); inset-inline-start: calc(var(--u) * -2.2); }
-  .corner--br { inset-block-end: calc(var(--u) * -2.2); inset-inline-end: calc(var(--u) * -2.2); }
+  .corner--tl { inset-block-start: calc(var(--u) * -2); inset-inline-start: calc(var(--u) * -2); }
+  .corner--tr { inset-block-start: calc(var(--u) * -2); inset-inline-end: calc(var(--u) * -2); }
+  .corner--bl { inset-block-end: calc(var(--u) * -2); inset-inline-start: calc(var(--u) * -2); }
+  .corner--br { inset-block-end: calc(var(--u) * -2); inset-inline-end: calc(var(--u) * -2); }
   .vine { position: absolute; inline-size: calc(var(--u) * 9.5); aspect-ratio: 240 / 520; pointer-events: none; opacity: .85; }
   .vine--a { inset-block-start: calc(var(--u) * 3.2); inset-inline-start: calc(var(--u) * 3.2); }
   .vine--b { inset-block-start: calc(var(--u) * 3.2); inset-inline-end: calc(var(--u) * 3.2); transform: scaleX(-1); }
@@ -158,11 +180,11 @@
   .notes p { font-size: var(--fs-s); color: var(--ink-700); line-height: 1.8; }
 
   /* trim marks (shown only when printing a square card on A4/Letter) */
-  .trim { position: absolute; inset: -7mm; pointer-events: none; display: none; }
-  .trim i { position: absolute; inline-size: 7mm; block-size: 7mm; }
+  .trim { position: absolute; inset: -5mm; pointer-events: none; display: none; }
+  .trim i { position: absolute; inline-size: 5mm; block-size: 5mm; }
   .trim i::before, .trim i::after { content: ""; position: absolute; background: #000; }
-  .trim i::before { inline-size: .2mm; block-size: 5.5mm; }
-  .trim i::after { inline-size: 5.5mm; block-size: .2mm; }
+  .trim i::before { inline-size: .2mm; block-size: 4mm; }
+  .trim i::after { inline-size: 4mm; block-size: .2mm; }
   .trim .t1 { inset-block-start: 0; inset-inline-start: 0; } .t1::before { inset-block-start: 0; inset-inline-end: 0; } .t1::after { inset-block-end: 0; inset-inline-start: 0; }
   .trim .t2 { inset-block-start: 0; inset-inline-end: 0; } .t2::before { inset-block-start: 0; inset-inline-start: 0; } .t2::after { inset-block-end: 0; inset-inline-end: 0; }
   .trim .t3 { inset-block-end: 0; inset-inline-start: 0; } .t3::before { inset-block-end: 0; inset-inline-end: 0; } .t3::after { inset-block-start: 0; inset-inline-start: 0; }
@@ -178,12 +200,16 @@
     html, body { background: #fff !important; margin: 0; min-block-size: 0 !important; }
     .toolbar, .card-label, .screen-only { display: none !important; }
     .stage { display: flow-root; padding: 0; }
-    .sheet { inline-size: 203.2mm; margin: 0 auto; break-after: page; page-break-after: always; }
+    /* square page: the card keeps a 5 mm paper margin, so home printers never clip the frame */
+    .sheet { inline-size: 203mm; padding: 5.2mm; box-sizing: border-box; margin: 0 auto; break-after: page; page-break-after: always; }
     .sheet:last-child { break-after: auto; page-break-after: auto; }
+    html[data-paper="a4"] .sheet, html[data-paper="a5"] .sheet, html[data-paper="letter"] .sheet { padding: 0; }
     html[data-paper="a4"] .sheet, html[data-paper="letter"] .sheet { inline-size: 190mm; }
+    html[data-paper="a5"] .sheet { inline-size: 128mm; margin-block-start: 41mm; }
     html[data-paper="a4"] .sheet { margin-block-start: 53.5mm; }
     html[data-paper="letter"] .sheet { margin-block-start: 44.7mm; }
-    html[data-paper="a4"] .trim, html[data-paper="letter"] .trim { display: block; }
+    html[data-paper="a4"] .trim, html[data-paper="a5"] .trim, html[data-paper="letter"] .trim { display: block; }
+    .stage { opacity: 1 !important; }
     .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
     [contenteditable] { outline: none !important; background: none !important; }
     *, *::before, *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -228,27 +254,30 @@
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
     <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14.5h10V21H7z"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9.5" r="1.5"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
   </defs>
 </svg>
 
 <div class="toolbar" role="toolbar" aria-label="Card tools">
   <div class="toolbar__group">
-    <a class="tb-btn js-back" href="./"><svg><use href="#i-back"/></svg><span>دعوت نامے پر واپس</span></a>
+    <a class="tb-btn js-back" href="./"><svg><use href="#i-back"/></svg><span data-ui="ur">دعوت نامے پر واپس</span><span data-ui="en" lang="en">Back to the invitation</span></a>
   </div>
   <div class="toolbar__group">
-    <label class="tb-label" for="paper">کاغذ</label>
+    <label class="tb-label" for="paper"><span data-ui="ur">کاغذ</span><span data-ui="en" lang="en">Paper</span></label>
     <select class="tb-select" id="paper">
       <option value="square">مربع ۸ انچ (پرنٹنگ پریس)</option>
       <option value="a4">A4 (کاٹنے کے نشانات کے ساتھ)</option>
+      <option value="a5">A5 (کاٹنے کے نشانات کے ساتھ)</option>
       <option value="letter">Letter (کاٹنے کے نشانات کے ساتھ)</option>
     </select>
-    <button type="button" class="tb-btn" id="edit-toggle" aria-pressed="false"><svg><use href="#i-edit"/></svg><span>ترمیم</span></button>
-    <button type="button" class="tb-btn" id="save-html" hidden><svg><use href="#i-save"/></svg><span>محفوظ کریں</span></button>
-    <button type="button" class="tb-btn tb-btn--primary" id="print"><svg><use href="#i-print"/></svg><span>پرنٹ / پی ڈی ایف</span></button>
+    <button type="button" class="tb-btn" id="image" title="عام کارڈ کی تصویر (بغیر نام کے)۔ نام والے کارڈ کے لیے «پرنٹ / پی ڈی ایف» استعمال کریں۔"><svg><use href="#i-image"/></svg><span data-ui="ur">تصویر</span><span data-ui="en" lang="en">Image</span></button>
+    <button type="button" class="tb-btn" id="edit-toggle" aria-pressed="false" hidden><svg><use href="#i-edit"/></svg><span data-ui="ur">ترمیم</span><span data-ui="en" lang="en">Edit</span></button>
+    <button type="button" class="tb-btn" id="save-html" hidden><svg><use href="#i-save"/></svg><span data-ui="ur">HTML محفوظ کریں</span><span data-ui="en" lang="en">Save HTML</span></button>
+    <button type="button" class="tb-btn tb-btn--primary" id="print"><svg><use href="#i-print"/></svg><span class="js-print-label"><span data-ui="ur">پرنٹ / پی ڈی ایف</span><span data-ui="en" lang="en">Print / PDF</span></span></button>
   </div>
-  <p class="qr-note" id="qr-note" hidden>کارڈ پر موجود QR کوڈ ابھی نمونہ ہے۔ گوگل میپس کا لنک یا ویب سائٹ کا پتا ملنے پر <code>event.config.json</code> میں درج کر کے <code>npm run sync</code> چلائیں۔</p>
-  <p class="edit-hint" id="edit-hint" hidden>کارڈ پر کسی بھی تحریر کو چھو کر تبدیل کیجیے۔ پرنٹ کرنے سے پہلے «محفوظ کریں» سے اپنی نقل محفوظ کر لیں۔</p>
+  <p class="qr-note" id="qr-note" hidden><span data-ui="ur">کارڈ پر موجود QR کوڈ ابھی نمونہ ہے۔ گوگل میپس کا لنک یا ویب سائٹ کا پتا ملنے پر <code>event.config.json</code> میں درج کر کے <code>npm run sync</code> چلائیں۔</span><span data-ui="en" lang="en">The QR code on the card is a sample. Put the real Google Maps link or site address in <code>event.config.json</code> and run <code>npm run sync</code>.</span></p>
+  <p class="edit-hint" id="edit-hint" hidden><span data-ui="ur">کارڈ پر کسی بھی تحریر کو چھو کر تبدیل کیجیے۔ پرنٹ کرنے سے پہلے «HTML محفوظ کریں» سے اپنی نقل محفوظ کر لیں۔</span><span data-ui="en" lang="en">Tap any text on the card to change it. Save a copy with “Save HTML” before printing.</span></p>
 </div>
 
 <main class="stage" id="stage">
@@ -343,6 +372,26 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const html = document.documentElement;
   const params = new URLSearchParams(location.search);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
+  };
+
+  /* toolbar language follows the invitation's (Urdu by default); the card itself stays Urdu */
+  const ui = (params.get('lang') || store.get('walima-lang')) === 'en' ? 'en' : 'ur';
+  html.dataset.ui = ui;
+  const toolbar = $('.toolbar');
+  if (ui === 'en') { toolbar.lang = 'en'; toolbar.dir = 'ltr'; }
+  const PAPER_EN = { square: 'Square 8 in (print shop)', a4: 'A4 (with trim marks)', a5: 'A5 (with trim marks)', letter: 'Letter (with trim marks)' };
+  if (ui === 'en') {
+    $$('#paper option').forEach((o) => { o.textContent = PAPER_EN[o.value]; });
+    $('#image').title = 'The general card image (no name). For a copy with the guest’s name, use Print / PDF.';
+  }
+
+  /* fade the card in once its fonts are ready (never longer than 1.2 s) */
+  html.classList.add('fonts-wait');
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1200))])
+    .then(() => { html.classList.remove('fonts-wait'); html.classList.add('fonts-ok'); });
 
   /* container-query fallback (very old browsers) */
   if (!(window.CSS && CSS.supports('container-type: inline-size'))) {
@@ -352,10 +401,9 @@
   }
 
   /* the card's QR is a stand-in until the real map / site link is set */
-  try {
-    const data = JSON.parse($('#event-data').textContent);
-    if (data.cardQr?.sample) $('#qr-note').hidden = false;
-  } catch { /* the card still works without it */ }
+  let data = {};
+  try { data = JSON.parse($('#event-data').textContent); } catch { /* the card still works without it */ }
+  if (data.cardQr?.sample) $('#qr-note').hidden = false;
 
   /* guest personalisation */
   function cleanName(raw) {
@@ -397,6 +445,11 @@
       if (i > 0) $('#stage').append(sheet);
     });
     document.title = `Walima cards (${batch.length})`;
+    const n = batch.length;
+    $('.js-print-label').innerHTML = '';
+    const ur = document.createElement('span'); ur.dataset.ui = 'ur'; ur.textContent = `${n.toLocaleString('ur-PK-u-nu-arabext')} کارڈ تیار · سب پرنٹ کریں`;
+    const en = document.createElement('span'); en.dataset.ui = 'en'; en.lang = 'en'; en.textContent = `${n} cards ready · Print all`;
+    $('.js-print-label').append(ur, en);
   } else {
     const guest = cleanName(params.get('to'));
     personalise(template, guest, sal);
@@ -406,9 +459,18 @@
       $('.js-back').href = `./?${back}`;
     }
   }
+  $('.js-back').addEventListener('click', (e) => {
+    try {
+      const ref = document.referrer ? new URL(document.referrer) : null;
+      if (ref && ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname) && history.length > 1) {
+        e.preventDefault();
+        history.back();
+      }
+    } catch { /* follow the link */ }
+  });
 
   /* paper size */
-  const PAGE = { square: '203.2mm 203.2mm', a4: 'A4 portrait', letter: 'letter portrait' };
+  const PAGE = { square: '203.2mm 203.2mm', a4: 'A4 portrait', a5: 'A5 portrait', letter: 'letter portrait' };
   const paper = $('#paper');
   function setPaper(p) {
     if (!PAGE[p]) p = 'square';
@@ -416,8 +478,29 @@
     paper.value = p;
     $('#page-size').textContent = `@page { size: ${PAGE[p]}; margin: 0; }`;
   }
-  paper.addEventListener('change', () => setPaper(paper.value));
-  setPaper((params.get('paper') || 'square').toLowerCase());
+  paper.addEventListener('change', () => { setPaper(paper.value); store.set('walima.paper', html.dataset.paper); });
+  setPaper((params.get('paper') || store.get('walima.paper') || 'square').toLowerCase());
+
+  /* the general card image: share it on phones, download it elsewhere */
+  const imageUrl = 'assets/walima-card.jpg';
+  const imageName = String(data.ics || 'walima.ics').replace(/^walima-/, 'walima-card-').replace(/\.ics$/, '.jpg');
+  function download(url, name) {
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.append(a); a.click(); a.remove();
+  }
+  $('#image').addEventListener('click', async () => {
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare) {
+      try {
+        const blob = await (await fetch(imageUrl)).blob();
+        const file = new File([blob], imageName, { type: 'image/jpeg' });
+        if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: document.title }); return; }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return; // the guest closed the share sheet
+      }
+    }
+    download(imageUrl, imageName);
+  });
 
   /* print with a fonts-ready guard so Nastaliq is never substituted in the PDF */
   async function printCard() {
@@ -445,7 +528,7 @@
     });
   }
   editBtn.addEventListener('click', () => setEdit(editBtn.getAttribute('aria-pressed') !== 'true'));
-  if (params.has('edit')) setEdit(true);
+  if (params.has('edit')) { editBtn.hidden = false; setEdit(true); }
   $('#save-html').addEventListener('click', () => {
     setEdit(false);
     const doc = '<!DOCTYPE html>\n' + html.outerHTML;
@@ -459,7 +542,7 @@
 
   if (params.has('print')) addEventListener('load', () => setTimeout(printCard, 300));
 
-  window.WalimaCard = { setPaper, cleanName, printCard };
+  window.WalimaCard = { setPaper, cleanName, printCard, imageName };
 })();
 </script>
 </body>

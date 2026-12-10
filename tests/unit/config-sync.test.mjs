@@ -1,4 +1,4 @@
-// SY-01…05 and QR-06: config validation, sync behaviour and QR decoding.
+// SY-01…05, QR-06/MP-06: config validation, sync behaviour and QR decoding (IDs from plans/08).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -18,13 +18,13 @@ test('SY-01 config is valid and consistent (weekday, dates, times)', () => {
   assert.ok(cfg.display.ur.weekday.includes('اتوار'));
 });
 
-test('SY-02 a wrong weekday is rejected', () => {
+test('SY-03a a wrong weekday is rejected', () => {
   const bad = structuredClone(cfg);
   bad.display.en.weekday = 'Saturday';
   assert.throws(() => checkConsistency(bad), /weekday/);
 });
 
-test('SY-03 meal is on the evening, after the start; no end time', () => {
+test('SY-03b meal is on the evening, after the start; no end time', () => {
   for (const meal of ['2027-01-17T21:00:00+05:00', '2027-01-18T09:00:00+05:00']) {
     const bad = structuredClone(cfg);
     bad.event.meal = meal;
@@ -34,6 +34,29 @@ test('SY-03 meal is on the evening, after the start; no end time', () => {
   withEnd.event.end = '2027-01-18T00:00:00+05:00';
   assert.throws(() => checkConsistency(withEnd), /end/);
   assert.ok(!('end' in cfg.event));
+});
+
+test('SY-03c non-https links, bad contact numbers and wrong Urdu digits are rejected', () => {
+  const http = structuredClone(cfg);
+  http.site.url = 'http://example.com/';
+  assert.throws(() => checkConsistency(http), /https/);
+  const map = structuredClone(cfg);
+  map.venue.mapUrl = 'http://maps.app.goo.gl/x';
+  assert.throws(() => checkConsistency(map), /mapUrl/);
+  for (const phone of ['12345', '+92 300 1234567 ext 9', '0300-12A4567']) {
+    const bad = structuredClone(cfg);
+    bad.contact = { show: true, name: { ur: 'x', en: 'x' }, phone, whatsapp: '' };
+    assert.throws(() => checkConsistency(bad), /phone|contact/, phone);
+  }
+  const none = structuredClone(cfg);
+  none.contact = { show: true, name: { ur: '', en: '' }, phone: '', whatsapp: '' };
+  assert.throws(() => checkConsistency(none), /contact/);
+  const good = structuredClone(cfg);
+  good.contact = { show: true, name: { ur: 'x', en: 'x' }, phone: '+92 300 1234567', whatsapp: '0300-1234567' };
+  assert.doesNotThrow(() => checkConsistency(good));
+  const digits = structuredClone(cfg);
+  digits.display.ur.date = digits.display.ur.date.replace('۱۷', '۱۸');
+  assert.throws(() => checkConsistency(digits), /display\.ur\.date/);
 });
 
 test('SY-04 every page binding resolves and the page carries the runtime data', () => {
@@ -48,10 +71,41 @@ test('SY-04 every page binding resolves and the page carries the runtime data', 
   assert.ok(html.includes(cfg.couple.bride.en.name));
 });
 
-test('SY-05 sync is idempotent (running it twice changes nothing)', async () => {
+test('SY-02 sync is idempotent (running it twice changes nothing)', async () => {
+  const { syncHtml, syncTokens } = await import('../../tools/sync.mjs?test');
+  for (const f of ['index.html', 'card.html', 'host.html']) {
+    const html = readFileSync(path.join(SITE, f), 'utf8');
+    assert.equal(syncTokens(syncHtml(html).html), html, f);
+  }
+});
+
+test('SY-05 region surgery: only bound ranges change; comments, scripts and styles stay byte-identical', async () => {
   const { syncHtml } = await import('../../tools/sync.mjs?test');
-  const html = readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  assert.equal(syncHtml(html).html, html);
+  const keep = [
+    '<!-- a comment with data-bind="d.siteUrl" inside -->',
+    '<style>.x { content: "<p data-bind=\'d.siteUrl\'>"; }</style>',
+    '<script>const t = "<span data-bind=\\"d.siteUrl\\">old</span>";</script>',
+    '<p class="  odd   spacing ">  untouched  </p>',
+  ];
+  const html = `<!DOCTYPE html><html><head>${keep[1]}</head><body>${keep[0]}<p data-bind="d.siteUrl">OLD</p>${keep[2]}<a href="x" data-bind-href="d.icsPath" class="k">link</a>${keep[3]}</body></html>`;
+  const out = syncHtml(html).html;
+  for (const k of keep) assert.ok(out.includes(k), `kept: ${k}`);
+  assert.ok(out.includes(`<p data-bind="d.siteUrl">${d.siteUrl}</p>`));
+  assert.ok(out.includes(`<a href="${d.icsPath}" data-bind-href="d.icsPath" class="k">link</a>`));
+  // everything outside the two bound ranges is unchanged
+  const strip = (h) => h.replace(/<p data-bind="d\.siteUrl">[^<]*<\/p>/, '<p>*</p>').replace(/href="[^"]*" data-bind-href/, 'href="*" data-bind-href');
+  assert.equal(strip(out), strip(html));
+});
+
+test('DS-02 every page carries the identical shared token block', async () => {
+  const { createHash } = await import('node:crypto');
+  const region = (h) => h.slice(h.indexOf('/* tokens:start'), h.indexOf('/* tokens:end */'));
+  const hashes = ['index.html', 'card.html', 'host.html'].map((f) => {
+    const r = region(readFileSync(path.join(SITE, f), 'utf8'));
+    assert.ok(r.length > 200, `${f} has the token region`);
+    return createHash('sha256').update(r).digest('hex');
+  });
+  assert.equal(new Set(hashes).size, 1);
 });
 
 test('Urdu digits', () => {
@@ -64,7 +118,7 @@ async function decode(svg) {
   return r?.data;
 }
 
-test('QR-06 calendar and map QR codes decode to the intended URLs', async () => {
+test('QR-06/MP-06 calendar and map QR codes decode to the intended URLs', async () => {
   assert.equal(await decode(qrSvg(d.calRouteUrl)), d.calRouteUrl);
   assert.equal(await decode(qrSvg(d.mapQrUrl)), d.mapQrUrl);
   assert.ok(d.calRouteUrl.endsWith('?cal'));
@@ -120,12 +174,32 @@ test('QR spec: smallest version (at most 3), strongest ECC at that version, quie
   assert.match(qrSvg(`https://example.org/${'x'.repeat(80)}`), /data-qr-over="true"/);
 });
 
-test('Link builders', () => {
+test('CA-08/CA-09 link builders: Google Calendar, Outlook.com, Office 365 and maps', () => {
   const g = new URL(googleCalendarUrl({ title: 'T', start: cfg.event.start, end: cfg.event.start, details: 'D', location: 'L', ctz: 'Asia/Karachi' }));
   assert.equal(g.searchParams.get('dates'), '20270117T170000Z/20270117T170000Z');
   assert.equal(new URL(d.googleCalUrl).searchParams.get('dates'), '20270117T170000Z/20270117T170000Z');
-  const o = new URL(d.outlookUrl).searchParams;
-  assert.equal(o.get('enddt'), o.get('startdt'));
+  // CA-08: every Google parameter decodes to the config's values
+  const gp = new URL(d.googleCalUrl).searchParams;
+  assert.equal(gp.get('action'), 'TEMPLATE');
+  assert.equal(gp.get('text'), cfg.event.calendarTitle);
+  assert.equal(gp.get('ctz'), cfg.event.timezone);
+  assert.equal(gp.get('location'), cfg.venue.calendarLocation ?? gp.get('location'));
+  assert.match(gp.get('location'), /Grand Palace/);
+  assert.match(gp.get('details'), /10:00 pm/);
+  assert.ok(gp.get('details').includes(d.mapUrl), 'details carry the map link');
+  assert.ok(!/[?&]to=/.test(d.googleCalUrl), 'no guest name in the calendar link');
+  // CA-09: Outlook.com and Office 365 carry the same event (start only: end equals start)
+  for (const url of [d.outlookUrl, d.office365Url]) {
+    const o = new URL(url).searchParams;
+    assert.equal(o.get('subject'), cfg.event.calendarTitle);
+    assert.equal(o.get('startdt'), new Date(cfg.event.start).toISOString());
+    assert.equal(o.get('enddt'), o.get('startdt'));
+    assert.equal(o.get('location'), gp.get('location'));
+    assert.equal(o.get('body'), gp.get('details'));
+    assert.equal(o.get('rru'), 'addevent');
+  }
+  assert.match(d.outlookUrl, /^https:\/\/outlook\.live\.com\//);
+  assert.match(d.office365Url, /^https:\/\/outlook\.office\.com\//);
   assert.equal(g.searchParams.get('action'), 'TEMPLATE');
   assert.match(appleMapsUrl({ ...cfg.venue, geo: null }), /^https:\/\/maps\.apple\.com\/\?q=/);
   assert.match(appleMapsUrl({ ...cfg.venue, geo: { lat: 24.86, lng: 67.07 } }), /^https:\/\/maps\.apple\.com\/\?ll=24\.86%2C67\.07&q=/);

@@ -36,10 +36,14 @@ export async function useFontCache(page, browserName) {
 export const test = base.extend({
   page: async ({ page, browserName }, use) => {
     await useFontCache(page, browserName);
-    const errors = [];
+    const errors = [], warnings = [];
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-    page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g|favicon|apple-touch-icon|og-image/.test(m.text())) errors.push(`console: ${m.text()}`); });
+    page.on('console', (m) => {
+      if (m.type() === 'error' && !/fonts\.g|favicon|apple-touch-icon|og-image/.test(m.text())) errors.push(`console: ${m.text()}`);
+      if (m.type() === 'warning') warnings.push(m.text());
+    });
     page.errors = errors;
+    page.warnings = warnings;
     await use(page);
   },
 });
@@ -53,4 +57,32 @@ export async function openPage(page, query = '') {
 
 export async function fontsReady(page) {
   await page.evaluate(() => document.fonts.ready.then(() => true));
+}
+
+/** Serve index.html with changed runtime data (e.g. a configured contact), leaving the files alone. */
+export async function patchEventData(page, patch) {
+  await page.route((url) => /^\/(index\.html)?$/.test(url.pathname) && /^localhost|^127\./.test(url.hostname), async (route) => {
+    const resp = await route.fetch();
+    const body = (await resp.text()).replace(
+      /(<script type="application\/json" id="event-data">)([\s\S]*?)(<\/script>)/,
+      (_, a, json, c) => a + JSON.stringify({ ...JSON.parse(json), ...patch }).replace(/</g, '\\u003c') + c,
+    );
+    await route.fulfill({ response: resp, body });
+  });
+}
+
+/** Read the page's runtime data block. */
+export const eventData = (page) => page.evaluate(() => JSON.parse(document.getElementById('event-data').textContent));
+
+/** Mobile/tablet projects (touch devices). */
+export const isMobile = (info) => /android|iphone|ipad/.test(info.project.name);
+
+/** Reveal every section at once and wait until the fades have finished (for axe, contrast and layout checks). */
+export async function revealAll(page) {
+  await page.evaluate(async () => {
+    document.querySelectorAll('.reveal').forEach((e) => e.classList.add('is-in'));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const finite = document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity);
+    await Promise.race([Promise.all(finite.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 2000))]);
+  });
 }

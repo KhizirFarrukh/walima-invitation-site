@@ -11,11 +11,11 @@ const cfg = loadConfig();
 const d = derive(cfg);
 const onDisk = readFileSync(path.join(SITE, cfg.site.icsFile), 'utf8');
 
-test('CA-01 file on disk equals the generated text (sync is up to date)', () => {
+test('SY-01b the .ics on disk equals the generated text (sync is up to date)', () => {
   assert.equal(onDisk, d.ics);
 });
 
-test('CA-02 CRLF line endings only, and every physical line is at most 75 octets', () => {
+test('CA-04a CRLF line endings only, and every physical line is at most 75 octets', () => {
   assert.ok(onDisk.endsWith('\r\n'));
   assert.ok(!/[^\r]\n/.test(onDisk), 'bare LF found');
   for (const line of onDisk.split('\r\n')) {
@@ -23,7 +23,7 @@ test('CA-02 CRLF line endings only, and every physical line is at most 75 octets
   }
 });
 
-test('CA-03 parses with ical.js; times are right in UTC and in Karachi', () => {
+test('CA-01/CA-02 parses with ical.js; times are right in UTC and in Karachi', () => {
   const comp = new ICAL.Component(ICAL.parse(onDisk));
   const ev = new ICAL.Event(comp.getFirstSubcomponent('vevent'));
   assert.equal(ev.startDate.toJSDate().toISOString(), new Date(cfg.event.start).toISOString());
@@ -36,7 +36,7 @@ test('CA-03 parses with ical.js; times are right in UTC and in Karachi', () => {
   assert.match(ev.description, /Huzaifa Farrukh & Anabia Salman/);
 });
 
-test('CA-04 exactly three DISPLAY alarms: 1 day before, 1 hour before, at start', () => {
+test('CA-03 exactly three DISPLAY alarms: 1 day before, 1 hour before, at start', () => {
   const comp = new ICAL.Component(ICAL.parse(onDisk));
   const alarms = comp.getFirstSubcomponent('vevent').getAllSubcomponents('valarm');
   assert.equal(alarms.length, 3);
@@ -48,7 +48,7 @@ test('CA-04 exactly three DISPLAY alarms: 1 day before, 1 hour before, at start'
   }
 });
 
-test('CA-05 required properties present; no ORGANIZER / X-WR-CALNAME; METHOD:PUBLISH', () => {
+test('CA-06 required properties present; no ORGANIZER / X-WR-CALNAME; METHOD:PUBLISH', () => {
   assert.doesNotMatch(onDisk, /^DTEND|^DURATION/m, 'no end time');
   for (const p of ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:', 'METHOD:PUBLISH', 'UID:', 'DTSTAMP:', 'DTSTART:', 'SUMMARY:']) {
     assert.ok(onDisk.includes(p), p);
@@ -57,11 +57,11 @@ test('CA-05 required properties present; no ORGANIZER / X-WR-CALNAME; METHOD:PUB
   assert.ok(!/X-WR-CALNAME/.test(onDisk));
 });
 
-test('CA-06 TEXT escaping', () => {
+test('CA-05 TEXT escaping', () => {
   assert.equal(escapeText('a,b;c\\d\ne'), 'a\\,b\\;c\\\\d\\ne');
 });
 
-test('CA-08 folding keeps UTF-8 characters and escape pairs whole', () => {
+test('CA-04b folding keeps UTF-8 characters and escape pairs whole', () => {
   const urdu = 'DESCRIPTION:' + 'دعوتِ ولیمہ، '.repeat(20);
   const folded = foldLine(urdu);
   for (const l of folded.split('\r\n')) assert.ok(Buffer.byteLength(l) <= 75);
@@ -72,7 +72,7 @@ test('CA-08 folding keeps UTF-8 characters and escape pairs whole', () => {
   assert.equal(f2.replace(/\r\n /g, ''), commas);
 });
 
-test('CA-09 UTC stamps and structured location when coordinates are known', () => {
+test('CA-02b UTC stamps and structured location when coordinates are known', () => {
   assert.equal(toUtcStamp('2027-01-17T22:00:00+05:00'), '20270117T170000Z');
   const ics = buildIcs({
     uid: 'u', start: '2027-01-17T22:00:00+05:00', end: '2027-01-18T00:00:00+05:00', summary: 'S', description: 'D', location: 'L',

@@ -133,6 +133,17 @@ export function syncHtml(html) {
   return { html: out, count: edits.length };
 }
 
+// Shared design tokens: tools/tokens.css is copied between the tokens:start / tokens:end markers.
+const TOKENS = readFileSync(path.join(ROOT, 'tools', 'tokens.css'), 'utf8').replace(/^\/\*[\s\S]*?\*\/\n/, '');
+export function syncTokens(html) {
+  const a = html.indexOf('/* tokens:start');
+  if (a < 0) return html;
+  const from = html.indexOf('\n', a) + 1;
+  const to = html.indexOf('    /* tokens:end */', from);
+  if (to < 0) throw new Error('tokens:start without a matching tokens:end');
+  return html.slice(0, from) + TOKENS + html.slice(to);
+}
+
 function main() {
   const targets = [
     ...['index.html', 'card.html', 'host.html'].map((f) => path.join(SITE, f)),
@@ -141,7 +152,8 @@ function main() {
   const stale = [];
   for (const file of targets) {
     const before = readFileSync(file, 'utf8');
-    const { html: after, count } = syncHtml(before);
+    const { html: bound, count } = syncHtml(before);
+    const after = syncTokens(bound);
     if (after !== before) {
       stale.push(path.relative(SITE, file));
       if (!check) writeFileSync(file, after);

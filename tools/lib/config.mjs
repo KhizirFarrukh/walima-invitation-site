@@ -44,6 +44,17 @@ export function checkConsistency(cfg) {
   if (!cfg.display.en.date.includes(day) || !cfg.display.en.date.includes(year)) problems.push('display.en.date does not match event.start');
   if (!cfg.display.ur.date.includes(toUrduDigits(day)) || !cfg.display.ur.date.includes(toUrduDigits(year))) problems.push('display.ur.date does not match event.start');
   if (!cfg.site.url.endsWith('/')) problems.push('site.url must end with "/"');
+  if (!/^https:\/\//.test(cfg.site.url)) problems.push('site.url must start with https://');
+  if (cfg.venue.mapUrl && !/^https:\/\//.test(cfg.venue.mapUrl)) problems.push('venue.mapUrl must start with https://');
+  // A shown contact needs a real number: 10–15 digits, optional +, spaces, dashes or brackets.
+  if (cfg.contact?.show) {
+    const nums = [cfg.contact.phone, cfg.contact.whatsapp].filter(Boolean);
+    if (!nums.length) problems.push('contact.show is true but contact.phone and contact.whatsapp are empty');
+    for (const v of nums) {
+      const digits = String(v).replace(/\D/g, '');
+      if (!/^\+?[\d\s()-]+$/.test(v) || digits.length < 10 || digits.length > 15) problems.push(`contact number "${v}" is not a valid phone number (use +92 3xx xxxxxxx)`);
+    }
+  }
   if (problems.length) throw new Error(`event.config.json has inconsistent values:\n  ${problems.join('\n  ')}`);
 }
 
