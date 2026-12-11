@@ -845,7 +845,7 @@ test.describe('design', () => {
     await fontsReady(page);
     await revealAll(page);
     const sels = ['.hero__label', '.hero__date', '.hero__venue', '.hero__bismi', '.countdown__label', '.letter__lead', '.letter__text', '.person__lineage', '.with',
-      '.hosts__title', '.hosts li', '.details__audience', '.details__date', '.timeline__time', '.pk-note', '.details__venue-addr', '.tile__note', '.qr-caption',
+      '.hosts__title', '.hosts li', '.details__audience', '.details__date', '.timeline__time', '.details__venue-addr', '.tile__note', '.qr-caption',
       '.note', '.card-promo__text p', '.footer__date', '.footer__names', '.hero__cta .btn--gold', '.topbar .pill', '#tile-cal .btn'];
     const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
     const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };

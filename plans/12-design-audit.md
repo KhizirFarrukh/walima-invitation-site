@@ -29,7 +29,16 @@
 | K7 | The "Back" arrow pointed right in the English toolbar. | Mirrored for left-to-right. |
 | K8 | A run of the image generator captured the card mid fade-in, giving pale card images. (Found in this audit; the live images were never affected.) | The generator waits for full opacity. New test **AS-06** fails on a faded card. |
 
-**New test CD-14** renders every line of the card on its own and measures the real ink gaps. It fails if any two lines come closer than 0.45u, or any text reaches the frame line, for the blank card and for a long guest name. The overlaps you saw would have failed it.
+**New test CD-14** renders every line of the card on its own and measures the real ink gaps. It fails if any two lines come closer than 0.5u, or any text reaches the frame line. It runs for the blank card and for a long guest name, **at desktop size and at phone size**. The overlaps you saw would have failed it.
+
+**Follow-up (your phone screenshot):** at phone width the card is about 390 px, and letters render slightly differently there; the tail of «فرخ» still met the lineage. Fixes:
+- clear air under both names;
+- more air above the title, in the host list, and around the venue;
+- `text-size-adjust: 100%` on the card page, so older Android text inflation cannot enlarge its small lines.
+
+Every pair now keeps ≥ 0.59u at phone size and ≥ 0.52u at desktop size.
+
+| K9 | Safari: a button below the letter could miss a click. `content-visibility` resized sections after scrolling. | Removed (it was only a speed-up for the first language switch); the switch still meets its budget. |
 
 ## Website
 

@@ -89,7 +89,7 @@ export function derive(cfg) {
   const en = cfg.display.en;
   const description = [
     `Walima of ${groom.en.name} & ${bride.en.name}.`,
-    `${en.startLabel} ${en.startTime}, ${en.mealLabel} ${en.mealTime} (Pakistan time).`,
+    `${en.startLabel} ${en.startTime}, ${en.mealLabel} ${en.mealTime}.`,
     `${venue.en.name}, ${venue.en.address}.`,
     `Map: ${mapUrl}`,
     `Invitation: ${pageUrl}`,

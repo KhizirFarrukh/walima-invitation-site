@@ -119,3 +119,8 @@
 - **Spec gaps closed:** `font-synthesis: none`, a proper focus-ring contrast, a download icon, no text-transform on Urdu.
 - **The card's overlapping letters are fixed.** The type is one step smaller, with negative margins removed and tall Nastaliq lines given room. Every line keeps ≥ 0.52u of clear ink (about 1 mm in print). New test **CD-14** measures the real ink; **AS-06** stops a faded card image from shipping.
 - 609 browser tests and 47 unit tests pass.
+
+- **Follow-up, same day:**
+  - "(Pakistan time)" / «(پاکستانی وقت)» removed from the page and from the calendar entry.
+  - **Card at phone size** (your screenshot): more air under the names and in the tight spots; `text-size-adjust` on the card page; CD-14 now also runs at phone width.
+  - `content-visibility` removed (Safari click issue).

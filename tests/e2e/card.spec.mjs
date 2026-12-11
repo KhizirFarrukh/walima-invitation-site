@@ -187,13 +187,14 @@ test.describe('invitation card', () => {
 
   test('CD-14 no letters collide: every line keeps clear ink space from the next, and from the frame', async ({ page }) => {
     // Nastaliq, Gulzar and Amiri paint far outside their line boxes, so this measures the real ink
-    test.skip(test.info().project.name !== 'desktop-chrome', 'pixel measurement in one engine');
+    // at desktop size and at phone size (the card is ~390 px wide there and letters render a little differently)
+    test.skip(!['desktop-chrome', 'android-chrome'].includes(test.info().project.name), 'pixel measurement in Chromium, desktop and phone');
     test.setTimeout(120_000);
-    await page.setViewportSize({ width: 1100, height: 1300 });
+    if (test.info().project.name === 'desktop-chrome') await page.setViewportSize({ width: 1100, height: 1300 });
     for (const q of ['', `?to=${encodeURIComponent(LONG)}&s=mm`]) {
       await openCard(page, q);
       await page.waitForFunction(() => document.documentElement.classList.contains('fonts-ok') && getComputedStyle(document.getElementById('stage')).opacity === '1');
-      const r = await cardInk(page, { minGapU: 0.45 });
+      const r = await cardInk(page, { minGapU: 0.5 });
       expect(r.clashes, `card${q ? ' with a long name' : ''}`).toEqual([]);
       expect(r.frame, `card${q ? ' with a long name' : ''}`).toEqual([]);
     }

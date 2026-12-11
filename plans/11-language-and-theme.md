@@ -51,8 +51,8 @@ Both languages are built into the HTML. CSS hides the inactive one (`html:not([l
 > - **What ships instead is a real progressive switch.** The blocks on screen (and the top bar, title and dialogs) change at once. Every other section follows in its own frame, below the screen first, then above.
 > - On screen, the blocks settle in with a short top-to-bottom fade (opacity and transform only), in both directions.
 > - The theme switch is instant. The switch's sliding thumb is its animation.
-> - Two things make the *first* switch to Urdu fast:
->   - **Sections below the screen are skipped** (`content-visibility: auto`) until you scroll to them.
+> - What makes the *first* switch to Urdu fast:
+>   - *(Removed 2026-12-11:* `content-visibility: auto` *on the long sections. In Safari it shifted the layout after scrolling, so buttons could miss clicks. The section-by-section switch keeps each step short without it.)*
 >   - **Idle pre-shaping:** after the envelope has gone, invisible copies of each section are laid out in the other language, one per idle moment, so the browser has shaped the Nastaliq words before the tap.
 >     - The copies live in a closed shadow root, so scripts, tests and screen readers never see them.
 >     - The first switch to Urdu is the costly one: the browser shapes Nastaliq once, then caches it. Switching back and forth after that takes about 10 ms.
