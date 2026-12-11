@@ -256,13 +256,19 @@ test.describe('motion', () => {
     expect(props.filter((p) => !allowed.has(p))).toEqual([]);
   });
 
-  test('MO-02 nothing loops once the invitation is open', async ({ page }) => {
+  test('MO-02 nothing loops once the invitation is open: the scroll cue runs a few times, then rests', async ({ page }) => {
     await openPage(page);
-    await page.waitForTimeout(8000); // the scroll cue nudges three times, then stops
-    const loops = await page.evaluate(() => document.getAnimations()
-      .filter((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations === Infinity)
-      .map((a) => a.animationName || a.effect.target?.className?.baseVal || a.effect.target?.className));
-    expect(loops).toEqual([]);
+    await expect(page.locator('#scroll-cue')).toHaveClass(/is-on/, { timeout: 4000 });
+    const r = await page.evaluate(() => {
+      const all = document.getAnimations().filter((a) => a.playState === 'running');
+      return {
+        loops: all.filter((a) => a.effect.getComputedTiming().iterations === Infinity).map((a) => a.animationName || String(a.effect.target?.className?.baseVal ?? a.effect.target?.className)),
+        cueEnd: Math.max(0, ...all.filter((a) => a.effect.target?.closest?.('#scroll-cue')).map((a) => a.effect.getComputedTiming().endTime)),
+      };
+    });
+    expect(r.loops).toEqual([]);
+    expect(r.cueEnd).toBeGreaterThan(5000);
+    expect(r.cueEnd).toBeLessThan(12000);
   });
 
   test('MO-03 under 4× CPU throttling: no task over 100 ms during the opening; done within 2.5 s', async ({ page, browserName }) => {
@@ -345,7 +351,7 @@ test.describe('language', () => {
     expect(urText).not.toMatch(/[0-9]/);
     await page.evaluate(() => window.Walima.setLang('en'));
     await expect(page.locator('#cd-d')).toHaveText('2');
-    await expect(page.locator('.hero__date [data-lang="en"]')).toHaveText('Sunday, 17 January 2027');
+    await expect(page.locator('.hero__date [data-lang="en"]')).toHaveText('17 January, 2027 (Sunday)');
   });
 
   test('I18-04 fonts by language: Nastaliq, Gulzar and Amiri in Urdu; Cormorant in English', async ({ page }) => {
@@ -494,17 +500,20 @@ test.describe('countdown', () => {
     await expect(page.locator('#cd-m')).toHaveText('۵۹');
   });
 
-  test('CT-07 overseas visitors see their own time; visitors in Pakistan do not', async ({ browser, page }) => {
-    for (const [tz, time] of [['America/New_York', '12:00'], ['Europe/London', '17:00']]) {
+  test('CT-07 every visitor sees the one date, 17 January, 2027 (Sunday), whatever their time zone', async ({ browser }) => {
+    // a local event: no converted times (Sydney would have shown Monday 18 January)
+    for (const tz of ['Australia/Sydney', 'America/New_York', 'Asia/Karachi']) {
       const ctx = await browser.newContext({ timezoneId: tz, locale: 'en-GB' });
       const p = await ctx.newPage();
       await p.goto('/?intro=0&lang=en');
-      await expect(p.locator('#localtime')).toBeVisible();
-      await expect(p.locator('#localtime')).toContainText(time);
+      await p.waitForFunction(() => !!window.Walima);
+      expect((await eventData(p)).date.en).toBe('17 January, 2027 (Sunday)');
+      await expect(p.locator('.hero__date [data-lang="en"]')).toBeVisible();
+      await expect(p.locator('.hero__date [data-lang="en"]')).toHaveText('17 January, 2027 (Sunday)');
+      const text = await p.locator('body').innerText();
+      expect(text, tz).not.toMatch(/\b(18|16) Jan|Mon(day)?\b|Sat(urday)?\b|local time/i);
       await ctx.close();
     }
-    await openPage(page);
-    await expect(page.locator('#localtime')).toBeHidden();
   });
 });
 
@@ -722,7 +731,7 @@ test.describe('share & contact', () => {
     const d = await page.evaluate(() => window.__shared);
     expect(d.url).toBe(new URL('/', baseURL).href);
     expect(d.title).toContain('Huzaifa & Anabia');
-    expect(d.text).toContain('Sunday, 17 January 2027');
+    expect(d.text).toContain('17 January, 2027 (Sunday)');
     expect(d.text).toContain('Grand Palace');
   });
 
@@ -850,8 +859,9 @@ test.describe('design', () => {
     const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
     const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
     const failures = [];
-    for (const lang of ['ur', 'en']) {
-      await page.evaluate((l) => window.Walima.setLang(l), lang);
+    for (const [lang, th] of [['ur', 'dark'], ['en', 'dark'], ['ur', 'light'], ['en', 'light']]) {
+      await page.evaluate(([l, t]) => { window.Walima.setLang(l); window.Walima.setTheme(t, false); }, [lang, th]);
+      await page.evaluate(() => window.scrollTo(0, 0));
       for (const sel of sels) {
         const el = page.locator(sel).filter({ visible: true }).first();
         if (!(await el.count())) continue;
@@ -873,7 +883,7 @@ test.describe('design', () => {
         const typical = ratios[Math.floor(ratios.length / 2)];
         const large = info.size >= 24 || (info.size >= 18.66 && info.weight >= 700);
         const need = large ? 3 : 4.5;
-        if (typical < need) failures.push(`${lang} ${sel}: ${typical.toFixed(2)} < ${need} (${im.width}×${im.height})`);
+        if (typical < need) failures.push(`${th} ${lang} ${sel}: ${typical.toFixed(2)} < ${need} (${im.width}×${im.height})`);
       }
     }
     expect(failures).toEqual([]);
@@ -1080,44 +1090,128 @@ test.describe('language switch', () => {
   });
 });
 
-/* ================================================================ dark mode (plan 11) */
-test.describe('dark mode', () => {
-  test('TH-01 with no saved choice the theme follows the device', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'dark' });
-    await openPage(page);
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await page.emulateMedia({ colorScheme: 'light' });
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light'); // follows a live change too
+/* ================================================================ scroll cue (plan 13) */
+test.describe('scroll cue', () => {
+  test('SC-01 after the envelope opens a "Scroll down" cue appears at the bottom of the screen, in the page language', async ({ page }) => {
+    await page.goto('/?intro=1&lang=en');
+    await fontsReady(page);
+    await page.locator('#seal').click();
+    await expect(page.locator('#intro')).toBeHidden({ timeout: 6000 });
+    const cue = page.locator('#scroll-cue');
+    await expect(cue).toHaveClass(/is-on/, { timeout: 3000 });
+    await expect(cue).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('#scroll-cue [data-lang="en"]')).toBeVisible();
+    await expect(page.locator('#scroll-cue [data-lang="en"]')).toHaveText('Scroll down');
+    const vp = page.viewportSize();
+    const box = await page.locator('.scroll-cue__inner').boundingBox();
+    expect(box.y + box.height).toBeLessThanOrEqual(vp.height);
+    expect(box.y + box.height).toBeGreaterThan(vp.height - 60);
+    expect(Math.abs(box.x + box.width / 2 - vp.width / 2)).toBeLessThan(3);
+    await page.evaluate(() => window.Walima.setLang('ur'));
+    await expect(page.locator('#scroll-cue [data-lang="ur"]')).toBeVisible();
+    await expect(page.locator('#scroll-cue [data-lang="ur"]')).toHaveText('نیچے اسکرول کریں');
   });
 
-  test('TH-02 the switch changes the theme in place, is remembered, and wins over the device', async ({ page, context }) => {
+  test('SC-02 the first scroll removes it for good', async ({ page }) => {
+    await openPage(page, '', { lang: 'en' });
+    const cue = page.locator('#scroll-cue');
+    await expect(cue).toHaveClass(/is-on/, { timeout: 4000 });
+    await page.evaluate(() => window.scrollBy({ top: 200, behavior: 'instant' }));
+    await expect(cue).toBeHidden({ timeout: 2000 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(1800);
+    await expect(cue).toBeHidden();
+  });
+
+  test('SC-03 taps pass through it: a button under it on a small phone still gets the click', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await openPage(page, '', { lang: 'ur' });
+    await expect(page.locator('#scroll-cue')).toHaveClass(/is-on/, { timeout: 4000 });
+    const hit = await page.evaluate(() => {
+      const c = document.querySelector('.scroll-cue__inner').getBoundingClientRect();
+      const el = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2);
+      return { inCue: !!el?.closest('#scroll-cue'), tag: el?.tagName };
+    });
+    expect(hit.inCue).toBe(false);
+    expect(await page.locator('#scroll-cue').evaluate((e) => getComputedStyle(e).pointerEvents)).toBe('none');
+  });
+
+  test('SC-04 with reduced motion nothing in it moves', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openPage(page, '', { lang: 'en' });
+    await expect(page.locator('#scroll-cue')).toHaveClass(/is-on/, { timeout: 3000 });
+    const moving = await page.evaluate(() => document.getAnimations().filter((a) => a.effect.target?.closest?.('#scroll-cue') && a.animationName).length);
+    expect(moving).toBe(0);
+  });
+
+  test('SC-05 never on deep links (?cal, ?map) or a page that opens scrolled', async ({ page }) => {
+    await page.goto('/?intro=0&lang=en&cal');
+    await page.waitForFunction(() => !!window.Walima);
+    await page.waitForTimeout(1800);
+    await expect(page.locator('#scroll-cue')).toBeHidden();
+  });
+
+  test('SC-06 its animation uses only transform and opacity (compositor only)', async ({ page }) => {
+    await openPage(page, '', { lang: 'en' });
+    await expect(page.locator('#scroll-cue')).toHaveClass(/is-on/, { timeout: 4000 });
+    await page.waitForTimeout(700);
+    const props = await page.evaluate(() => [...new Set(document.getAnimations().filter((a) => a.effect.target?.closest?.('#scroll-cue'))
+      .flatMap((a) => (a.transitionProperty ? [a.transitionProperty] : a.effect.getKeyframes().flatMap((k) => Object.keys(k)))))]);
+    const allowed = new Set(['transform', 'opacity', 'translate', 'offset', 'easing', 'composite', 'computedOffset']);
+    expect(props.filter((p) => !allowed.has(p))).toEqual([]);
+  });
+});
+
+/* ================================================================ dark mode (plan 11) */
+test.describe('dark mode', () => {
+  test('TH-01 with no saved choice the page is dark, even when the device prefers light', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await openPage(page);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.waitForTimeout(100);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark'); // the device setting is not followed
+  });
+
+  test('TH-02 the switch changes the theme in place, is remembered, and applies before the first paint', async ({ page, context }) => {
+    await openPage(page);
     await page.evaluate(() => { window.__marker = 1; });
+    await page.locator('.topbar .js-theme-switch input[value="light"]').evaluate((i) => i.closest('label').click());
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    expect(await page.evaluate(() => window.__marker)).toBe(1);
+    expect((await cookieOf(page, 'walima_theme')).value).toBe('light');
+    expect(await page.locator('.letter').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(255, 253, 248)');
     await page.locator('.topbar .js-theme-switch input[value="dark"]').evaluate((i) => i.closest('label').click());
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    expect(await page.evaluate(() => window.__marker)).toBe(1);
     expect((await cookieOf(page, 'walima_theme')).value).toBe('dark');
-    const bg = await page.locator('.letter').evaluate((e) => getComputedStyle(e).backgroundColor);
-    expect(bg).toBe('rgb(13, 51, 41)');
+    expect(await page.locator('.letter').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(13, 51, 41)');
+    await page.locator('.topbar .js-theme-switch input[value="light"]').evaluate((i) => i.closest('label').click());
     const tab = await context.newPage();
-    await tab.emulateMedia({ colorScheme: 'light' });
+    await tab.emulateMedia({ colorScheme: 'dark' });
     await tab.addInitScript(() => {
       new MutationObserver((_, o) => { if (document.body) { window.__firstTheme = document.documentElement.dataset.theme; o.disconnect(); } })
         .observe(document, { childList: true, subtree: true });
     });
     await tab.goto('/?intro=0');
-    expect(await tab.evaluate(() => window.__firstTheme)).toBe('dark'); // no light flash
+    expect(await tab.evaluate(() => window.__firstTheme)).toBe('light'); // no dark flash
   });
 
-  test('TH-03 dark mode: every text role has AA contrast; axe is clean', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
-    for (const l of ['en', 'ur']) {
-      await openPage(page, '', { lang: l });
-      await revealAll(page);
-      const results = await new AxeBuilder({ page }).include('#page').analyze();
-      const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
-      expect(serious.map((v) => `${l} ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  test('TH-03 both themes: axe is clean on the page and on the envelope', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const th of ['dark', 'light']) {
+      for (const l of ['en', 'ur']) {
+        await openPage(page, '', { lang: l });
+        await page.evaluate((t) => window.Walima.setTheme(t, false), th);
+        await revealAll(page);
+        const results = await new AxeBuilder({ page }).include('#page').analyze();
+        const serious = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+        expect(serious.map((v) => `${th} ${l} ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+      }
+      await page.goto('/?intro=1&lang=en');
+      await page.evaluate((t) => window.Walima.setTheme(t, false), th);
+      const intro = await new AxeBuilder({ page }).include('#intro').analyze();
+      expect(intro.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${th} intro ${v.id}`)).toEqual([]);
     }
   });
 
@@ -1147,12 +1241,45 @@ test.describe('dark mode', () => {
     expect(read.jsqr).toBe((await eventData(page)).links.map);
   });
 
-  test('TH-06 the address-bar colour and form controls match', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'dark' });
+  test('TH-06 the address-bar colour and form controls follow the theme', async ({ page }) => {
     await openPage(page);
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light dark');
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe('dark');
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0E3B2E'); // the emerald top of the page, in both themes
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0E3B2E');
+    await page.evaluate(() => window.Walima.switchTheme('light'));
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe('light');
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#FFFDF8'); // the ivory top of the light page
+  });
+
+  test('TH-07 light mode is light from top to bottom; dark mode is dark: top bar, hero, envelope, card band, footer', async ({ page }) => {
+    test.skip(!['desktop-chrome', 'android-chrome', 'desktop-safari', 'desktop-firefox'].includes(project()), 'pixel sampling, one project per engine');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    // the typical (median) brightness of what an element paints, its text hidden
+    const median = async (loc) => {
+      await loc.scrollIntoViewIfNeeded();
+      await loc.evaluate((e) => e.classList.add('probe-mute'));
+      const png = await loc.screenshot({ animations: 'disabled' });
+      await loc.evaluate((e) => e.classList.remove('probe-mute'));
+      const { data } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      const v = []; for (let i = 0; i < data.length; i += 3 * 7) v.push(lum([data[i], data[i + 1], data[i + 2]]));
+      v.sort((a, b) => a - b); return v[Math.floor(v.length / 2)];
+    };
+    for (const th of ['light', 'dark']) {
+      await openPage(page, '', { lang: 'en' });
+      await page.evaluate((t) => window.Walima.setTheme(t, false), th);
+      await page.addStyleTag({ content: '.probe-mute, .probe-mute * { color: transparent !important; -webkit-text-fill-color: transparent !important; } .probe-mute img, .probe-mute .mini-card, .probe-mute .btn, .probe-mute .switch, .probe-mute .pill { visibility: hidden !important; }' });
+      await revealAll(page);
+      const got = {};
+      for (const sel of ['.topbar', '#hero', '#card', '.footer']) got[sel] = await median(page.locator(sel));
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.evaluate(() => window.Walima.showIntro());
+      got['#intro'] = await median(page.locator('#intro'));
+      for (const [sel, l] of Object.entries(got)) {
+        if (th === 'light') expect(l, `${th} ${sel}`).toBeGreaterThan(0.7);
+        else expect(l, `${th} ${sel}`).toBeLessThan(0.1);
+      }
+    }
   });
 });
 

@@ -25,12 +25,15 @@ test('ST-02 every internal href/src points to a file that exists', () => {
   }
 });
 
-test('ST-03 payload budgets: index ≤ 130 KB, card ≤ 70 KB (raw, fonts excluded as in brief G7)', () => {
-  // the synced @font-face block is font declarations, which the budget excludes like the fonts themselves
+test('ST-03 payload budgets: index ≤ 130 KB, card ≤ 70 KB (raw, fonts and images excluded as in brief G7)', () => {
+  // G7 counts HTML, CSS and JS, not fonts or images. Left out: the synced @font-face block (font declarations)
+  // and the generated QR codes (pictures written inline as SVG). The icon sprite still counts, to stay strict.
   const kb = (f) => {
-    const s = readFileSync(path.join(SITE, f), 'utf8');
+    let s = readFileSync(path.join(SITE, f), 'utf8');
     const a = s.indexOf('/* fonts:start'), b = s.indexOf('/* fonts:end */');
-    return Buffer.byteLength(a >= 0 && b > a ? s.slice(0, a) + s.slice(b) : s) / 1024;
+    if (a >= 0 && b > a) s = s.slice(0, a) + s.slice(b);
+    s = s.replace(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 \d+ \d+" role="img" aria-label="[^"]*QR[^"]*"[\s\S]*?<\/svg>/g, '');
+    return Buffer.byteLength(s) / 1024;
   };
   assert.ok(kb('index.html') <= 130, `index.html is ${kb('index.html').toFixed(1)} KB`);
   assert.ok(kb('card.html') <= 70, `card.html is ${kb('card.html').toFixed(1)} KB`);
@@ -148,3 +151,21 @@ for (const [name, [ua, touch]] of Object.entries(UA)) {
     assert.equal(calModeFor(env), mode, `${name} calendar mode`);
   });
 }
+
+test('DT-01 every English date reads "17 January, 2027 (Sunday)": pages, link preview, host messages', () => {
+  const line = cfg.display.en.dateLine;
+  assert.equal(line, '17 January, 2027 (Sunday)');
+  const months = 'January|February|March|April|May|June|July|August|September|October|November|December';
+  const any = new RegExp(`((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,?\\s+)?\\d{1,2}\\s+(?:${months}),?\\s+\\d{4}(\\s+\\(\\w+\\))?`, 'g');
+  const sources = [...PAGES.map((p) => [p, read(p)]), ['og.html', readFileSync(path.join(ROOT, 'tools', 'templates', 'og.html'), 'utf8')]];
+  let seen = 0;
+  for (const [name, text] of sources) {
+    for (const m of text.matchAll(any)) { seen++; assert.equal(m[0], line, `${name}: "${m[0]}"`); }
+    assert.doesNotMatch(text, new RegExp(`(?:Sun|Mon)day,?\\s+\\d{1,2}\\s+(?:${months})`), `${name}: weekday first`);
+  }
+  assert.ok(seen >= 6, `found ${seen} English dates`); // hero, programme, footer, two meta tags, preview picture
+  // the host messages take the date from the page data
+  const data = JSON.parse(read('host.html').match(/<script type="application\/json" id="event-data">([^<]+)<\/script>/)[1]);
+  assert.equal(data.date.en, line);
+  assert.equal(data.date.ur, cfg.display.ur.dateLine);
+});

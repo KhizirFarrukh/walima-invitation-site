@@ -24,6 +24,15 @@ test('SY-03a a wrong weekday is rejected', () => {
   assert.throws(() => checkConsistency(bad), /weekday/);
 });
 
+test('SY-03d the English date has one form, "17 January, 2027 (Sunday)"; the old weekday-first form is rejected', () => {
+  assert.equal(cfg.display.en.dateLine, '17 January, 2027 (Sunday)');
+  for (const [key, value] of [['dateLine', 'Sunday, 17 January 2027'], ['dateLine', '17 January 2027 (Sunday)'], ['date', '17 January 2027']]) {
+    const bad = structuredClone(cfg);
+    bad.display.en[key] = value;
+    assert.throws(() => checkConsistency(bad), /display\.en\.date/, `${key}: ${value}`);
+  }
+});
+
 test('SY-03b meal is on the evening, after the start; no end time', () => {
   for (const meal of ['2027-01-17T21:00:00+05:00', '2027-01-18T09:00:00+05:00']) {
     const bad = structuredClone(cfg);

@@ -8,12 +8,14 @@ const OPTS = { animations: 'disabled', maxDiffPixelRatio: 0.01 };
 
 async function open(page, query, scheme) {
   await page.clock.install({ time: NOW });
-  await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+  await page.context().addCookies([{ name: 'walima_theme', value: scheme, url: 'http://localhost/' }]);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`/?intro=0&${query}`);
   await page.waitForFunction(() => !!window.Walima);
   await fontsReady(page);
   await revealAll(page);
   await page.evaluate(() => document.documentElement.classList.add('hero-ready'));
+  await page.evaluate((t) => window.Walima.setTheme(t, false), scheme);
   await page.waitForTimeout(300);
 }
 
@@ -30,6 +32,8 @@ test.describe('screenshot baselines', () => {
     test(`VR-02 hero and programme on a phone: ${lang}, ${scheme}`, async ({ page }) => {
       test.skip(test.info().project.name !== 'android-chrome', 'one phone engine');
       await open(page, `lang=${lang}`, scheme);
+      await page.clock.runFor(400);
+      await expect(page.locator('#scroll-cue')).toHaveClass(/is-on/); // the cue is part of the first screen
       await expect(page.locator('#hero')).toHaveScreenshot(`hero-${lang}-${scheme}.png`, OPTS);
       await page.locator('#programme').scrollIntoViewIfNeeded();
       await expect(page.locator('#programme')).toHaveScreenshot(`programme-${lang}-${scheme}.png`, OPTS);

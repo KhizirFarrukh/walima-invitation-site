@@ -43,6 +43,11 @@ export function checkConsistency(cfg) {
   const year = new Intl.DateTimeFormat('en-GB', { year: 'numeric', timeZone: tz }).format(start);
   if (!cfg.display.en.date.includes(day) || !cfg.display.en.date.includes(year)) problems.push('display.en.date does not match event.start');
   if (!cfg.display.ur.date.includes(toUrduDigits(day)) || !cfg.display.ur.date.includes(toUrduDigits(year))) problems.push('display.ur.date does not match event.start');
+  // one English form everywhere: "17 January, 2027 (Sunday)"
+  const month = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: tz }).format(start);
+  if (cfg.display.en.date !== `${day} ${month}, ${year}`) problems.push(`display.en.date should read "${day} ${month}, ${year}"`);
+  if (cfg.display.en.dateLine !== `${cfg.display.en.date} (${cfg.display.en.weekday})`) problems.push(`display.en.dateLine should read "${cfg.display.en.date} (${cfg.display.en.weekday})"`);
+  if (cfg.display.ur.dateLine !== `${cfg.display.ur.date} ${cfg.display.ur.weekday}`) problems.push(`display.ur.dateLine should read "${cfg.display.ur.date} ${cfg.display.ur.weekday}"`);
   if (!cfg.site.url.endsWith('/')) problems.push('site.url must end with "/"');
   if (!/^https:\/\//.test(cfg.site.url)) problems.push('site.url must start with https://');
   if (cfg.venue.mapUrl && !/^https:\/\//.test(cfg.venue.mapUrl)) problems.push('venue.mapUrl must start with https://');
@@ -126,6 +131,9 @@ export function derive(cfg) {
     mapRouteUrl,
     icsUrl,
     ogImage: `${siteUrl}assets/og-image.jpg`,
+    // the page description and the link-preview text (the date in its one English form)
+    metaDescription: `Walima Invitation: ${groom.en.name} & ${bride.en.name}, ${en.dateLine}, ${venue.en.name}, ${venue.en.address}.`,
+    ogDescription: `${groom.short.en} & ${bride.short.en} · ${en.dateLine} · ${venue.en.name}, ${venue.en.address.split(', ').pop()}`,
     icsPath: cfg.site.icsFile,
     ics,
     mapUrl,

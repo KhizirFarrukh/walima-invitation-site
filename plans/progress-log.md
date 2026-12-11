@@ -124,3 +124,10 @@
   - "(Pakistan time)" / «(پاکستانی وقت)» removed from the page and from the calendar entry.
   - **Card at phone size** (your screenshot): more air under the names and in the tight spots; `text-size-adjust` on the card page; CD-14 now also runs at phone width.
   - `content-visibility` removed (Safari click issue).
+
+## 2026-12-11 — Date wording, scroll cue, dark default, full light mode ([13](13-date-scroll-cue-theme.md))
+- **Gold names painted whole.** The tail of «خ» in «فرخ» was cut off in the card picture (gradient text is painted only inside its box); the hero lost 2 px of it too. Fixed without moving the layout; CD-15 and DS-02 compare gold with solid ink.
+- **Photography note** is now about the bride, in English, Urdu and on the card.
+- **Date:** one English form, "17 January, 2027 (Sunday)", on the page, in the descriptions, the link preview picture and the host messages; the config check and DT-01 enforce it. The "In your local time" line is gone (it could show another day abroad).
+- **Scroll cue:** after the envelope opens, "Scroll down" with a gold star gliding down a thread to a chevron, pinned to the bottom of the screen; four cycles, then still; gone at the first scroll; taps pass through. SC-01…06.
+- **Theme:** dark by default; light mode is now light from the top bar to the footer, including the envelope screen and the card band. Address-bar colour follows. TH-01/02/06 rewritten, TH-07 new, contrast and axe in both themes.

@@ -25,6 +25,7 @@ A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **
 | 10 | [Open questions](10-open-questions.md) | What I need from you (none of it blocks starting) and my default decisions |
 | 11 | [English default, language switch & dark mode](11-language-and-theme.md) | Added 2026-12-11: English / اردو and sun / crescent pill switches, cookies, fast no-reload switching, dark theme; the card never changes. **Done** |
 | 12 | [Design audit](12-design-audit.md) | 2026-12-11: website and card checked against the design system; the card's overlapping text fixed (ink-measured); capitalisation and alignment |
+| 13 | [Date wording, scroll cue, dark default, full light mode](13-date-scroll-cue-theme.md) | 2026-12-11: "17 January, 2027 (Sunday)" everywhere; a scroll cue after the envelope; dark by default, light from top to bottom; gold names painted whole; photography note about the bride. **Done** |
 
 | — | [Progress log](progress-log.md) | What was built, changes from the plan, test results, open items |
 

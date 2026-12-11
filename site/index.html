@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Walima Invitation · Huzaifa &amp; Anabia</title>
-<meta name="description" content="Walima Invitation: Huzaifa Farrukh & Anabia Salman, Sunday 17 January 2027, Grand Palace, Shahrah-e-Faisal, Karachi.">
+<meta name="description" content="Walima Invitation: Huzaifa Farrukh &amp; Anabia Salman, 17 January, 2027 (Sunday), Grand Palace, Shahrah-e-Faisal, Karachi." data-bind-content="d.metaDescription">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0E3B2E">
@@ -13,7 +13,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Walima Invitation · دعوتِ ولیمہ">
-<meta property="og:description" content="Huzaifa & Anabia · Sunday 17 January 2027 · Grand Palace, Karachi">
+<meta property="og:description" content="Huzaifa &amp; Anabia · 17 January, 2027 (Sunday) · Grand Palace, Karachi" data-bind-content="d.ogDescription">
 <meta property="og:url" content="https://walima-huzaifa-2027.vercel.app/" data-bind-content="d.pageUrl">
 <meta property="og:image" content="https://walima-huzaifa-2027.vercel.app/assets/og-image.jpg" data-bind-content="d.ogImage">
 <meta property="og:image:width" content="1200">
@@ -54,7 +54,7 @@
 </style>
 <script>
 /* boot (runs before first paint): language, theme, intro decision, the fonts the first screen needs.
-   Language: the guest's saved choice (cookie) → ?lang= in the link → English. Theme: cookie → the device setting. */
+   Language: the guest's saved choice (cookie) → ?lang= in the link → English. Theme: the guest's saved choice → dark. */
 (function () {
   var d = document.documentElement, q = new URLSearchParams(location.search), seen = false, l = null, legacy = null;
   var cookie = function (n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? m[1] : null; };
@@ -62,8 +62,10 @@
   try { legacy = localStorage.getItem('walima-lang'); seen = localStorage.getItem('walima-opened') === '1'; } catch (e) {}
   l = cookie('walima_lang') || legacy || q.get('lang');
   if (l === 'ur') { d.lang = 'ur'; d.dir = 'rtl'; }
-  var th = cookie('walima_theme');
-  d.setAttribute('data-theme', th === 'dark' || th === 'light' ? th : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  var th = cookie('walima_theme') === 'light' ? 'light' : 'dark';
+  d.setAttribute('data-theme', th);
+  var tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = th === 'dark' ? '#0E3B2E' : '#FFFDF8';
   var force = q.get('intro') === '1';
   var intro = force || !(q.has('cal') || q.has('map') || q.get('intro') === '0' || seen);
   if (!intro) d.classList.add('no-intro');
@@ -119,17 +121,38 @@
     /* tokens:end */
   }
   :root { --dock-h: 0px; } /* set by the dock script */
-  /* colour roles for the light sections (the emerald hero, envelope, card band and footer are dark in both themes) */
+  /* colour roles. Light is the base (and what prints); dark is the default on screen (set by the boot script).
+     --band-*: the top bar, hero, envelope backdrop, card band and footer: emerald in dark, ivory and sand in light */
   :root {
     color-scheme: light;
+    --page-edge: #EAE0CC;
+    --band-hero: radial-gradient(120% 70% at 50% 0%, #FFFDF8 0%, #F8F2E6 55%, #F0E7D4 100%);
+    --band-intro: radial-gradient(110% 80% at 50% 35%, #FBF7EE, #E8DBC0);
+    --band-promo: #F1EADB; --band-foot: #EAE0CC;
+    --band-text: var(--ink-700); --band-strong: var(--emerald-900); --band-title: var(--emerald-900);
+    --band-soft: #6F531A; --band-accent: var(--gold-text); --band-frame: var(--gold-600);
+    --band-fill: rgb(255 255 255 / .6); --band-fill-hover: rgb(255 255 255 / .95);
+    --band-line: rgb(181 137 46 / .4); --band-line-2: rgb(181 137 46 / .55); --band-ghost: var(--emerald-800);
+    --band-shadow: rgb(74 56 22 / .34); --band-dim: 1; --cue-scrim: 240 231 212;
+    --name-foil: var(--foil);
     --surface: var(--ivory); --surface-2: var(--parchment); --raised: var(--ivory); --raised-2: #fff;
     --text: var(--ink-900); --text-2: var(--ink-700); --text-3: var(--ink-500);
     --heading: var(--emerald-900); --accent-text: var(--gold-text); --link: var(--emerald-800); --link-2: var(--emerald-700);
     --border: var(--line); --note-bg: rgb(255 253 248 / .7); --dock-bg: rgb(255 253 248 / .92);
     --btn-primary: var(--emerald-800); --btn-primary-fg: var(--ivory); --btn-primary-hover: var(--emerald-700);
   }
-  :root[data-theme="dark"] {
+  @media screen { :root[data-theme="dark"] {
     color-scheme: dark;
+    --page-edge: var(--emerald-950);
+    --band-hero: radial-gradient(120% 70% at 50% 0%, var(--emerald-700) 0%, var(--emerald-900) 55%, var(--emerald-950) 100%);
+    --band-intro: radial-gradient(110% 80% at 50% 35%, var(--emerald-800), var(--emerald-950));
+    --band-promo: var(--emerald-900); --band-foot: var(--emerald-950);
+    --band-text: var(--gold-100); --band-strong: var(--ivory); --band-title: var(--gold-200);
+    --band-soft: var(--gold-200); --band-accent: var(--gold-300); --band-frame: var(--gold-500);
+    --band-fill: rgb(255 253 248 / .07); --band-fill-hover: rgb(255 253 248 / .16);
+    --band-line: rgb(232 213 163 / .35); --band-line-2: rgb(232 213 163 / .45); --band-ghost: var(--gold-100);
+    --band-shadow: rgb(0 0 0 / .4); --band-dim: .85; --cue-scrim: 10 42 33;
+    --name-foil: var(--foil-light);
     --surface: #0D3329; --surface-2: #0A2A21; --raised: #11392E; --raised-2: #154536;
     --text: #F6F0E4; --text-2: #DCD2B8; --text-3: #BFB394;
     --heading: var(--gold-200); --accent-text: var(--gold-300); --link: var(--gold-200); --link-2: var(--gold-200);
@@ -137,11 +160,11 @@
     --btn-primary: var(--gold-500); --btn-primary-fg: var(--ink-900); --btn-primary-hover: var(--gold-300);
     --shadow-1: 0 1px 2px rgb(0 0 0 / .25), 0 2px 8px rgb(0 0 0 / .2);
     --shadow-2: 0 2px 6px rgb(0 0 0 / .3), 0 12px 32px rgb(0 0 0 / .35);
-  }
+  } }
 }
 
 @layer base {
-  html { font-synthesis: none; background: var(--emerald-950); scroll-behavior: smooth; scroll-padding-block-end: calc(var(--dock-h) + 1rem); }
+  html { font-synthesis: none; background: var(--page-edge); scroll-behavior: smooth; scroll-padding-block-end: calc(var(--dock-h) + 1rem); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     min-height: 100svh; background: var(--surface); color: var(--text);
@@ -150,16 +173,16 @@
     font-variant-numeric: lining-nums; /* Cormorant's default old-style figures make dates and counts bounce */
   }
   /* no one-word last lines: short centred texts balance, running text avoids orphans */
-  p, li, .tile__note, .note, .person__lineage > *, .qr-caption, .localtime { text-wrap: pretty; }
+  p, li, .tile__note, .note, .person__lineage > *, .qr-caption { text-wrap: pretty; }
   h1, h2, h3, .section-title, .letter__text, .hero__venue, .countdown__note, .card-promo__text p, .tile__note, .note, .option__sub { text-wrap: balance; }
   :lang(ur) { font-family: var(--font-ur); line-height: 2.05; }
   :lang(ur) :is(h1, h2, h3) { font-family: var(--font-ur-display); font-weight: 400; }
   :lang(en) :is(h1, h2, h3) { font-family: var(--font-en-display); font-weight: 600; letter-spacing: .01em; }
   h1, h2, h3 { line-height: 1.25; }
   :lang(ur) :is(h1, h2, h3) { line-height: 1.9; }
-  /* focus ring: emerald on light surfaces (7.5:1), pale gold on the emerald ones (8.6:1) */
+  /* focus ring: emerald on the light theme (7.5:1), pale gold on the dark one (8.6:1) */
   :root { --focus-ring: var(--emerald-700); }
-  :root[data-theme="dark"], .hero, .intro, .topbar, .card-promo, .footer { --focus-ring: var(--gold-200); }
+  :root[data-theme="dark"] { --focus-ring: var(--gold-200); }
   :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
   ::selection { background: var(--gold-200); color: var(--ink-900); }
   [hidden] { display: none !important; }
@@ -204,8 +227,8 @@
   .btn--gold:hover { background: var(--gold-300); }
   .btn--ghost { --btn-bg: transparent; --btn-fg: var(--link); --btn-bd: var(--gold-300); box-shadow: none; }
   .btn--ghost:hover { background: var(--surface-2); box-shadow: none; }
-  .btn--on-dark.btn--ghost { --btn-fg: var(--gold-100); --btn-bd: rgb(232 213 163 / .45); }
-  .btn--on-dark.btn--ghost:hover { background: rgb(255 253 248 / .08); }
+  .btn--on-dark.btn--ghost { --btn-fg: var(--band-ghost); --btn-bd: var(--band-line-2); }
+  .btn--on-dark.btn--ghost:hover { background: var(--band-fill); }
   .btn--block { inline-size: 100%; }
   .btn--small { min-block-size: 2.75rem; font-size: .9rem; padding-inline: 1em; }
   .link-btn { display: inline-flex; align-items: center; gap: .4em; min-block-size: 2.75rem; background: none; border: 0; padding: .4em .2em; color: var(--link-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold-300); text-underline-offset: .3em; font-size: .95rem; }
@@ -259,8 +282,8 @@
 
   /* chips */
   .chips { display: flex; justify-content: center; gap: .6rem; }
-  .chip { min-inline-size: 4.4rem; padding: .55rem .5rem .45rem; border-radius: var(--radius-m); background: rgb(255 253 248 / .07); border: 1px solid rgb(232 213 163 / .35); text-align: center; color: var(--gold-100); }
-  .chip__n { display: block; font-family: var(--font-en-display); font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--ivory); }
+  .chip { min-inline-size: 4.4rem; padding: .55rem .5rem .45rem; border-radius: var(--radius-m); background: var(--band-fill); border: 1px solid var(--band-line); text-align: center; color: var(--band-text); }
+  .chip__n { display: block; font-family: var(--font-en-display); font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--band-strong); }
   :lang(ur) .chip__n { font-family: var(--font-ur); font-size: 1.45rem; line-height: 1.7; }
   .chip__l { display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; margin-block-start: .25rem; }
   :lang(ur) .chip__l { font-size: .82rem; letter-spacing: 0; text-transform: none; line-height: 1.7; margin: 0; }
@@ -271,24 +294,24 @@
   .footer__star { display: block; margin-inline: auto; inline-size: 2rem; block-size: 2rem; }
   /* ---------- top bar ---------- */
   .topbar { position: absolute; inset-block-start: 0; inset-inline: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: max(.9rem, env(safe-area-inset-top)) 1rem .9rem; }
-  .topbar__mark { color: var(--gold-200); display: flex; align-items: center; gap: .5rem; font-family: var(--font-en-display); font-size: 1.05rem; letter-spacing: .12em; }
+  .topbar__mark { color: var(--band-soft); display: flex; align-items: center; gap: .5rem; font-family: var(--font-en-display); font-size: 1.05rem; letter-spacing: .12em; }
   .topbar__actions { display: flex; gap: .5rem; }
-  .pill { display: inline-flex; align-items: center; gap: .4rem; min-block-size: 2.75rem; padding: .3rem .95rem; border-radius: var(--radius-pill); background: rgb(255 253 248 / .08); color: var(--gold-100); border: 1px solid rgb(232 213 163 / .35); font-size: .92rem; font-weight: 600; text-decoration: none; transition: background-color var(--dur-2); }
-  .pill:hover { background: rgb(255 253 248 / .16); }
+  .pill { display: inline-flex; align-items: center; gap: .4rem; min-block-size: 2.75rem; padding: .3rem .95rem; border-radius: var(--radius-pill); background: var(--band-fill); color: var(--band-text); border: 1px solid var(--band-line); font-size: .92rem; font-weight: 600; text-decoration: none; transition: background-color var(--dur-2); }
+  .pill:hover { background: var(--band-fill-hover); }
   .pill [lang="ur"] { font-family: var(--font-ur); line-height: 1.6; padding-block-end: .2em; }
   .pill [lang="en"] { font-family: var(--font-ui); }
 
   /* ---------- switches: English / اردو and sun / crescent (a pill with a sliding thumb) ---------- */
   .switch { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch; direction: ltr;
-    min-block-size: calc(2.75rem + 2px); padding: 0; border-radius: var(--radius-pill); border: 1px solid rgb(232 213 163 / .45); background: rgb(255 253 248 / .06); isolation: isolate; }
+    min-block-size: calc(2.75rem + 2px); padding: 0; border-radius: var(--radius-pill); border: 1px solid var(--band-line-2); background: var(--band-fill); isolation: isolate; }
   .switch::before { content: ""; position: absolute; inset-block: 3px; inset-inline-start: 3px; inline-size: calc(50% - 3px); border-radius: var(--radius-pill);
     background: var(--gold-500); box-shadow: 0 1px 3px rgb(0 0 0 / .25); z-index: -1; transition: transform 220ms var(--ease-out); }
   .switch[data-on="1"]::before { transform: translateX(100%); }
   .switch__opt { position: relative; display: grid; place-items: center; min-inline-size: 2.75rem; padding: 0 .8rem; border-radius: var(--radius-pill);
-    color: var(--gold-100); font: 600 .88rem/1 var(--font-ui); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 220ms; user-select: none; }
+    color: var(--band-text); font: 600 .88rem/1 var(--font-ui); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 220ms; user-select: none; }
   .switch__opt input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
   .switch__opt.is-on { color: var(--ink-900); }
-  .switch__opt:has(input:focus-visible) { outline: 3px solid var(--gold-200); outline-offset: 1px; }
+  .switch__opt:has(input:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 1px; }
   .switch__opt:lang(ur) { font-family: var(--font-ur-display); font-weight: 400; font-size: 1.05rem; line-height: 1; padding-block-start: .3em; } /* Gulzar sits high in its box */
   .switch--icons .switch__opt { padding: 0 .55rem; }
   .switch--icons .icon { inline-size: 1.15rem; block-size: 1.15rem; }
@@ -298,32 +321,32 @@
 
   /* ---------- hero ---------- */
   .hero {
-    position: relative; isolation: isolate; overflow: hidden; color: var(--gold-100);
-    background: radial-gradient(120% 70% at 50% 0%, var(--emerald-700) 0%, var(--emerald-900) 55%, var(--emerald-950) 100%);
+    position: relative; isolation: isolate; overflow: hidden; color: var(--band-text);
+    background: var(--band-hero);
     min-block-size: 100svh; display: grid; place-items: center;
     padding: calc(4.5rem + env(safe-area-inset-top)) 1.25rem 3rem;
   }
   .hero::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); background-size: 64px; opacity: .9; z-index: -1; mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 100%); }
   .arch { position: relative; inline-size: min(100%, 27rem); padding: clamp(4.25rem, 14vw, 5.75rem) clamp(1.25rem, 6vw, 2.5rem) 2.25rem; text-align: center; }
-  .arch__frame { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; color: var(--gold-500); pointer-events: none; }
+  .arch__frame { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; color: var(--band-frame); pointer-events: none; }
   .arch__frame path { vector-effect: non-scaling-stroke; }
-  .hero__bismi { font-family: var(--font-ur-display); font-size: 1.35rem; color: var(--gold-200); line-height: 2; }
+  .hero__bismi { font-family: var(--font-ur-display); font-size: 1.35rem; color: var(--band-soft); line-height: 2; }
   .hero__label { margin-block-start: .4rem; }
-  .hero__label [data-lang="ur"] { font-family: var(--font-ur-display); font-size: 1.45rem; color: var(--gold-200); }
-  .hero__label [data-lang="en"] { font-family: var(--font-ui); font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-300); }
-  .hero__names { margin-block: 1.25rem 1rem; color: var(--ivory); }
+  .hero__label [data-lang="ur"] { font-family: var(--font-ur-display); font-size: 1.45rem; color: var(--band-title); }
+  .hero__label [data-lang="en"] { font-family: var(--font-ui); font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; color: var(--band-accent); }
+  .hero__names { margin-block: 1.25rem 1rem; color: var(--band-strong); }
   .hero__name { display: block; font-size: clamp(2.1rem, 10.5vw, 3.1rem); line-height: 1.15; text-wrap: balance; }
   :lang(ur) .hero__name { font-family: var(--font-naskh); font-weight: 700; font-size: clamp(2.6rem, 11.5vw, 3.6rem); line-height: 1.45; }
-  .hero__name { background: linear-gradient(105deg, transparent 42%, rgb(255 250 235 / .75) 50%, transparent 58%) 160% 0 / 250% 100% no-repeat, var(--foil-light); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--gold-200); padding-inline: .08em;
+  .hero__name { background: linear-gradient(105deg, transparent 42%, rgb(255 250 235 / .75) 50%, transparent 58%) 160% 0 / 250% 100% no-repeat, var(--name-foil); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--gold-200); padding-inline: .08em;
     /* gradient text is painted only inside the box: cover the tall letters and deep tails («خ», «ن»), give the room back */
     padding-block: .3em .55em; margin-block: -.3em -.55em; }
   :lang(en) .hero__name { font-family: var(--font-en-display); font-weight: 500; }
-  .hero__amp { display: block; color: var(--gold-300); font-family: var(--font-en-display); font-style: italic; font-size: 1.6rem; line-height: 1.2; margin-block: .1rem; }
+  .hero__amp { display: block; color: var(--band-accent); font-family: var(--font-en-display); font-style: italic; font-size: 1.6rem; line-height: 1.2; margin-block: .1rem; }
   :lang(ur) .hero__amp { font-family: var(--font-ur-display); font-style: normal; font-size: 1.25rem; line-height: 1.7; }
-  .hero__meta { display: grid; gap: .2rem; color: var(--gold-100); }
-  .hero__date { font-size: 1.15rem; font-weight: 600; color: var(--ivory); }
+  .hero__meta { display: grid; gap: .2rem; color: var(--band-text); }
+  .hero__date { font-size: 1.15rem; font-weight: 600; color: var(--band-strong); }
   :lang(en) .hero__date { font-family: var(--font-en-display); font-size: 1.45rem; }
-  .hero__venue { font-size: 1rem; color: var(--gold-200); }
+  .hero__venue { font-size: 1rem; color: var(--band-soft); }
   /* the venue's name and address each stay whole ("Shahrah-e-Faisal" never splits at a hyphen) */
   .hero__venue [data-bind] { display: inline-block; }
   /* the smallest phones: the pointed arch is narrow near the top */
@@ -334,12 +357,30 @@
   }
   :lang(en) .hero__venue { font-size: .95rem; letter-spacing: .04em; }
   .hero__countdown { margin-block-start: 1.6rem; }
-  .countdown__label { margin-block-end: .6rem; color: var(--gold-200); font-size: .95rem; }
-  .countdown__note { color: var(--gold-200); font-size: 1rem; max-inline-size: 22rem; margin-inline: auto; }
-  .hero__greeting { margin-block-end: 1.1rem; color: var(--gold-100); font-size: 1.05rem; }
-  .hero__greeting strong { color: var(--ivory); font-weight: 600; }
+  .countdown__label { margin-block-end: .6rem; color: var(--band-soft); font-size: .95rem; }
+  .countdown__note { color: var(--band-soft); font-size: 1rem; max-inline-size: 22rem; margin-inline: auto; }
+  .hero__greeting { margin-block-end: 1.1rem; color: var(--band-text); font-size: 1.05rem; }
+  .hero__greeting strong { color: var(--band-strong); font-weight: 600; }
   .hero__cta { margin-block-start: 1.75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
-  .scroll-cue { position: absolute; inset-block-end: max(1rem, env(safe-area-inset-bottom)); inset-inline: 0; margin-inline: auto; inline-size: 2.75rem; block-size: 2.75rem; display: grid; place-items: center; color: var(--gold-300); border-radius: 50%; }
+  /* scroll cue: pinned to the bottom of the screen once the invitation is open, gone at the first scroll.
+     A gold bead (the four-point star of the pattern) slides down a fine thread to a chevron. Taps pass through. */
+  .scroll-cue { --thread: 2.6rem; position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 20; pointer-events: none;
+    display: grid; justify-items: center; align-content: end; block-size: 9rem; padding-block-end: max(1rem, env(safe-area-inset-bottom));
+    /* solid where the cue sits (on short phones it covers the lower buttons until the first scroll), then a soft fade */
+    background: linear-gradient(to top, rgb(var(--cue-scrim)) 0%, rgb(var(--cue-scrim) / .97) 48%, rgb(var(--cue-scrim) / .55) 72%, rgb(var(--cue-scrim) / 0) 100%);
+    opacity: 0; transition: opacity .6s var(--ease-out); }
+  @media (max-height: 780px) { .scroll-cue { --thread: 1.7rem; block-size: 7.25rem; } }
+  .scroll-cue.is-on { opacity: 1; }
+  .scroll-cue.is-gone { opacity: 0; transition-duration: .3s; }
+  .scroll-cue__inner { display: grid; justify-items: center; gap: .3rem; translate: 0 8px; transition: translate .6s var(--ease-out); }
+  .scroll-cue.is-on .scroll-cue__inner { translate: 0 0; }
+  .scroll-cue__label { color: var(--band-soft); font: 600 .72rem/1.3 var(--font-ui); letter-spacing: .28em; text-transform: uppercase; padding-inline-start: .28em; }
+  .scroll-cue__label:lang(ur) { font: 400 .95rem/1.7 var(--font-ur); letter-spacing: 0; padding: 0; }
+  .scroll-cue__thread { position: relative; inline-size: 1.5px; block-size: var(--thread); color: var(--band-frame);
+    background: linear-gradient(to bottom, transparent, currentColor 25%, currentColor 75%, transparent); }
+  .scroll-cue__bead { position: absolute; left: 50%; top: 0; inline-size: .85rem; block-size: .85rem; max-inline-size: none; margin: -.425rem 0 0 -.425rem;
+    color: var(--band-frame); filter: drop-shadow(0 0 3px currentColor); opacity: 0; }
+  .scroll-cue__chev { inline-size: 1.4rem; block-size: .7rem; color: var(--band-frame); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 
   /* ---------- letter ---------- */
   .letter { background: var(--surface); overflow: hidden; }
@@ -397,7 +438,6 @@
   :lang(ur) .details__venue-name { font-family: var(--font-ur-display); font-size: 1.7rem; line-height: 1.9; }
   :lang(en) .details__venue-name { font-family: var(--font-en-display); font-weight: 600; font-size: 1.8rem; line-height: 1.3; }
   .details__venue-addr { color: var(--text-2); }
-  .localtime { margin-block-start: .9rem; font-size: .92rem; color: var(--accent-text); }
 
   .actions { display: grid; gap: 1rem; margin-block-start: 1.5rem; }
   @media (min-width: 640px) { .actions { grid-template-columns: 1fr 1fr; } }
@@ -427,10 +467,10 @@
   :lang(ur) .note .icon { margin-block-start: .55em; }
 
   /* ---------- card promo ---------- */
-  .card-promo { background: var(--emerald-900); color: var(--gold-100); overflow: hidden; isolation: isolate; }
+  .card-promo { background: var(--band-promo); color: var(--band-text); overflow: hidden; isolation: isolate; }
   .card-promo::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); background-size: 64px; opacity: .6; z-index: -1; }
-  .card-promo .section-title { color: var(--ivory); }
-  .card-promo .eyebrow { color: var(--gold-300); }
+  .card-promo .section-title { color: var(--band-strong); }
+  .card-promo .eyebrow { color: var(--band-accent); }
   .card-promo__grid { display: grid; gap: 2.25rem; align-items: center; }
   @media (min-width: 768px) { .card-promo__grid { grid-template-columns: 1fr 1.1fr; } }
   .mini-card { position: relative; display: block; inline-size: min(100%, 22rem); aspect-ratio: 1; margin-inline: auto; background: var(--ivory); box-shadow: var(--shadow-3); transform: rotate(-3deg); transition: transform var(--dur-4) var(--ease-out); }
@@ -438,15 +478,15 @@
   .mini-card img { inline-size: 100%; block-size: 100%; object-fit: cover; }
   .card-promo__text { display: grid; gap: 1rem; text-align: center; }
   @media (min-width: 768px) { .card-promo__text { text-align: start; } }
-  .card-promo__text p { color: var(--gold-100); }
+  .card-promo__text p { color: var(--band-text); }
   .card-promo__actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
   @media (min-width: 768px) { .card-promo__actions { justify-content: flex-start; } }
 
   /* ---------- footer ---------- */
-  .footer { background: var(--emerald-950); color: var(--gold-200); text-align: center; padding: 3rem 1.25rem calc(3rem + var(--dock-h) + env(safe-area-inset-bottom)); }
-  .footer__names { font-family: var(--font-ur-display); font-size: 1.5rem; color: var(--gold-100); line-height: 2; }
+  .footer { background: var(--band-foot); color: var(--band-soft); text-align: center; padding: 3rem 1.25rem calc(3rem + var(--dock-h) + env(safe-area-inset-bottom)); }
+  .footer__names { font-family: var(--font-ur-display); font-size: 1.5rem; color: var(--band-title); line-height: 2; }
   :lang(en) .footer__names { font-family: var(--font-en-display); font-size: 1.7rem; line-height: 1.4; }
-  .footer__date { font-size: .95rem; opacity: .85; }
+  .footer__date { font-size: .95rem; opacity: var(--band-dim); }
   .footer__switches { margin-block-start: 1.25rem; display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
   .footer__actions { margin-block-start: 1rem; display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
 
@@ -462,13 +502,13 @@
 
   /* ---------- intro envelope ---------- */
   .intro { display: none; }
-  .js .intro { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden; color: var(--gold-100);
-    background: radial-gradient(110% 80% at 50% 35%, var(--emerald-800), var(--emerald-950));
+  .js .intro { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden; color: var(--band-text);
+    background: var(--band-intro);
     will-change: opacity; /* its own layer from the start, so the closing fade starts promptly on slow phones */ }
   .js.no-intro .intro { display: none; }
   .intro::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); background-size: 64px; opacity: .8; }
   .intro__stage { position: relative; display: grid; justify-items: center; gap: 1.6rem; padding: 1rem; }
-  .envelope { position: relative; inline-size: min(84vw, 25rem); aspect-ratio: 1.45; filter: drop-shadow(0 24px 40px rgb(0 0 0 / .4)); perspective: 1400px; }
+  .envelope { position: relative; inline-size: min(84vw, 25rem); aspect-ratio: 1.45; filter: drop-shadow(0 24px 40px var(--band-shadow)); perspective: 1400px; }
   .envelope__back { position: absolute; inset: 0; z-index: 0; border-radius: 6px; background: var(--emerald-900); overflow: hidden; }
   .envelope__back::after { content: ""; position: absolute; inset: 0; background-image: var(--pattern); background-size: 40px; opacity: 1; }
   .envelope__letter { position: absolute; inset-inline: 6%; inset-block: 7% 4%; background: var(--ivory); border-radius: 4px; box-shadow: 0 2px 10px rgb(0 0 0 / .15); z-index: 1; display: grid; place-items: center; text-align: center; padding: 8% 6% 22%; color: var(--ink-900); }
@@ -494,9 +534,9 @@
   .seal svg { inline-size: 100%; block-size: 100%; overflow: visible; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .35)); }
   .seal:focus-visible { outline: 3px solid var(--gold-200); outline-offset: 6px; }
   .seal__glow { position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(circle, rgb(232 213 163 / .55), transparent 65%); opacity: 0; pointer-events: none; }
-  .intro__title { font-family: var(--font-ur-display); font-weight: 400; font-size: 1.5rem; color: var(--gold-200); line-height: 1.9; text-align: center; }
+  .intro__title { font-family: var(--font-ur-display); font-weight: 400; font-size: 1.5rem; color: var(--band-title); line-height: 1.9; text-align: center; }
   :lang(en) .intro__title { font-family: var(--font-en-display); font-size: 1.7rem; font-weight: 500; font-style: italic; line-height: 1.3; }
-  .intro__hint { font-size: 1rem; color: var(--gold-200); text-align: center; min-block-size: 2em; }
+  .intro__hint { font-size: 1rem; color: var(--band-soft); text-align: center; min-block-size: 2em; }
   .intro__skip { position: absolute; inset-block-start: max(1rem, env(safe-area-inset-top)); inset-inline-end: 1rem; z-index: 2; }
   .intro__lang { position: absolute; inset-block-start: max(1rem, env(safe-area-inset-top)); inset-inline-start: 1rem; z-index: 2; }
   .envelope__to-name.is-long { font-size: clamp(.95rem, 4.2vw, 1.2rem); }
@@ -533,13 +573,18 @@
   .js.hero-ready .hero-item { opacity: 1; }
   @keyframes seal-glow { 0%, 100% { opacity: 0; transform: scale(.9); } 50% { opacity: .9; transform: scale(1.05); } }
   .seal.is-idle .seal__glow { animation: seal-glow 2.4s var(--ease-in-out) infinite; }
-  @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-  .scroll-cue svg { animation: cue 2.4s var(--ease-in-out) 3; } /* a few nudges, then still */
+  /* the bead slides down the thread and fades into the chevron, which dips as it arrives; four times, then still */
+  @keyframes cue-bead { 0% { transform: translateY(0) scale(.5); opacity: 0; } 14% { transform: translateY(calc(var(--thread) * .1)) scale(1); opacity: 1; }
+    72% { opacity: 1; } 88%, 100% { transform: translateY(var(--thread)) scale(.55); opacity: 0; } }
+  @keyframes cue-chev { 0%, 66% { transform: translateY(0); opacity: .6; } 84% { transform: translateY(3px); opacity: 1; } 100% { transform: translateY(0); opacity: .6; } }
+  .scroll-cue.is-on .scroll-cue__bead { animation: cue-bead 2.4s cubic-bezier(.45, 0, .35, 1) .5s 4 both; }
+  .scroll-cue.is-on .scroll-cue__chev { animation: cue-chev 2.4s var(--ease-in-out) .5s 4 forwards; }
   @keyframes pulse-once { 0% { box-shadow: 0 0 0 0 rgb(201 162 74 / .7); } 100% { box-shadow: 0 0 0 18px rgb(201 162 74 / 0); } }
   .is-pulse { animation: pulse-once .9s var(--ease-out) 2; }
   @media (prefers-reduced-motion: reduce) {
     .js .reveal { transform: none; transition: opacity var(--dur-2) linear; }
-    .seal.is-idle .seal__glow, .scroll-cue svg, .is-pulse { animation: none; }
+    .seal.is-idle .seal__glow, .scroll-cue.is-on .scroll-cue__bead, .scroll-cue.is-on .scroll-cue__chev, .is-pulse { animation: none; }
+    .scroll-cue__inner, .scroll-cue.is-on .scroll-cue__inner { translate: none; transition: none; }
     .mini-card, .mini-card:hover { transition: none; }
   }
 }
@@ -560,11 +605,6 @@
     .intro, .dock, .topbar, .toast, .banner, .scroll-cue, .hero__cta, .card-promo__actions, .qr-toggle, .footer__actions, .tile .btn, .tile__links, .contact__actions, dialog { display: none !important; }
     #tile-cal { display: grid !important; }
     html, body { background: #fff; color: var(--ink-900); }
-    :root[data-theme="dark"] { color-scheme: light;
-      --surface: var(--ivory); --surface-2: var(--parchment); --raised: var(--ivory); --raised-2: #fff;
-      --text: var(--ink-900); --text-2: var(--ink-700); --text-3: var(--ink-500);
-      --heading: var(--emerald-900); --accent-text: var(--gold-text); --link: var(--emerald-800); --link-2: var(--emerald-700);
-      --border: var(--line); --note-bg: rgb(255 253 248 / .7); --btn-primary: var(--emerald-800); --btn-primary-fg: var(--ivory); }
     .hero { min-block-size: auto; background: #fff; color: var(--ink-900); padding-block: 1rem; }
     .hero::before, .programme::before, .card-promo::before { display: none; }
     .hero__name, .hero__date, .chip__n { color: var(--ink-900); }
@@ -594,7 +634,6 @@
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19z"/><path d="M9 10h6M9 13.5h4"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
     <symbol id="i-dir" viewBox="0 0 24 24"><path d="M12 2.8 21.2 12 12 21.2 2.8 12z"/><path d="M9 13.5V11h5.5M12.5 8.5l2.5 2.5-2.5 2.5"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
     <symbol id="i-google" viewBox="0 0 24 24"><path d="M20 12.2a8 8 0 1 1-2.4-5.7"/><path d="M20 12.2h-7.5"/></symbol>
@@ -741,7 +780,7 @@
         <span data-lang="en"><span class="hero__name" data-bind="couple.groom.en.name">Huzaifa Farrukh</span><span class="hero__amp">&amp;</span><span class="hero__name" data-bind="couple.bride.en.name">Anabia Salman</span></span>
       </h1>
       <div class="hero__meta hero-item">
-        <p class="hero__date"><span data-lang="ur" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</span><span data-lang="en" data-bind="display.en.dateLine">Sunday, 17 January 2027</span></p>
+        <p class="hero__date"><span data-lang="ur" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</span><span data-lang="en" data-bind="display.en.dateLine">17 January, 2027 (Sunday)</span></p>
         <p class="hero__venue"><span data-lang="ur"><span data-bind="venue.ur.name">گرینڈ پیلس</span>، <span data-bind="venue.ur.address">شاہراہِ فیصل، کراچی</span></span><span data-lang="en"><span data-bind="venue.en.name">Grand Palace</span>, <span data-bind="venue.en.address">Shahrah-e-Faisal, Karachi</span></span></p>
       </div>
       <div class="hero__countdown hero-item" id="countdown" aria-live="polite">
@@ -759,7 +798,13 @@
         <a class="btn btn--ghost btn--on-dark js-map" href="https://maps.app.goo.gl/no3qevQeuReFauoh6" data-bind-href="d.mapUrl" rel="noopener noreferrer"><svg class="icon"><use href="#i-pin"/></svg><span data-lang="ur">مقام دیکھیں</span><span data-lang="en">See location</span></a>
       </div>
     </div>
-    <a class="scroll-cue" href="#letter" aria-label="Scroll to the invitation"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+    <div class="scroll-cue" id="scroll-cue" aria-hidden="true" hidden>
+      <div class="scroll-cue__inner">
+        <span class="scroll-cue__label"><span data-lang="ur">نیچے اسکرول کریں</span><span data-lang="en">Scroll down</span></span>
+        <span class="scroll-cue__thread"><svg class="scroll-cue__bead" viewBox="0 0 12 12"><path fill="currentColor" d="M6 0l1.3 4.7L12 6 7.3 7.3 6 12 4.7 7.3 0 6l4.7-1.3z"/></svg></span>
+        <svg class="scroll-cue__chev" viewBox="0 0 24 12"><path d="M4 2l8 8 8-8"/></svg>
+      </div>
+    </div>
   </section>
 
   <!-- ============ Invitation letter ============ -->
@@ -830,7 +875,7 @@
 
       <div class="details reveal">
         <p class="details__audience"><span data-lang="ur" data-bind="display.ur.audience">برائے احباب و خواتین</span><span data-lang="en" data-bind="display.en.audience">For gentlemen and ladies</span></p>
-        <p class="details__date"><span data-lang="ur" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</span><span data-lang="en" data-bind="display.en.dateLine">Sunday, 17 January 2027</span></p>
+        <p class="details__date"><span data-lang="ur" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</span><span data-lang="en" data-bind="display.en.dateLine">17 January, 2027 (Sunday)</span></p>
         <ol class="timeline">
           <li><span class="timeline__dot"></span><span class="timeline__label"><span data-lang="ur" data-bind="display.ur.startLabel">اجتماع</span><span data-lang="en" data-bind="display.en.startLabel">Gathering</span></span><span class="timeline__line"></span><span class="timeline__time num"><span data-lang="ur" data-bind="display.ur.startTime">۱۰:۰۰ شب</span><span data-lang="en" data-bind="display.en.startTime">10:00 PM</span></span></li>
           <li><span class="timeline__dot"></span><span class="timeline__label"><span data-lang="ur" data-bind="display.ur.mealLabel">عشائیہ</span><span data-lang="en" data-bind="display.en.mealLabel">Dinner</span></span><span class="timeline__line"></span><span class="timeline__time num"><span data-lang="ur" data-bind="display.ur.mealTime">۱۰:۳۰ شب</span><span data-lang="en" data-bind="display.en.mealTime">10:30 PM</span></span></li>
@@ -839,7 +884,6 @@
           <p class="details__venue-name"><span data-lang="ur" data-bind="venue.ur.name">گرینڈ پیلس</span><span data-lang="en" data-bind="venue.en.name">Grand Palace</span></p>
           <p class="details__venue-addr"><span data-lang="ur" data-bind="venue.ur.address">شاہراہِ فیصل، کراچی</span><span data-lang="en" data-bind="venue.en.address">Shahrah-e-Faisal, Karachi</span></p>
         </div>
-        <p class="localtime" id="localtime" hidden></p>
       </div>
 
       <div class="actions" id="actions">
@@ -870,7 +914,7 @@
 
       <div class="etiquette">
         <p class="note reveal"><svg class="icon"><use href="#i-clock"/></svg><span><span data-lang="ur">پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</span><span data-lang="en">We kindly request your cooperation in keeping to time.</span></span></p>
-        <p class="note reveal" style="--delay: 80ms"><svg class="icon"><use href="#i-nocam"/></svg><span><span data-lang="ur">براہِ مہربانی موبائل فون سے تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</span><span data-lang="en">Kindly refrain from taking photos and videos on mobile phones.</span></span></p>
+        <p class="note reveal" style="--delay: 80ms"><svg class="icon"><use href="#i-nocam"/></svg><span><span data-lang="ur">براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</span><span data-lang="en">Kindly refrain from photographing or filming the bride.</span></span></p>
       </div>
     </div>
   </section>
@@ -897,7 +941,7 @@
 <footer class="footer">
   <svg class="icon icon--gold footer__star" aria-hidden="true"><use href="#star8"/></svg>
   <p class="footer__names"><span data-lang="ur">حذیفہ و انابیہ</span><span data-lang="en">Huzaifa &amp; Anabia</span></p>
-  <p class="footer__date"><span data-lang="ur" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</span><span data-lang="en" data-bind="display.en.dateLine">Sunday, 17 January 2027</span></p>
+  <p class="footer__date"><span data-lang="ur" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</span><span data-lang="en" data-bind="display.en.dateLine">17 January, 2027 (Sunday)</span></p>
   <div class="footer__switches"><div class="switch js-lang-switch" role="radiogroup" aria-label="Language"><label class="switch__opt" lang="en"><input type="radio" name="lang-foot" value="en" checked>English</label><label class="switch__opt" lang="ur"><input type="radio" name="lang-foot" value="ur">اردو</label></div><div class="switch switch--icons js-theme-switch" role="radiogroup" aria-label="Theme"><label class="switch__opt"><input type="radio" name="theme-foot" value="light" checked aria-label="Light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></label><label class="switch__opt"><input type="radio" name="theme-foot" value="dark" aria-label="Dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></label></div></div>
   <div class="footer__actions">
     <button type="button" class="btn btn--small btn--ghost btn--on-dark js-share"><svg class="icon"><use href="#i-share"/></svg><span data-lang="ur">دعوت نامہ بھیجیں</span><span data-lang="en">Share invitation</span></button>
@@ -945,7 +989,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="application/json" id="event-data">{"start":"2027-01-17T22:00:00+05:00","meal":"2027-01-17T22:30:00+05:00","tz":"Asia/Karachi","title":"Walima: Huzaifa & Anabia","ics":"walima-huzaifa-anabia.ics","siteUrl":"https://walima-huzaifa-2027.vercel.app/","links":{"google":"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima%3A+Huzaifa+%26+Anabia&dates=20270117T170000Z%2F20270117T170000Z&details=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&ctz=Asia%2FKarachi","outlook":"https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","office":"https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","map":"https://maps.app.goo.gl/no3qevQeuReFauoh6","directions":"https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295","apple":"https://maps.apple.com/?ll=24.8621536%2C67.0676295&q=Grand+Palace"},"names":{"ur":"حذیفہ و انابیہ","en":"Huzaifa & Anabia"},"full":{"ur":"حذیفہ فرخ و انابیہ سلمان","en":"Huzaifa Farrukh & Anabia Salman"},"date":{"ur":"۱۷ جنوری ۲۰۲۷ء بروز اتوار","en":"Sunday, 17 January 2027"},"venue":{"ur":"گرینڈ پیلس، شاہراہِ فیصل، کراچی","en":"Grand Palace, Shahrah-e-Faisal, Karachi"},"times":{"ur":"اجتماع ۱۰:۰۰ شب، عشائیہ ۱۰:۳۰ شب","en":"Gathering 10:00 PM, Dinner 10:30 PM"},"contact":null,"rsvp":false,"cardQr":{"kind":"map","sample":false}}</script>
+<script type="application/json" id="event-data">{"start":"2027-01-17T22:00:00+05:00","meal":"2027-01-17T22:30:00+05:00","tz":"Asia/Karachi","title":"Walima: Huzaifa & Anabia","ics":"walima-huzaifa-anabia.ics","siteUrl":"https://walima-huzaifa-2027.vercel.app/","links":{"google":"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima%3A+Huzaifa+%26+Anabia&dates=20270117T170000Z%2F20270117T170000Z&details=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&ctz=Asia%2FKarachi","outlook":"https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","office":"https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","map":"https://maps.app.goo.gl/no3qevQeuReFauoh6","directions":"https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295","apple":"https://maps.apple.com/?ll=24.8621536%2C67.0676295&q=Grand+Palace"},"names":{"ur":"حذیفہ و انابیہ","en":"Huzaifa & Anabia"},"full":{"ur":"حذیفہ فرخ و انابیہ سلمان","en":"Huzaifa Farrukh & Anabia Salman"},"date":{"ur":"۱۷ جنوری ۲۰۲۷ء بروز اتوار","en":"17 January, 2027 (Sunday)"},"venue":{"ur":"گرینڈ پیلس، شاہراہِ فیصل، کراچی","en":"Grand Palace, Shahrah-e-Faisal, Karachi"},"times":{"ur":"اجتماع ۱۰:۰۰ شب، عشائیہ ۱۰:۳۰ شب","en":"Gathering 10:00 PM, Dinner 10:30 PM"},"contact":null,"rsvp":false,"cardQr":{"kind":"map","sample":false}}</script>
 <script>
 (() => {
   'use strict';
@@ -999,7 +1043,6 @@
       today: 'آج رات، ان شاء اللہ',
       live: 'تقریب جاری ہے۔ خوش آمدید!',
       past: 'تقریب اختتام پذیر ہوئی۔ آپ کی شرکت اور دعاؤں کا شکریہ۔',
-      localtime: 'آپ کے مقامی وقت کے مطابق: {t}',
       copied: 'لنک کاپی ہو گیا',
       copyFail: 'لنک کاپی نہیں ہو سکا',
       shareText: 'دعوتِ ولیمہ: {names}\n{date}\n{venue}',
@@ -1022,7 +1065,6 @@
       today: 'Tonight, In Sha Allah',
       live: 'The Walima is under way. Welcome!',
       past: 'The Walima has concluded. Thank you for your presence and prayers.',
-      localtime: 'In your local time: {t}',
       copied: 'Link copied',
       copyFail: 'Could not copy the link',
       shareText: 'Walima Invitation: {names}\n{date}\n{venue}',
@@ -1054,7 +1096,7 @@
     }
     syncSwitches();
     $$('.topbar .js-share').forEach((b) => b.setAttribute('aria-label', t('share'))); // its words hide on small phones
-    renderCountdown(); renderLocalTime(); renderHelp(); applySalutation(); renderContact();
+    renderCountdown(); renderHelp(); applySalutation(); renderContact();
   }
 
   /* ---------------- switches: language and theme ---------------- */
@@ -1178,6 +1220,7 @@
   }
   function setTheme(th, persist = true) {
     html.dataset.theme = th;
+    $('meta[name="theme-color"]')?.setAttribute('content', th === 'dark' ? '#0E3B2E' : '#FFFDF8');
     if (persist) cookie.set('walima_theme', th);
     syncSwitches();
   }
@@ -1310,19 +1353,6 @@
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) scheduleCountdown(); });
 
-  /* ---------------- local time hint ---------------- */
-  function renderLocalTime() {
-    const el = $('#localtime');
-    if (!data.start) return;
-    const start = new Date(data.start);
-    const pkOffset = -300; // Asia/Karachi is UTC+5 all year (no DST)
-    if (start.getTimezoneOffset() === pkOffset) { el.hidden = true; return; }
-    const l = lang();
-    const f = new Intl.DateTimeFormat(l === 'ur' ? 'ur-PK-u-nu-arabext' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-    el.textContent = t('localtime').replace('{t}', f.format(start));
-    el.hidden = false;
-  }
-
   /* ---------------- calendar ---------------- */
   const sheet = $('#cal-sheet');
   const mode = calMode();
@@ -1399,8 +1429,6 @@
   /* ---------------- language and theme switches ---------------- */
   $$('.js-lang-switch').forEach((g) => wireSwitch(g, (l) => switchLang(l)));
   $$('.js-theme-switch').forEach((g) => wireSwitch(g, (th) => switchTheme(th)));
-  // no saved theme: follow the device when it changes (e.g. at sunset)
-  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (e) => { if (!cookie.get('walima_theme')) setTheme(e.matches ? 'dark' : 'light', false); });
   // warm the other language's fonts once the page is quiet (not on Save-Data or 2G)
   addEventListener('load', () => {
     if (slowNet()) return;
@@ -1577,10 +1605,38 @@
   });
   $$('.js-replay').forEach((b) => b.addEventListener('click', () => { window.scrollTo({ top: 0 }); showIntro(); }));
 
+  /* ---------------- scroll cue: shown at the top of the open invitation, gone at the first scroll ---------------- */
+  const cue = $('#scroll-cue');
+  let cueTimer = 0, cueDone = false;
+  function cueAway() {
+    if (cueDone) return;
+    cueDone = true;
+    clearTimeout(cueTimer);
+    removeEventListener('scroll', onCueScroll);
+    if (cue.hidden) return;
+    cue.classList.remove('is-on');
+    cue.classList.add('is-gone');
+    setTimeout(() => { cue.hidden = true; }, 350);
+  }
+  function onCueScroll() { if (scrollY > 24) cueAway(); }
+  function showCue(delay) {
+    if (cueDone) return;
+    // not on deep links (they scroll to a tile) or a page that opens already scrolled
+    if (params.has('cal') || params.has('map') || scrollY > 24) { cueDone = true; return; }
+    addEventListener('scroll', onCueScroll, { passive: true });
+    cueTimer = setTimeout(() => {
+      if (scrollY > 24) { cueAway(); return; }
+      cue.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => cue.classList.add('is-on')));
+    }, delay);
+  }
+
   /* ---------------- after the intro / deep links ---------------- */
   let afterDone = false;
   function afterIntro(fromIntro) {
     heroEntrance();
+    // once the hero has settled in (about 1.3 s), point the way down
+    showCue(reduceMotion.matches ? 300 : 1300);
     if (fromIntro) {
       const h = $('#hero-names');
       h.setAttribute('tabindex', '-1');

@@ -60,7 +60,7 @@ Then commit and push: that publishes it.
 - The host tool adds `?lang=ur` to Urdu guests' links, so they see Urdu first.
 - Switching happens **in place**, with no reload. What is on screen changes at once, the rest of the page follows a moment later, and the reading position stays put.
 - Browsers are asked **not to auto-translate** (the page offers both languages itself).
-- **Dark mode** follows the phone's setting until the guest taps the sun / crescent switch; that choice is remembered too (`walima_theme`).
+- **Dark is the default**, whatever the phone's setting. The sun / crescent switch turns the whole page light (top bar, envelope screen, hero, card band and footer included); the choice is remembered too (`walima_theme`).
 - QR codes stay dark on light in both themes, and **printing always uses the light look**.
 - **The invitation card never changes** with the language or the theme.
 

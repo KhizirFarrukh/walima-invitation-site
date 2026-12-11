@@ -22,18 +22,21 @@ const SHOTS = [
   { name: 'card-guest', url: 'card.html?to=جناب%20خالد%20محمود%20صاحب&s=mm', vp: { width: 1000, height: 1100, deviceScaleFactor: 1.5 }, selector: '.card' },
   { name: 'card-phone', url: 'card.html', vp: phone, full: true },
   { name: 'intro-phone', url: '?intro=1', vp: phone },
+  { name: 'intro-phone-light', url: '?intro=1', vp: phone, theme: 'light' },
   { name: 'intro-phone-ur', url: '?intro=1&lang=ur', vp: phone },
   { name: 'intro-guest-phone', url: '?intro=1&lang=ur&to=خالد%20محمود&s=m', vp: phone },
   { name: 'intro-frames', url: '?intro=1', vp: phone, frames: [0, 200, 450, 700, 950, 1250, 1700] },
   { name: 'hero-phone', url: '?intro=0', vp: phone, settle: true },
-  { name: 'hero-phone-ur-dark', url: '?intro=0&lang=ur', vp: phone, settle: true, scheme: 'dark' },
+  { name: 'hero-phone-light', url: '?intro=0', vp: phone, settle: true, theme: 'light' },
+  { name: 'hero-phone-ur', url: '?intro=0&lang=ur', vp: phone, settle: true },
+  { name: 'hero-phone-ur-light', url: '?intro=0&lang=ur', vp: phone, settle: true, theme: 'light' },
   { name: 'page-phone', url: '?intro=0', vp: phone, full: true, settle: true },
   { name: 'page-phone-ur', url: '?intro=0&lang=ur', vp: phone, full: true, settle: true },
-  { name: 'page-phone-dark', url: '?intro=0', vp: phone, full: true, settle: true, scheme: 'dark' },
-  { name: 'page-phone-ur-dark', url: '?intro=0&lang=ur', vp: phone, full: true, settle: true, scheme: 'dark' },
+  { name: 'page-phone-light', url: '?intro=0', vp: phone, full: true, settle: true, theme: 'light' },
+  { name: 'page-phone-ur-light', url: '?intro=0&lang=ur', vp: phone, full: true, settle: true, theme: 'light' },
   { name: 'page-desktop', url: '?intro=0', vp: desktop, full: true, settle: true },
   { name: 'page-desktop-ur', url: '?intro=0&lang=ur', vp: desktop, full: true, settle: true },
-  { name: 'page-desktop-dark', url: '?intro=0', vp: desktop, full: true, settle: true, scheme: 'dark' },
+  { name: 'page-desktop-light', url: '?intro=0', vp: desktop, full: true, settle: true, theme: 'light' },
   { name: 'calsheet-phone', url: '?cal', vp: phone, settle: true },
   { name: 'host-phone', url: 'host.html', vp: phone, full: true, prep: 'host' },
   { name: 'host-desktop', url: 'host.html', vp: desktop, full: true, prep: 'host' },
@@ -49,8 +52,10 @@ const filter = process.argv[2];
 const browser = await launch();
 try {
   for (const s of SHOTS.filter((x) => !filter || x.name.includes(filter))) {
-    const ctx = await browser.newContext({ viewport: { width: s.vp.width, height: s.vp.height }, deviceScaleFactor: s.vp.deviceScaleFactor, isMobile: s.vp.isMobile, hasTouch: s.vp.hasTouch, timezoneId: 'Asia/Karachi', locale: 'en-GB', colorScheme: s.scheme || 'light',
+    const ctx = await browser.newContext({ viewport: { width: s.vp.width, height: s.vp.height }, deviceScaleFactor: s.vp.deviceScaleFactor, isMobile: s.vp.isMobile, hasTouch: s.vp.hasTouch, timezoneId: 'Asia/Karachi', locale: 'en-GB',
       userAgent: s.vp.isMobile ? 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' : undefined });
+    // dark is the default; a shot in the light theme saves the guest's choice first
+    if (s.theme) await ctx.addCookies([{ name: 'walima_theme', value: s.theme, url: BASE }]);
     const page = await ctx.newPage();
     await page.goto(BASE + s.url, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
