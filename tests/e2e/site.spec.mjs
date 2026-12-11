@@ -727,10 +727,16 @@ test.describe('QR', () => {
 
 /* ================================================================ share & contact */
 test.describe('share & contact', () => {
-  test('SH-01 the share button shares the plain invitation link with a short message', async ({ page, baseURL }) => {
-    await page.addInitScript(() => { navigator.share = (d) => { window.__shared = d; return Promise.resolve(); }; });
+  test('SH-01 the share button copies the plain invitation link and opens the share menu with a short message', async ({ page, baseURL }) => {
+    await page.addInitScript(() => {
+      navigator.share = (d) => { window.__shared = d; return Promise.resolve(); };
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } }, configurable: true });
+    });
     await openPage(page, 'to=Ali&s=m&lang=en');
     await page.locator('.topbar .js-share').click();
+    await page.waitForFunction(() => window.__shared && window.__copied);
+    expect(await page.evaluate(() => window.__copied)).toBe(new URL('/', baseURL).href);
+    await expect(page.locator('#toast')).toHaveText('Link copied');
     const d = await page.evaluate(() => window.__shared);
     expect(d.url).toBe(new URL('/', baseURL).href);
     expect(d.title).toContain('Huzaifa & Anabia');
@@ -747,6 +753,55 @@ test.describe('share & contact', () => {
     await page.locator('.footer .js-share').click();
     await expect(page.locator('#toast')).toHaveText('لنک کاپی ہو گیا');
     expect(await page.evaluate(() => window.__copied)).toBe(new URL('/', baseURL).href);
+  });
+
+  test('SH-04 the card Share button shares the card picture alone: one JPEG file, no link or text (plan 16)', async ({ page }) => {
+    await page.addInitScript(() => {
+      navigator.canShare = (d) => !!(d && d.files && d.files.length);
+      navigator.share = (d) => { window.__shared = { keys: Object.keys(d), files: (d.files || []).map((f) => [f.name, f.type, f.size]) }; return Promise.resolve(); };
+    });
+    await openPage(page, '', { lang: 'en' });
+    // the picture is fetched ahead of the tap, once the section is about a screen away
+    const fetched = page.waitForResponse((r) => r.url().endsWith('/assets/walima-card.jpg'));
+    await page.locator('#card').scrollIntoViewIfNeeded();
+    await fetched;
+    await page.locator('.js-share-card').click();
+    await page.waitForFunction(() => window.__shared);
+    const d = await page.evaluate(() => window.__shared);
+    expect(d.keys).toEqual(['files']);
+    expect(d.files).toHaveLength(1);
+    expect(d.files[0].slice(0, 2)).toEqual(['walima-card-huzaifa-anabia.jpg', 'image/jpeg']);
+    expect(d.files[0][2]).toBeGreaterThan(50_000);
+  });
+
+  test('SH-05 without file sharing the card picture is copied as PNG; with the clipboard refused too it downloads (plan 16)', async ({ page, browserName }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+      Object.defineProperty(navigator, 'canShare', { value: undefined, configurable: true });
+      window.__refuse = false;
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+        writeText: () => Promise.resolve(),
+        write: async (items) => {
+          if (window.__refuse) throw new DOMException('no', 'NotAllowedError');
+          const b = await items[0].getType('image/png');
+          window.__copied = [items[0].types, b.type, b.size];
+        },
+      } });
+    });
+    await openPage(page, '', { lang: 'ur' });
+    await page.locator('#card').scrollIntoViewIfNeeded();
+    if (await page.evaluate(() => !window.ClipboardItem)) test.skip(true, `${browserName} has no ClipboardItem`);
+    await page.locator('.js-share-card').click();
+    await page.waitForFunction(() => window.__copied, null, { timeout: 15000 });
+    const [types, type, size] = await page.evaluate(() => window.__copied);
+    expect(types).toEqual(['image/png']);
+    expect(type).toBe('image/png');
+    expect(size).toBeGreaterThan(50_000);
+    await expect(page.locator('#toast')).toHaveText('کارڈ کی تصویر کاپی ہو گئی، چیٹ میں پیسٹ کریں');
+    await page.evaluate(() => { window.__refuse = true; });
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('.js-share-card').click()]);
+    expect(dl.suggestedFilename()).toBe('walima-card-huzaifa-anabia.jpg');
+    await expect(page.locator('#toast')).toHaveText('کارڈ کی تصویر محفوظ ہو گئی');
   });
 
   test('CO-01 / CO-02 a configured contact: WhatsApp, a call button on phones, RSVP with name and date', async ({ page }) => {
@@ -1391,7 +1446,7 @@ test.describe('accessibility', () => {
 
 /* ================================================================ card section (plan 14) */
 test.describe('card section', () => {
-  test('CP-01 just the preview and two buttons: a small PDF/print button and a big "Save card image"', async ({ page }) => {
+  test('CP-01 / SH-06 just the preview and three buttons: small PDF/print, big "Save card image", small Share; one row that fits', async ({ page }) => {
     for (const l of ['en', 'ur']) {
       await openPage(page, '', { lang: l });
       await revealAll(page);
@@ -1406,13 +1461,41 @@ test.describe('card section', () => {
       await expect(save).toHaveAttribute('download', /\.jpg$/);
       await expect(save.locator(`[data-lang="${l}"]`)).toHaveText(l === 'en' ? 'Save card image' : 'کارڈ کی تصویر محفوظ کریں');
       await expect(save).toHaveAccessibleName(l === 'en' ? 'Save card image' : 'کارڈ کی تصویر محفوظ کریں');
-      const [p, s] = [await print.boundingBox(), await save.boundingBox()];
+      const share = sec.locator('.js-share-card');
+      await expect(share.locator(`[data-lang="${l}"]`).first()).toHaveText(l === 'en' ? 'Share' : 'بھیجیں');
+      await expect(share).toHaveAccessibleName(l === 'en' ? 'Share the card picture' : 'کارڈ کی تصویر بھیجیں');
+      const [p, s, h] = [await print.boundingBox(), await save.boundingBox(), await share.boundingBox()];
       expect(s.width, 'the save button is the big one').toBeGreaterThan(p.width * 2);
-      expect(p.height).toBeGreaterThanOrEqual(48);
-      // English: print on the left; Urdu: mirrored
-      if (l === 'en') expect(p.x).toBeLessThan(s.x); else expect(p.x).toBeGreaterThan(s.x);
-      expect(Math.abs((p.y + p.height / 2) - (s.y + s.height / 2)), 'one row').toBeLessThan(2);
+      expect(Math.abs(h.width - p.width), 'share and print are the same size').toBeLessThan(2);
+      for (const b of [p, s, h]) expect(b.height).toBeGreaterThanOrEqual(48);
+      // English: print, save, share from the left; Urdu: mirrored
+      if (l === 'en') { expect(p.x).toBeLessThan(s.x); expect(s.x).toBeLessThan(h.x); } else { expect(p.x).toBeGreaterThan(s.x); expect(s.x).toBeGreaterThan(h.x); }
+      for (const b of [s, h]) expect(Math.abs((p.y + p.height / 2) - (b.y + b.height / 2)), 'one row').toBeLessThan(2);
+      // inside the screen, and the save label on one line
+      const vw = page.viewportSize().width;
+      for (const b of [p, s, h]) { expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(vw); }
+      expect(await save.evaluate((e) => e.getClientRects().length === 1 && e.scrollWidth <= e.clientWidth + 1)).toBe(true);
+      expect(s.height, 'save label on one line').toBeLessThan(80);
     }
+  });
+});
+
+test.describe('card preview loading', () => {
+  test('PF-03 the preview is never an empty frame: it loads with the page and a tiny blurred copy fills the frame meanwhile (plan 16)', async ({ page }) => {
+    let release;
+    const held = new Promise((r) => { release = r; });
+    await page.route('**/assets/card-preview.webp', async (route) => { await held; await route.continue(); });
+    await page.goto('/?intro=0&lang=en', { waitUntil: 'domcontentloaded' });
+    const img = page.locator('.mini-card img');
+    await expect(img).not.toHaveAttribute('loading', 'lazy');
+    const bg = await page.locator('.mini-card').evaluate((e) => getComputedStyle(e).backgroundImage);
+    expect(bg).toMatch(/^url\("data:image\/webp;base64,/);
+    expect(bg.length, 'the stand-in stays tiny').toBeLessThan(1500);
+    // requested at once, before anyone scrolls to it
+    await expect.poll(() => page.evaluate(() => performance.getEntriesByType('resource').some((r) => r.name.endsWith('card-preview.webp'))
+      || [...document.images].some((i) => i.src.endsWith('card-preview.webp') && !i.complete))).toBe(true);
+    release();
+    await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth)).toBe(720);
   });
 });
 

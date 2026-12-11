@@ -254,3 +254,25 @@ test('SY-07 English wording: "Valima", never "Walima"; "Walay", never "Wale" (pl
   assert.match(d.calendarTitle ?? cfg.event.calendarTitle, /^Valima\b/);
   assert.ok(cfg.event.sequence >= 1, 'the calendar SEQUENCE moved on, so calendars that hold the old title update it');
 });
+
+test('SY-08 caching and the preview stand-in (plan 16): fonts cached a year, pages always fresh; the stand-in matches the preview', async () => {
+  const { lqip, readLqip } = await import('../../tools/lib/lqip.mjs');
+  const vercel = JSON.parse(readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  const cacheFor = (file) => {
+    let v = null; // the last matching rule wins, as on Vercel
+    for (const h of vercel.headers) {
+      const re = new RegExp(`^${h.source.replace(/\(\.\*\)/g, '.*')}$`);
+      if (re.test(file)) for (const k of h.headers) if (k.key.toLowerCase() === 'cache-control') v = k.value;
+    }
+    return v;
+  };
+  assert.equal(cacheFor('/assets/fonts/gulzar-400-arabic.woff2'), 'public, max-age=31536000, immutable');
+  assert.match(cacheFor('/assets/walima-card.jpg'), /^public, max-age=3600, stale-while-revalidate=\d+$/);
+  assert.match(cacheFor('/assets/card-preview.webp'), /max-age=3600/);
+  for (const page of ['/index.html', '/card.html', '/']) assert.equal(cacheFor(page), null, `${page} keeps the default (revalidated every time)`);
+  assert.equal(cacheFor('/walima-huzaifa-anabia.ics'), 'public, max-age=0, must-revalidate');
+  const html = readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  const uri = readLqip(html);
+  assert.ok(uri && uri.length < 1500, 'index.html carries a tiny stand-in');
+  assert.equal(uri, await lqip(path.join(SITE, 'assets', 'card-preview.webp')), 'run npm run images: the stand-in is out of date');
+});

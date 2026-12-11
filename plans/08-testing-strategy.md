@@ -107,6 +107,7 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 | SY-03 | Config validation (unit) | Rejects end ≤ start, weekday mismatch, Urdu-digit mismatch, bad phone, non-https URL |
 | SY-04 | Bind coverage | Every `data-bind` key exists in config, and every config display string appears in the pages |
 | SY-05 | Region surgery (unit) | Only marked ranges change. Comments, scripts and styles are untouched |
+| SY-08 | Caching and preview stand-in (unit, plan 16) | Fonts `max-age=31536000, immutable`; assets `max-age=3600, stale-while-revalidate`; pages untouched; the inline stand-in equals what `npm run images` makes |
 | SY-07 | English wording (unit, plan 15) | No English "Walima" or "Wale" where a person reads it (addresses, file names and code names excepted); calendar `SEQUENCE` ≥ 1 |
 
 ### 5.2 Design & layout (DS / LY)
@@ -208,9 +209,12 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 ### 5.9 Share & contact (SH / CO)
 | ID | Test | Expected |
 |---|---|---|
-| SH-01 | Mobile share (stubbed `navigator.share`) | Called with canonical URL, title, text |
+| SH-01 | Mobile share (stubbed `navigator.share`) | Called with canonical URL, title, text; the URL is also copied, toast "Link copied" (plan 16) |
 | SH-02 | Fallback | Copies URL; toast "Link copied" |
 | SH-03 | Card image share | `share({files:[jpg]})` when supported, else download |
+| SH-04 | Card Share button on the invitation page (plan 16) | `share({files:[jpg]})` only: one JPEG named `walima-card-huzaifa-anabia.jpg`, > 50 KB, no `url` or `text` |
+| SH-05 | Card Share fallbacks (plan 16) | No file sharing → PNG on the clipboard, toast; clipboard refused → download, toast |
+| SH-06 | Card buttons layout (plan 16, in CP-01) | PDF · Save · Share on one row inside the screen (mirrored in Urdu), save label on one line, all ≥ 48 px tall |
 | CO-01 | WhatsApp | `https://wa.me/<digits>?text=…`; RSVP text has name and date |
 | CO-02 | Call | `tel:+92…`; hidden where unsupported (Windows desktop) |
 | CO-03 | No contact configured | Section hidden (no blanks) |
@@ -264,6 +268,7 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 | A11Y-05 | Screen-reader spot check (NVDA + Edge, by me; VoiceOver optional, by you) | Sensible reading order and labels |
 | PF-01 | Lighthouse mobile | Perf ≥ 90, A11y ≥ 95, Best Practices ≥ 95 |
 | PF-02 | LCP (slow 4G sim) | ≤ 2.0 s |
+| PF-03 | Card preview never blank (plan 16) | Not lazy; requested with the page; a `data:` stand-in (< 1.5 KB) fills the frame until the picture loads |
 | LG-01…10 | English default, language switch, cookies, no flash, speed, reveal, a11y, fonts warm-up, card untouched | See [11](11-language-and-theme.md) §7 |
 | TH-01…06 | Dark mode: default from the system, toggle + cookie, contrast, print, QR, theme colour | See [11](11-language-and-theme.md) §7 |
 | AS-01 | `og-image.jpg` | 1200×630, ≤ 250 KB |

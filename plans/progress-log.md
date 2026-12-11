@@ -163,7 +163,28 @@
 - **The bismillah** sits midway between the frame and the greeting (CD-17).
 - **The colon in the times** is smaller and lighter than the Urdu zero «۰», on the card and the site (CD-19).
 - Tests and tools: CD-16…19, SY-07. The QR decoder no longer needs the network, and neither does the link-preview
-  image.- **Results:** unit 51/51; `validate` clean; `sync:check` up to date. Full browser matrix: 730 passed, then the 17
+  image.
+- **Results:** unit 51/51; `validate` clean; `sync:check` up to date. Full browser matrix: 730 passed, then the 17
   that failed under load (axe timeouts, Firefox compositor crashes, Safari font loading, LG-06 and PF-01 timing)
   passed when re-run with two workers. VR-01 (the card baseline) was re-recorded for the deliberate changes.
 
+## 2026-12-11 — Share the card picture, share also copies, faster loading ([16](16-share-card-and-speed.md))
+- **Why the preview was blank and the page slow on the computer:** that connection to Vercel was very slow at the
+  time (about 6–12 KB/s measured with `curl`). The site made it worse in two ways:
+  - the preview only started downloading once the section was near the screen;
+  - every font and picture was re-checked with the server on every visit (`max-age=0`).
+- **Preview:** loads with the page (low priority). Until it arrives, the frame shows a tiny blurred copy of the card
+  (199 bytes, inline), not a cream square. `npm run images` rewrites the copy whenever the card changes. PF-03, SY-08.
+- **Caching (vercel.json):** fonts `max-age=31536000, immutable`; other assets `max-age=3600,
+  stale-while-revalidate=86400`. Pages and the `.ics` file are unchanged, so wording changes show at once. SY-08.
+- **Card Share button** (right of "Save card image" in English, mirrored in Urdu):
+  - shares the JPEG alone, with no link or text, so a chat receives an image;
+  - the picture is fetched when the section is about a screen away, so the tap opens the menu at once;
+  - without file sharing: copied as PNG with a "paste it into a chat" toast, else downloaded. SH-04, SH-05.
+  - The three buttons stay on one row down to 320 px; the narrow sizes start below 480 px. CP-01 / SH-06.
+- **Site Share button:** copies the link and opens the share menu in the same tap; toast "Link copied". SH-01.
+- **Budget:** index.html raw limit 145 → 150 KB (+4 KB of share code); gzipped 40.7 KB of 42.
+- **Results:** unit 52/52; `validate` clean; `sync:check` up to date. Full browser matrix with 4 workers: 764 passed,
+  163 skipped, 5 failed. MO-03, DS-01, LG-06 and TM-07 are the known load-sensitive tests and passed when re-run with
+  2 workers. SH-04 on the iPhone profile was a race in the test itself (it waited for the picture's download after it
+  had finished); it now starts waiting before the scroll and passed 21/21 across all profiles. Total 769 passed, 0 failed.

@@ -26,7 +26,7 @@ Mark each row ✅ (works), ❌ (wrong: add a note and a screenshot) or — (not 
 | RD-13 | WhatsApp | Send the link to yourself | Preview shows the picture, "Walima Invitation · دعوتِ ولیمہ" and the date | | |
 | RD-14 | WhatsApp | Tap the link | Opens; the envelope and buttons work | | |
 | RD-15 | Instagram / Facebook (optional) | Open the link inside the app | A banner suggests opening in the browser; "Copy link" works | | |
-| RD-16 | Android + iPhone | **Share** button | Share sheet opens; WhatsApp works | | |
+| RD-16 | Android + iPhone | **Share** button | Toast "Link copied"; the share sheet opens; WhatsApp works; pasting in a chat gives the link | | |
 | RD-17 | Android + iPhone | Card → **Image** | Share sheet with the card picture (or it downloads) | | |
 | RD-18 | Computer · Chrome / Edge | Card → **Print / PDF**, paper square (8 × 8 in) or A4 | One page, colours and gold frame right, fonts right; the QR scans | | |
 | RD-19 | iPhone | Card → Print → save as PDF | Looks right | | |
@@ -35,6 +35,9 @@ Mark each row ✅ (works), ❌ (wrong: add a note and a screenshot) or — (not 
 | RD-22 | Any phone | Tap the **crescent**, then the **sun**; close and reopen | Dark, then light; your choice is remembered | | |
 | RD-23 | Phone set to dark mode (system setting), private tab | Open the link | The page opens dark by itself | | |
 | RD-24 | Chrome on Android with "Translate" enabled | Open the link in Urdu | Chrome does **not** offer to translate the page | | |
+| RD-25 | Android + iPhone | Card section → **Share** (right of the gold button; left in Urdu) | Share sheet opens with the **card picture**; WhatsApp sends it as an image, with no link | | |
+| RD-26 | Computer · Chrome / Edge (Windows) | Card section → **Share** | The Windows share window opens with the picture (WhatsApp listed if installed) | | |
+| RD-27 | Computer · Firefox | Card section → **Share**, then paste into WhatsApp Web | Toast "Card image copied…"; the picture pastes into the chat | | |
 
 **Printing and QR (RD-12, RD-18):**
 1. Print the card from the card page on plain paper (square or A4).

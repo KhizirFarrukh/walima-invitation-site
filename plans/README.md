@@ -28,6 +28,7 @@ A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **
 | 13 | [Date wording, scroll cue, dark default, full light mode](13-date-scroll-cue-theme.md) | 2026-12-11: "17 January, 2027 (Sunday)" everywhere; a scroll cue after the envelope; dark by default, light from top to bottom; gold names painted whole; photography note about the bride. **Done** |
 | 14 | [Vines, scrolling, card buttons, big timer](14-vine-scroll-card-timer.md) | 2026-12-11: the letter's vines grow into view; smoother scrolling (measured); the card section is the preview with a PDF/print button and "Save card image"; tapping the countdown opens a big timer with seconds; «شیخ» / "Sheikh" in the hosts list. **Done** |
 | 15 | [Card wording and even word spacing](15-card-wording-and-spacing.md) | 2026-12-11: «بتقریب ولیمہ مسنونہ» on one baseline; «بجے» after the times, «بمقام» before the venue; QR caption «لوکیشن کے لیے اسکین کریں»; even spacing between words, measured on the ink; the bismillah centred; the colon smaller than the zero; "Valima" and "Walay" in English. **Done** |
+| 16 | [Share the card picture, share also copies, faster loading](16-share-card-and-speed.md) | 2026-12-11: a Share button beside "Save card image" sends the card picture itself (e.g. into WhatsApp); the site's Share button also copies the link; the preview loads with the page behind a tiny blurred stand-in; fonts cached for a year, pictures for an hour. **Done** |
 
 | — | [Progress log](progress-log.md) | What was built, changes from the plan, test results, open items |
 

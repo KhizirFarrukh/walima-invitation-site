@@ -1,6 +1,6 @@
 // Builds the image assets from the real pages (run after `npm run sync`):
 //   site/assets/walima-card.jpg     full card image (2400 px) to save / forward on WhatsApp
-//   site/assets/card-preview.webp   preview shown on the invitation page
+//   site/assets/card-preview.webp   preview shown on the invitation page (and its tiny stand-in in index.html)
 //   site/assets/og-image.jpg        1200x630 link preview (WhatsApp, iMessage…), kept under 250 KB
 //   site/assets/apple-touch-icon.png, favicon.svg
 import { spawn } from 'node:child_process';
@@ -8,6 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { lqip, writeLqip } from './lib/lqip.mjs';
 import { chromium } from 'playwright';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,6 +41,9 @@ try {
   const png = await page.locator('.card').screenshot({ animations: 'disabled' });
   await sharp(png).resize(2400, 2400, { fit: 'cover' }).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(ASSETS, 'walima-card.jpg'));
   await sharp(png).resize(720, 720).webp({ quality: 82 }).toFile(path.join(ASSETS, 'card-preview.webp'));
+  // the blurred stand-in the preview frame shows until the picture arrives (plan 16)
+  const indexPath = path.join(ROOT, 'site', 'index.html');
+  writeFileSync(indexPath, writeLqip(readFileSync(indexPath, 'utf8'), await lqip(path.join(ASSETS, 'card-preview.webp'))));
   await ctx.close();
 
   // 2. Open Graph image

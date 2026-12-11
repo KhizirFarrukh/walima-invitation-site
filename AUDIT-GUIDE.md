@@ -75,7 +75,7 @@ configuration (`features.rsvp`). Guests reply by WhatsApp only if a contact is c
 npm ci
 npx playwright install            # browsers for the end-to-end suite
 npm run sync:check                # 1. every page matches event.config.json (exit 1 if stale)
-npm run test:unit                 # 2. 50 unit tests: config, sync, calendar file, budgets, dates, single source
+npm run test:unit                 # 2. 52 unit tests: config, sync, calendar file, budgets, dates, single source
 npm run validate                  # 3. html-validate on the three pages
 npm test                          # 4. full browser matrix (about 5 minutes on a laptop)
 npm run verify:prod               # 5. checks the LIVE site: headers, private files absent, envelope opens
@@ -88,12 +88,12 @@ npm run verify:prod               # 5. checks the LIVE site: headers, private fi
 | Command | Expected |
 |---|---|
 | `sync:check` | "everything already up to date" |
-| `test:unit` | 51 pass, 0 fail |
+| `test:unit` | 52 pass, 0 fail |
 | `validate` | no errors |
-| `npm test` | 748 passed, 163 skipped, 0 failed (on a busy machine, re-run the load-sensitive tests of §10.6 with `--last-failed --workers=2` before treating a failure as real) |
+| `npm test` | 769 passed, 163 skipped, 0 failed (on a busy machine, re-run the load-sensitive tests of §10.6 with `--last-failed --workers=2` before treating a failure as real) |
 | `verify:prod` | "all checks passed" |
 
-The 153 skipped runs are by design. Some tests run only in the engines they measure, for example pixel measurement
+The 163 skipped runs are by design. Some tests run only in the engines they measure, for example pixel measurement
 in Chromium. Some projects run only the `@layout` tests (§10.2). A skip is always explicit: `test.skip(…, 'reason')`
 with a reason.
 
@@ -136,7 +136,7 @@ tests/
   lib/qr-decode.mjs      two independent QR decoders (jsQR and ZXing)
   lib/pdf_probe.py       inspects generated PDFs (page sizes, embedded fonts, page renders)
 plans/                   the specification: brief, research, design system, architecture, copy, test strategy,
-                         work plan, change plans 11–13, progress log, real-device checklist
+                         work plan, change plans 11–16, progress log, real-device checklist
 reference/original-card-template.html   the first card template, kept for reference (not deployed)
 .github/workflows/sync.yml              runs the sync when event.config.json is edited on github.com
 vercel.json  .vercelignore              hosting config: output directory, headers, upload allow-list
@@ -254,9 +254,9 @@ run step 3; see §13.
 | Maps | Google directions to the venue coordinates; Apple Maps only on Apple devices; phones open maps in the same tab. | MP-01…05 |
 | QR codes | Calendar and map codes; behind a toggle on phones. | QR-01…03, QR-06 |
 | Personalisation | `?to=<name>&s=<m\|f\|mm\|x>` addresses the envelope, hero and letter. Details in §7.3. | PS-01…05 |
-| Share | The native share sheet, or copy the plain link with a toast. | SH-01, SH-02 |
+| Share | One tap copies the plain link (toast "Link copied") and opens the native share menu with the title, a short message and the link. The copy starts first: a page cannot write to the clipboard once the menu has the focus. Without a share menu, only the copy. | SH-01, SH-02 |
 | Letter vines | The two gold vines beside the letter grow when they come into view: the stem draws itself from the root (2 s), each branch starts as the stem passes it, every leaf unfurls from its own base on the stem, and the buds open last. Once per page view, about 2.6 s, then still and identical to the drawing. Without JS, with reduced motion and in print they are simply whole (a plain `<use href="#vine">`, or the waiting state overridden by `@media print`). | VN-01…03, PF-01 |
-| Card section | Only the tilted card preview and one row of two buttons. Small square button: printer icon with a "PDF" caption, opening `card.html` (view full size, print or save as PDF); accessible name and tooltip "View or print the full card" / «مکمل کارڈ دیکھیں یا پرنٹ کریں». Big gold button "Save card image" / «کارڈ کی تصویر محفوظ کریں» downloads the JPEG. English: print left, save right; Urdu mirrored. The section heading is kept for screen readers only. | CP-01 |
+| Card section | Only the tilted card preview and one row of three buttons. English: print, save, share from the left; Urdu mirrored. The section heading is kept for screen readers only.<br>• **PDF** (small, square): printer icon with a "PDF" caption, opening `card.html` (view full size, print or save as PDF); accessible name and tooltip "View or print the full card" / «مکمل کارڈ دیکھیں یا پرنٹ کریں».<br>• **Save card image** / «کارڈ کی تصویر محفوظ کریں» (big, gold): downloads the JPEG.<br>• **Share** / «بھیجیں» (plan 16; small, square; accessible name "Share the card picture"): shares the JPEG **file alone**, with no link or text, so WhatsApp and other chats receive a picture. The file is fetched at low priority when the section is about a screen away, because Safari opens the share menu only shortly after a tap. No file sharing (Firefox on a computer): the picture goes on the clipboard as PNG with the toast "Card image copied, paste it into a chat". Clipboard refused: download, with the toast "Card image saved". Safari refusing a late tap: "Card ready, tap Share again".<br>• All three stay on one row from 320 px; the label never wraps. Smaller sizes below 480 px and 340 px.<br>• The preview loads with the page (`fetchpriority="low"`, not lazy). Until it arrives, the frame shows a 24 px blurred copy of the card inlined as a `data:` URL (about 200 bytes), written by `npm run images`. | CP-01 (with SH-06), SH-04, SH-05, PF-03, SY-08 |
 | Layout | No horizontal overflow from 320 to 1440 px; 44 px minimum touch targets; a bottom "dock" on phones only in the middle of the page (solid, no backdrop blur); layout shift ≤ 0.02. | LY-01…07, PF-02 |
 
 ### 6.2 `site/card.html`: the printable card
@@ -340,6 +340,9 @@ The `.ics` (CA-01…06):
 | Permissions-Policy | `camera=(), microphone=(), geolocation=(), payment=(), usb=()` |
 | X-Robots-Tag | `noindex, nofollow` (also in `<meta name="robots">`; `robots.txt` does not block crawling, so the noindex is seen) |
 | `.ics` | `Content-Type: text/calendar; charset=utf-8`, `Cache-Control: max-age=0, must-revalidate` |
+| `/assets/fonts/*` (plan 16) | `Cache-Control: public, max-age=31536000, immutable`. The font files never change. **If a font file is ever replaced, give it a new file name**, or returning guests keep the old one for a year. |
+| other `/assets/*` (plan 16) | `Cache-Control: public, max-age=3600, stale-while-revalidate=86400`: the card picture, preview, link preview and icons. After a card change, a guest who loaded the page within the last hour may see the old picture until the hour is up. |
+| pages | Vercel's default `max-age=0, must-revalidate`, so wording changes show at once. SY-08 checks all of these. |
 
 **On `'unsafe-inline'`.** The pages are single self-contained files with inline `<script>` and `<style>`, by design:
 one file per page, no build step, readable source. There is no user-generated HTML. Every guest-supplied value is
@@ -404,7 +407,7 @@ the site.
 
 ## 9. Performance and budgets
 
-**Payload budget (brief G7):** HTML + CSS + JS ≤ 145 KB uncompressed, fonts and images excluded, and the whole
+**Payload budget (brief G7):** HTML + CSS + JS ≤ 150 KB uncompressed, fonts and images excluded, and the whole
 invitation page ≤ 42 KB gzipped; the card page ≤ 70 KB.
 - ST-03 enforces both. The raw count excludes the synced `@font-face` block (font declarations) and the generated
   inline QR SVGs, which are pictures. The icon sprite is still counted.
@@ -412,6 +415,19 @@ invitation page ≤ 42 KB gzipped; the card page ≤ 70 KB.
   buttons (requested after the brief) brought the page to about 140 KB, much of it comments and Urdu text (two bytes
   a letter in UTF-8). The code is kept readable rather than minified, since there is no build step, and the gzip
   limit was added because that is what travels: about 40 KB, up from 36.5 KB.
+- **Changed in plan 16:** 145 → 150 KB raw for the card Share button and its fallbacks (about 4 KB). Gzipped: 40.7 KB,
+  still within 42 KB.
+
+**Slow connections (plan 16).** On 11 December 2026 the owner saw an empty card preview and a slow page on a desktop
+on a slow connection. `curl` from that machine got 6–12 KB/s from the Vercel edge, so the 209 KB Gulzar font alone
+took over 30 s. The site added two delays, both now fixed:
+- the preview was `loading="lazy"`, so it was only requested near the screen;
+- every asset was re-checked with the server on every visit (Vercel's default `max-age=0`). Fonts are now cached for
+  a year and pictures for an hour (§7.1).
+
+Still open: the Urdu font files are large (Nastaliq 239 KB, Gulzar 209 KB). Subsetting them to the letters Urdu
+needs would cut a first visit on a slow connection; it needs `fonttools` and a check that every guest name still
+renders (§13 L8).
 
 **Images:** sizes and byte budgets per asset (AS-01…04). The link preview is under 250 KB.
 
@@ -467,7 +483,7 @@ Performance and LCP are **below target**; see §13 for the cause and the options
 | Layer | Runner | Files | Count |
 |---|---|---|---|
 | Unit and static | `node --test` | `tests/unit/*.test.mjs` | 50 |
-| End-to-end | Playwright | `tests/e2e/*.spec.mjs` | 809 runs across projects (656 executed, 153 skipped by design) |
+| End-to-end | Playwright | `tests/e2e/*.spec.mjs` | 932 runs across projects (769 executed, 163 skipped by design) |
 | Visual baselines | Playwright `toHaveScreenshot` | `tests/e2e/visual.spec.mjs` | the card; the hero and programme in English light and Urdu dark |
 | PDF probe (optional) | Python + PyMuPDF | `tests/lib/pdf_probe.py` | page sizes, embedded fonts and page renders of the print PDFs; used by the PR-* and QR-04 print tests |
 | Real devices | a person | `plans/real-device-checklist.md` | RD-01…24 |
@@ -501,17 +517,17 @@ every test runs under the real CSP.
 | Calendar | CA-01…17 (the file in unit tests, behaviour in e2e) |
 | Maps | MP-01…06 |
 | QR | QR-01…08 (two independent decoders, several pixel densities, a worn-print simulation) |
-| Share and contact | SH-01, SH-02, CO-01…03 |
+| Share and contact | SH-01, SH-02, SH-04, SH-05, CO-01…03 |
 | Design | DS-01 (contrast), DS-02 (gold names whole; also shared-token identity in unit tests) |
 | Scroll cue | SC-01…06 |
-| Card section | CP-01 |
+| Card section | CP-01 (with SH-06), PF-03 |
 | Big timer | TM-01…07 |
 | Vines and scrolling | VN-01…03, PF-01, PF-02 |
 | Theme | TH-01…07 |
 | Accessibility | A11Y-01…05 |
 | Card | CD-01…19, PR-00…07, PR-root |
 | Host tool | HO-01…08 |
-| Config and sync | SY-01…07, DT-01 |
+| Config and sync | SY-01…08, DT-01 |
 | Static | ST-02, ST-03, ST-06, AS-01…06 |
 | Visual | VR-01, VR-02 |
 
@@ -631,6 +647,8 @@ These were confirmed by the owner. They are requirements, not oversights.
 | L5 | No real-device screen-reader pass yet. | Automated axe and keyboard tests only | `plans/real-device-checklist.md` RD items are for the owner. |
 | L6 | MO-03, LG-06, PF-01, CA-15 (small Android) and I18-04 (WebKit) are timing-sensitive. | Rare false failures under a heavy parallel load | Re-run alone. |
 | L7 | `Walima Invitation Card.html` (repository root) loads Google Fonts from Google's servers. | Only affects that standalone local file; it is not deployed | By design: it must work when opened directly from disk. |
+| L8 | The Urdu web fonts are large (Noto Nastaliq Urdu 239 KB, Gulzar 209 KB, Amiri about 100 KB per weight). | On a very slow connection a first visit waits for them; text shows meanwhile in a fallback font (`font-display: swap`). Repeat visits use the year-long cache (plan 16). | Option: subset with `fonttools` to the Urdu letters plus shaping closure, and test with unusual guest names. |
+| L9 | Sharing a picture depends on the browser: the system share menu for files exists on Android, iOS, iPadOS, macOS Safari and Chrome/Edge on Windows and macOS, not on Firefox for computers. | Firefox users get the picture on the clipboard (or a download) instead of a share menu | Tests stub `navigator.share`; which apps the menu offers is up to the device (real-device checklist). |
 
 ---
 
@@ -653,7 +671,8 @@ Each line: what to check → how → expected result.
   `npm run serve` running) → every `column/clear` pair has clear ink of at least 0.2 em. CD-16 passes.
 
 **Security and privacy**
-- [ ] Headers → `curl -sI https://walima-huzaifa-2027.vercel.app/` → the CSP and other headers as in §7.1.
+- [ ] Headers → `curl -sI https://walima-huzaifa-2027.vercel.app/` → the CSP and other headers as in §7.1. Add
+  `assets/fonts/gulzar-400-arabic.woff2` to the address → `max-age=31536000, immutable`.
 - [ ] Private files are absent → `npm run verify:prod` → all 404 checks "ok".
 - [ ] No third-party requests → ST-04; or the DevTools Network panel on the live page → same origin only.
 - [ ] Guest-name handling → PS-01…05 pass; try `?to=<img src=x onerror=alert(1)>` → shown as plain text.
@@ -671,7 +690,7 @@ Each line: what to check → how → expected result.
   envelope, the card and the host tool.
 
 **Process**
-- [ ] Every change has a plan → `plans/11-…` to `plans/15-…` describe the decisions, specifications and
+- [ ] Every change has a plan → `plans/11-…` to `plans/16-…` describe the decisions, specifications and
   tests.
 - [ ] The history is traceable → `git log --oneline`; `plans/progress-log.md` records each batch with its results.
 - [ ] Generated files are committed and current → `git status` is clean after `npm run sync && npm run images`, apart
@@ -693,6 +712,7 @@ Each line: what to check → how → expected result.
 | Date wording, scroll cue, dark default and full light mode, the clipped «خ», the bride note | `plans/13-date-scroll-cue-theme.md` |
 | Growing vines, smoother scrolling, the card buttons, the big timer, «شیخ» | `plans/14-vine-scroll-card-timer.md` |
 | Card wording («بتقریب», «بجے», «بمقام», the QR caption), even word spacing, the bismillah, the colon, "Valima" / "Walay" | `plans/15-card-wording-and-spacing.md` |
+| The card Share button, the site Share button also copying, the preview stand-in, caching | `plans/16-share-card-and-speed.md` |
 | What changed when, with test results | `plans/progress-log.md` |
 | Real-phone checks for a person | `plans/real-device-checklist.md` |
 | Owner-facing how-to (editing, deploying) | `README.md` |

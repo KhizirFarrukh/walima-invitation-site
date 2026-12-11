@@ -488,15 +488,31 @@
   .card-promo .section-title { color: var(--band-strong); }
   .card-promo .eyebrow { color: var(--band-accent); }
   .card-promo__grid { display: grid; gap: 2.5rem; justify-items: center; }
-  .mini-card { position: relative; display: block; inline-size: min(100%, 22rem); aspect-ratio: 1; margin-inline: auto; background: var(--ivory); box-shadow: var(--shadow-3); transform: rotate(-3deg); transition: transform var(--dur-4) var(--ease-out); }
+  .mini-card { position: relative; display: block; inline-size: min(100%, 22rem); aspect-ratio: 1; margin-inline: auto; background: var(--ivory) center / cover no-repeat; box-shadow: var(--shadow-3); transform: rotate(-3deg); transition: transform var(--dur-4) var(--ease-out); }
   .mini-card:hover { transform: rotate(-1deg) translateY(-4px); }
   .mini-card img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  /* until the picture arrives the frame shows a tiny blurred copy of the card (written by npm run images) */
+  /* lqip:start */ .mini-card { background-image: url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoYABgAPrVOo0unJCMhqAqo4BaJZ2W0Wi+LEcFzMLEwAAD+89SVZyc4fN8f2FF3Kan+Pf7kFlXLqjBV6XxdI5+nM7RfL62A1n3TJtIZtZSyR/uOPARnU0gcJdFHh7fbhVbY6tYXaWAAAA==); } /* lqip:end */
   .card-promo__actions { display: flex; align-items: stretch; justify-content: center; gap: .75rem; }
-  .btn--print { flex-direction: column; gap: .1rem; inline-size: 4rem; min-block-size: 3.6rem; padding: .35rem; border-radius: var(--radius-l); }
-  .btn--print .icon { inline-size: 1.6rem; block-size: 1.6rem; translate: none !important; }
+  .btn--print, .btn--share-card { flex-direction: column; gap: .1rem; inline-size: 4rem; min-block-size: 3.6rem; padding: .35rem; border-radius: var(--radius-l); }
+  .btn--print .icon, .btn--share-card .icon { inline-size: 1.6rem; block-size: 1.6rem; translate: none !important; }
   .btn--print__cap { font: 700 .66rem/1 var(--font-ui); letter-spacing: .14em; margin-inline-start: .14em; }
+  .btn--share-card__cap { font: 700 .66rem/1.1 var(--font-ui); }
+  :lang(ur) .btn--share-card__cap { font: 400 .8rem/1.5 var(--font-ur); margin-block: -.3em -.2em; }
   .btn--save { min-block-size: 3.6rem; padding-inline: 1.75em; font-size: 1.08rem; }
   :lang(ur) .btn--save { font-size: 1.05rem; }
+  .btn--save { white-space: nowrap; }
+  @media (max-width: 480px) {
+    .card-promo__actions { gap: .45rem; }
+    .btn--print, .btn--share-card { inline-size: 3.4rem; }
+    .btn--save { padding-inline: .85em; gap: .4em; font-size: .95rem; }
+    :lang(ur) .btn--save { font-size: .9rem; }
+  }
+  @media (max-width: 340px) {
+    .btn--print, .btn--share-card { inline-size: 3rem; }
+    .btn--save { padding-inline: .6em; font-size: .86rem; }
+    :lang(ur) .btn--save { font-size: .8rem; }
+  }
 
   /* ---------- footer ---------- */
   .footer { background: var(--band-foot); color: var(--band-soft); text-align: center; padding: 3rem 1.25rem calc(3rem + env(safe-area-inset-bottom)); } /* the dock hides while the footer shows */
@@ -972,12 +988,13 @@
   <section class="section card-promo" id="card" aria-labelledby="card-title">
     <div class="wrap wrap--wide card-promo__grid">
       <a class="mini-card reveal js-card-link" href="card.html" tabindex="-1" aria-hidden="true">
-        <img src="assets/card-preview.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
+        <img src="assets/card-preview.webp" width="720" height="720" alt="" loading="eager" fetchpriority="low" decoding="async">
       </a>
       <h2 class="sr-only" id="card-title"><span data-lang="ur">دعوتی کارڈ</span><span data-lang="en">Invitation card</span></h2>
       <div class="card-promo__actions reveal" style="--delay: 60ms">
         <a class="btn btn--ghost btn--on-dark btn--print js-card-link" href="card.html" title="View or print the full card"><svg class="icon"><use href="#i-print"/></svg><span class="btn--print__cap" aria-hidden="true">PDF</span><span class="sr-only"><span data-lang="ur">مکمل کارڈ دیکھیں یا پرنٹ کریں</span><span data-lang="en">View or print the full card</span></span></a>
         <a class="btn btn--gold btn--save" href="assets/walima-card.jpg" download="walima-card-huzaifa-anabia.jpg"><svg class="icon"><use href="#i-download"/></svg><span data-lang="ur">کارڈ کی تصویر محفوظ کریں</span><span data-lang="en">Save card image</span></a>
+        <button type="button" class="btn btn--ghost btn--on-dark btn--share-card js-share-card"><svg class="icon"><use href="#i-share"/></svg><span class="btn--share-card__cap" aria-hidden="true"><span data-lang="ur">بھیجیں</span><span data-lang="en">Share</span></span><span class="sr-only"><span data-lang="ur">کارڈ کی تصویر بھیجیں</span><span data-lang="en">Share the card picture</span></span></button>
       </div>
     </div>
   </section>
@@ -1107,6 +1124,9 @@
       past: 'تقریب اختتام پذیر ہوئی۔ آپ کی شرکت اور دعاؤں کا شکریہ۔',
       copied: 'لنک کاپی ہو گیا',
       copyFail: 'لنک کاپی نہیں ہو سکا',
+      cardCopied: 'کارڈ کی تصویر کاپی ہو گئی، چیٹ میں پیسٹ کریں',
+      cardSaved: 'کارڈ کی تصویر محفوظ ہو گئی',
+      shareAgain: 'کارڈ تیار ہے، دوبارہ بھیجیں دبائیں',
       shareText: 'دعوتِ ولیمہ: {names}\n{date}\n{venue}',
       rsvp: 'السلام علیکم! ان شاء اللہ ہم {date} کو ولیمہ کی تقریب میں شرکت کریں گے۔',
       langLabel: 'زبان', themeLabel: 'رنگ', light: 'روشن', dark: 'تاریک', share: 'بھیجیں',
@@ -1130,6 +1150,9 @@
       past: 'The Valima has concluded. Thank you for your presence and prayers.',
       copied: 'Link copied',
       copyFail: 'Could not copy the link',
+      cardCopied: 'Card image copied, paste it into a chat',
+      cardSaved: 'Card image saved',
+      shareAgain: 'Card ready, tap Share again',
       shareText: 'Valima Invitation: {names}\n{date}\n{venue}',
       rsvp: 'Assalam Alaikum! In Sha Allah we will attend the Valima on {date}.',
       langLabel: 'Language', themeLabel: 'Theme', light: 'Light', dark: 'Dark', share: 'Share',
@@ -1357,17 +1380,78 @@
     try { await navigator.clipboard.writeText(cleanUrl()); toast(t('copied')); }
     catch (e) { toast(t('copyFail')); }
   }
-  async function share() {
+  // the link is copied first (a page cannot write to the clipboard once the share menu has the focus, and
+  // Chrome uses up the tap when the menu opens), then the share menu opens in the same tap (plan 16)
+  function share() {
     const l = lang();
     const text = t('shareText').replace('{names}', data.full?.[l] || '').replace('{date}', data.date?.[l] || '').replace('{venue}', data.venue?.[l] || '');
-    if (navigator.share) {
-      try { await navigator.share({ title: t('title'), text, url: cleanUrl() }); } catch (e) { /* cancelled */ }
-      return;
-    }
-    copyLink();
+    if (!navigator.share) { copyLink(); return; }
+    const url = cleanUrl();
+    try { navigator.clipboard.writeText(url).then(() => toast(t('copied')), () => {}); } catch (e) { /* no clipboard */ }
+    navigator.share({ title: t('title'), text, url }).catch(() => { /* cancelled */ });
   }
   $$('.js-share').forEach((b) => b.addEventListener('click', share));
   $$('.js-copy').forEach((b) => b.addEventListener('click', copyLink));
+
+  /* ---------------- share the card picture (plan 16) ---------------- */
+  // The picture is fetched once the card section is about a screen away, so a tap opens the share menu at once
+  // (Safari only allows it shortly after the tap). It goes alone, with no link or text, so chats get an image.
+  // No file sharing → copy it as PNG for pasting into WhatsApp Web; clipboard refused → download it.
+  const cardImg = $('.btn--save')?.getAttribute('href') || 'assets/walima-card.jpg';
+  const cardName = $('.btn--save')?.getAttribute('download') || 'walima-card.jpg';
+  let cardFile = null, cardFetch = null;
+  function loadCardFile() {
+    cardFetch ||= fetch(cardImg, { priority: 'low' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then((b) => (cardFile = new File([b], cardName, { type: 'image/jpeg' })))
+      .catch((e) => { cardFetch = null; throw e; });
+    return cardFetch;
+  }
+  const shareCardBtn = $('.js-share-card');
+  if (shareCardBtn) {
+    if ('IntersectionObserver' in window) {
+      const pio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { pio.disconnect(); loadCardFile().catch(() => {}); } }, { rootMargin: '100% 0px' });
+      pio.observe($('#card'));
+    }
+    const canShareFile = (f) => { try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [f] })); } catch (e) { return false; } };
+    function saveCardFile() {
+      const a = document.createElement('a');
+      a.href = cardImg; a.download = cardName;
+      document.body.append(a); a.click(); a.remove();
+      toast(t('cardSaved'));
+    }
+    function asPng(file) {
+      return createImageBitmap(file).then((bmp) => new Promise((res, rej) => {
+        const c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        c.toBlob((b) => (b ? res(b) : rej(new Error('png'))), 'image/png');
+      }));
+    }
+    async function copyCardFile() {
+      if (!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem)) throw new Error('no clipboard');
+      // the PNG goes in as a promise so Safari still counts the tap
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': (cardFile ? Promise.resolve(cardFile) : loadCardFile()).then(asPng) })]);
+      toast(t('cardCopied'));
+    }
+    async function shareCard() {
+      if (cardFile && canShareFile(cardFile)) {
+        try { await navigator.share({ files: [cardFile] }); }
+        catch (e) { if (e && e.name === 'NotAllowedError') toast(t('shareAgain')); else if (!(e && e.name === 'AbortError')) saveCardFile(); }
+        return;
+      }
+      if (!cardFile && navigator.canShare) {
+        // not fetched yet (a very slow connection or an old browser): fetch, then try within the same tap
+        try { await loadCardFile(); } catch (e) { saveCardFile(); return; }
+        if (canShareFile(cardFile)) {
+          try { await navigator.share({ files: [cardFile] }); }
+          catch (e) { if (e && e.name === 'NotAllowedError') toast(t('shareAgain')); else if (!(e && e.name === 'AbortError')) saveCardFile(); }
+          return;
+        }
+      }
+      try { await copyCardFile(); } catch (e) { saveCardFile(); }
+    }
+    shareCardBtn.addEventListener('click', shareCard);
+  }
 
   /* ---------------- countdown ---------------- */
   // There is no end time; for the "happening now" note the evening counts as a few hours from the start.
