@@ -314,7 +314,9 @@
   .hero__names { margin-block: 1.25rem 1rem; color: var(--ivory); }
   .hero__name { display: block; font-size: clamp(2.1rem, 10.5vw, 3.1rem); line-height: 1.15; text-wrap: balance; }
   :lang(ur) .hero__name { font-family: var(--font-naskh); font-weight: 700; font-size: clamp(2.6rem, 11.5vw, 3.6rem); line-height: 1.45; }
-  .hero__name { background: linear-gradient(105deg, transparent 42%, rgb(255 250 235 / .75) 50%, transparent 58%) 160% 0 / 250% 100% no-repeat, var(--foil-light); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--gold-200); padding-inline: .08em; }
+  .hero__name { background: linear-gradient(105deg, transparent 42%, rgb(255 250 235 / .75) 50%, transparent 58%) 160% 0 / 250% 100% no-repeat, var(--foil-light); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--gold-200); padding-inline: .08em;
+    /* gradient text is painted only inside the box: cover the tall letters and deep tails («خ», «ن»), give the room back */
+    padding-block: .3em .55em; margin-block: -.3em -.55em; }
   :lang(en) .hero__name { font-family: var(--font-en-display); font-weight: 500; }
   .hero__amp { display: block; color: var(--gold-300); font-family: var(--font-en-display); font-style: italic; font-size: 1.6rem; line-height: 1.2; margin-block: .1rem; }
   :lang(ur) .hero__amp { font-family: var(--font-ur-display); font-style: normal; font-size: 1.25rem; line-height: 1.7; }

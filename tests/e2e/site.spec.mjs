@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import sharp from 'sharp';
-import { test, expect, openPage, fontsReady, patchEventData, eventData, isMobile, revealAll } from './helpers.mjs';
+import { test, expect, openPage, fontsReady, patchEventData, eventData, isMobile, revealAll, foilShortfall } from './helpers.mjs';
 
 const isPhone = (page) => page.viewportSize().width < 768;
 const project = () => test.info().project.name;
@@ -877,6 +877,19 @@ test.describe('design', () => {
       }
     }
     expect(failures).toEqual([]);
+  });
+
+  test('DS-02 the gold names in the hero are painted whole: no letter is cut off at the edge of its box', async ({ page }) => {
+    // gradient text is clipped to its box: «خ» in فرخ and «ن» in سلمان reach far below the line
+    test.skip(!['desktop-chrome', 'android-chrome', 'desktop-safari'].includes(project()), 'pixel measurement, one engine per family');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const lang of ['ur', 'en']) {
+      await openPage(page, '', { lang });
+      await fontsReady(page);
+      const r = await foilShortfall(page, '.hero__name');
+      expect(r.length, lang).toBe(2);
+      for (const g of r) for (const side of ['top', 'bottom', 'left', 'right']) expect(g[side], `${lang} name ${g.i + 1} ${side}`).toBeLessThan(1.5);
+    }
   });
 });
 

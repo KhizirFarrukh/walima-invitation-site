@@ -1,7 +1,7 @@
 // Ink clearance on the invitation card. Nastaliq, Gulzar and Amiri reach far above and below their line boxes,
 // so box-based layout checks cannot see letters colliding. This renders every block of the card on its own,
 // records the pixels it really paints, and measures the true gap between the ink of every pair of blocks.
-//   node tools/check-card-ink.mjs [url]       report (defaults to the local card.html)
+//   node tools/check-card-ink.mjs [url] [--phone]   report (defaults to the local card.html; --phone: 390 px wide)
 // Used by the card tests (CD-14): cardInk(page) on an open card page.
 import sharp from 'sharp';
 
@@ -135,9 +135,12 @@ export async function cardInk(page, { cardSel = '.card', minGapU = 0.5, frameGap
 // CLI
 if (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/')}` || process.argv[1]?.endsWith('check-card-ink.mjs')) {
   const { chromium } = await import('playwright');
-  const url = process.argv[2] || 'http://localhost:4173/card.html';
+  const args = process.argv.slice(2);
+  const url = args.find((a) => !a.startsWith('--')) || 'http://localhost:4173/card.html';
+  const phone = args.includes('--phone'); // a 390 px phone, where the small lines are drawn at about 6 px
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1100, height: 1300 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage(phone ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }
+    : { viewport: { width: 1100, height: 1300 }, deviceScaleFactor: 2 });
   await page.goto(url);
   await page.waitForFunction(() => document.documentElement.classList.contains('fonts-ok') && getComputedStyle(document.getElementById('stage')).opacity === '1');
   await page.evaluate(() => document.fonts.ready);

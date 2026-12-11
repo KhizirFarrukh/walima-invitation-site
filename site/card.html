@@ -171,7 +171,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .person__name { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * 1.2); }
   .person__hon { font-size: var(--fs-m); color: var(--ink-700); font-family: var(--font-ur); }
   .gold { font-family: var(--font-naskh); font-weight: 700; font-size: var(--fs-display); line-height: 1.35; color: var(--gold-ink);
-    background: var(--foil); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-inline: .1em; }
+    background: var(--foil); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-inline: .1em;
+    /* gradient text is painted only inside the box: stretch the box over the tall letters and deep tails («خ», «ی»)
+       with padding, and give the room back with negative margins so the layout does not move */
+    padding-block: .3em .55em; margin-block: -.3em -.55em; }
   .lineage { font-size: var(--fs-s); color: var(--ink-700); margin-block-start: calc(var(--u) * .7); line-height: 1.8; }
   .with { font-family: var(--font-naskh); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.45; margin-block: calc(var(--u) * .2) calc(var(--u) * -.2); }
 

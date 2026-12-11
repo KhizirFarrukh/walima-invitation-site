@@ -90,3 +90,44 @@ export async function revealAll(page) {
     await Promise.race([Promise.all(finite.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 2000))]);
   });
 }
+
+/** Gradient ("foil") text is painted only inside its element's box, so a deep tail such as «خ» can be cut off.
+    Draws each matching element alone, once as it is and once in solid ink, and returns how far (CSS px) the
+    gold falls short of the solid letters on each side; all four should be about 0. Needs sharp. */
+export async function foilShortfall(page, selector) {
+  const { default: sharp } = await import('sharp');
+  const out = [];
+  const n = await page.locator(selector).count();
+  const shown = [];
+  for (let i = 0; i < n; i++) if (await page.locator(selector).nth(i).isVisible()) shown.push([i, await page.locator(selector).nth(i).boundingBox()]);
+  for (const [i, box] of shown) {
+    const pad = box.height; // room for whatever spills out of the box
+    const clip = { x: Math.max(0, box.x - pad), y: Math.max(0, box.y - pad), width: box.width + 2 * pad, height: box.height + 2 * pad };
+    const ink = async (solid) => {
+      await page.evaluate(([sel, idx, s]) => {
+        const t = document.querySelectorAll(sel)[idx];
+        let st = document.getElementById('foil-probe');
+        if (!st) { st = document.createElement('style'); st.id = 'foil-probe'; document.head.append(st); }
+        st.textContent = `body * { visibility: hidden !important; animation: none !important; transition: none !important; }
+          html, body { background: #fff !important; }
+          .foil-probe-target, .foil-probe-target * { visibility: visible !important; }
+          ${s ? '.foil-probe-target { background: none !important; -webkit-text-fill-color: #000 !important; color: #000 !important; }' : ''}`;
+        document.querySelectorAll('.foil-probe-target').forEach((e) => e.classList.remove('foil-probe-target'));
+        t.classList.add('foil-probe-target');
+      }, [selector, i, solid]);
+      const png = await page.screenshot({ clip, animations: 'disabled' });
+      const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      let top = Infinity, bottom = -1, left = Infinity, right = -1;
+      for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
+        const k = (y * info.width + x) * 3;
+        if (765 - data[k] - data[k + 1] - data[k + 2] > 40) { top = Math.min(top, y); bottom = Math.max(bottom, y); left = Math.min(left, x); right = Math.max(right, x); }
+      }
+      const s = info.width / clip.width;
+      return { top: top / s, bottom: bottom / s, left: left / s, right: right / s };
+    };
+    const solid = await ink(true), foil = await ink(false);
+    out.push({ i, top: foil.top - solid.top, bottom: solid.bottom - foil.bottom, left: foil.left - solid.left, right: solid.right - foil.right });
+  }
+  await page.evaluate(() => { document.getElementById('foil-probe')?.remove(); document.querySelectorAll('.foil-probe-target').forEach((e) => e.classList.remove('foil-probe-target')); });
+  return out;
+}

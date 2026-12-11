@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { test, expect, fontsReady, openPage, isMobile } from './helpers.mjs';
+import { test, expect, fontsReady, openPage, isMobile, foilShortfall } from './helpers.mjs';
 import { cardFit } from '../../tools/check-card-fit.mjs';
 import { cardInk } from '../../tools/check-card-ink.mjs';
 import { decodeBoth, rgba } from '../lib/qr-decode.mjs';
@@ -198,6 +198,16 @@ test.describe('invitation card', () => {
       expect(r.clashes, `card${q ? ' with a long name' : ''}`).toEqual([]);
       expect(r.frame, `card${q ? ' with a long name' : ''}`).toEqual([]);
     }
+  });
+
+  test('CD-15 the gold names are painted whole: no letter is cut off at the edge of its box («خ» in فرخ)', async ({ page }) => {
+    // gradient text is clipped to its box; the saved JPEG showed the tail of «خ» cut off while the PDF (solid ink) was whole
+    test.skip(!['desktop-chrome', 'android-chrome', 'desktop-safari'].includes(test.info().project.name), 'pixel measurement, one engine per family');
+    await openCard(page);
+    await page.waitForFunction(() => document.documentElement.classList.contains('fonts-ok') && getComputedStyle(document.getElementById('stage')).opacity === '1');
+    const r = await foilShortfall(page, '.card .gold');
+    expect(r.length).toBe(2);
+    for (const g of r) for (const side of ['top', 'bottom', 'left', 'right']) expect(g[side], `name ${g.i + 1} ${side}`).toBeLessThan(1.5);
   });
 
   test('QR-01 the card carries one small QR code in the corner, version 3 or below, captioned', async ({ page }) => {
