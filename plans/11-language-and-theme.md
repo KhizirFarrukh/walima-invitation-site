@@ -1,6 +1,6 @@
 # 11 — English by default, language switch and dark mode
 
-> Requested 2026-12-11. Status: **planned, waiting for your go.** Work items are in [09-work-plan.md](09-work-plan.md) (Phase 9); tests are in [08-testing-strategy.md](08-testing-strategy.md) (LG-*, TH-*).
+> Requested 2026-12-11. Status: **✅ built and live (2026-12-11)**; the *Update* notes below record what changed after measuring. Work items are in [09-work-plan.md](09-work-plan.md) (Phase 9); tests are in [08-testing-strategy.md](08-testing-strategy.md) (LG-*, TH-*).
 
 ## 1. What you asked for
 
@@ -91,13 +91,14 @@ Theme tokens added to `tools/tokens.css` under `[data-theme="dark"]`:
 | Card preview (mini card) | the card picture | **unchanged**: the card never changes |
 
 - WCAG AA contrast checked for every text role in dark (test TH-03), as DS-01 does for light.
-- `<meta name="theme-color">` follows the theme (the phone's address bar colour), and `color-scheme` is set so form controls and scrollbars match.
+- `color-scheme` follows the theme, so form controls and scrollbars match, and the page says it supports both, so a browser's "auto dark" never repaints it.
+- *Update:* `theme-color` (the phone's address-bar colour) stays emerald in both themes, because the top of the page is the emerald hero in both.
 - QR codes stay dark-on-light **in both themes** (scanners need it), on a light tile.
 
 ## 6. Other pages and tools
 
 - **Card page**: unchanged by both switches. It has no switches of its own; its toolbar labels follow the saved language (as today) and nothing else. The card preview on the invitation page (the mini card and its image) is a fixed picture, identical in both themes and languages.
-- **Host tool**: both switches in its header. When the host picks the message language, the guest link carries `?lang=ur` for Urdu (English is the default, so it needs no parameter).
+- **Host tool** *(update)*: no switches. It is your private, English-only page. When you pick the message language, the guest link carries `?lang=ur` for Urdu (English is the default, so it needs no parameter).
 - **Social preview** (OG tags, title): English, matching the default; Urdu titles still switch with the page.
 - **Docs**: README and the editing guide are updated: default language, the cookies, how to change the default.
 
@@ -120,7 +121,7 @@ Theme tokens added to `tools/tokens.css` under `[data-theme="dark"]`:
 | TH-03 | Dark contrast | Every text role passes AA (median-pixel check) and axe is clean |
 | TH-04 | Print | Always light, in either theme |
 | TH-05 | QR in dark | Still decodes with both decoders |
-| TH-06 | Theme colour | `theme-color` meta follows the theme |
+| TH-06 | Theme colour | `color-scheme` follows the theme; `theme-color` stays the emerald of the top of the page |
 
 Existing tests that assume Urdu by default (I18-01 and others) are updated to say which language they test.
 

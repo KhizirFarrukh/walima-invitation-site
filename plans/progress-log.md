@@ -67,3 +67,48 @@
 - **Fonts are self-hosted** (`npm run fonts` → `site/assets/fonts/`, synced into every page like the tokens): no render-blocking Google stylesheet, no requests to Google when a guest opens the invitation, CSP now `font-src 'self'`. The envelope's Gulzar is preloaded.
 - **Lighthouse (`npm run lighthouse`, mobile, median of 3 runs, live site):** invitation page Accessibility 100, Best Practices 100, CLS 0.000, **Performance ≈ 80 and LCP ≈ 4.1 s — not yet at the 90 / 2.0 s target**. Before self-hosting it was 61 / 6.5 s. The LCP is the envelope title, which waits for Gulzar (204 KB) while the hero's Urdu fonts compete for bandwidth. Phase 9 makes English the default (the envelope title in Cormorant, 37 KB), so LCP tuning is its last step (P9-9) rather than optimising the Urdu-first opening now. The card page (a print tool needing ~700 KB of Urdu fonts) is reported, not enforced.
 - **Phase 9 planned** ([11](11-language-and-theme.md)): English by default, English / اردو and sun / crescent switches, cookies, fast no-reload switching, dark mode. **The invitation card never changes.** Waiting for your go.
+
+## 2026-12-11 — Phase 9: English first, language switch, dark mode
+
+**Built ([11](11-language-and-theme.md)):**
+- **English by default.** Pill switches **English / اردو** (envelope, top bar, footer) and **sun / crescent** (top bar, footer). They are native radio groups: arrow keys work and screen readers name them.
+- **Remembered in cookies** (`walima_lang`, `walima_theme`, one year). A small script in `<head>` applies them **before the first paint**, so there is never a flash of the wrong language or theme.
+- **Which language wins:** the guest's choice → `?lang=` in the link → English. The host tool now adds `?lang=ur` to Urdu guests' links.
+- **No auto-translate:** `translate="no"`, the `notranslate` meta and class.
+- **Dark mode:** colour roles (surface, text, heading, link…) switch with one attribute; the emerald hero, envelope, card band and footer are the same in both themes. It follows the phone's setting until the guest chooses. Contrast is AA, and axe is clean in both languages. Printing is always the light look, and the QR codes stay dark on light.
+- **The invitation card never changes** with the language or the theme. Tests compare the card page and the card preview across both.
+- **Fast switching, no reload.** What is on screen flips at once and every other section follows in its own frame. The section being read stays put, and a newer tap always wins. The blocks on screen settle in top to bottom (opacity and transform only). The theme switch is instant.
+  - **View Transitions were tried and dropped:** the snapshot cost about 0.8 s on a slow phone before anything changed.
+  - **The first switch to Urdu** pays for shaping Nastaliq once. Two things cut that cost:
+    - `content-visibility` on the two long sections;
+    - idle pre-shaping in a closed shadow root after the envelope has gone.
+  - **Measured on a 4× slowed CPU:** new language on screen in about 255–290 ms, the whole page done by about 620 ms, no task over 380 ms. On a normal computer it takes about 65 ms the first time and about 10 ms after that.
+
+**Bugs found and fixed on the way:**
+- The hero label's styles never applied (they targeted `lang` instead of `data-lang`): "WALIMA RECEPTION" now has its small spaced capitals.
+- The card page went blank when its toolbar was English: a rule meant for toolbar labels also hid `<html>`.
+- In Safari, `content-visibility` on the footer made the "Open the envelope again" button unclickable (hit-testing used placeholder sizes). It now applies only to the letter and the programme.
+- In Firefox, sections above the screen changing height moved the reader. The view is now re-anchored by hand.
+- The forced-colours look of the switches: the chosen option is outlined, with no thumb.
+
+**Also done:**
+- **Card / print / QR tests**, the **Edge** project, **Lighthouse** and **production checks** (see above).
+- **Screenshot baselines** (`tests/e2e/visual.spec.mjs`): the card, plus the hero and programme in English light and Urdu dark.
+- An **intro filmstrip** in `npm run shots`.
+- The **README** rewritten: the live address, push-to-deploy, editing in the browser only (the new **Sync** GitHub Action) or on a computer, and how language and theme behave.
+- The **real-device checklist** to fill in: [real-device-checklist.md](real-device-checklist.md).
+
+**Test thresholds set from measurements:**
+- **MO-03:** no task over 100 ms during the opening on a 4× slowed CPU (about 25 ms of real work). On this machine, tasks just over the browser's own 50 ms "long task" line appear even with the earlier version.
+- **LG-06:** budgets as in plan 11 §4.4.
+- Both are timing tests: under a full parallel run on a busy machine they can miss. Run them alone before treating a failure as real.
+
+**Lighthouse (live, mobile, median of 3): not yet at target.**
+- Accessibility 100, Best Practices 100, CLS 0.
+- LCP 2.7 s (from 4.1 s). Performance about 71, against the target of 90.
+- **What holds it back:** one long rendering task about 2 s into the load, when the fonts arrive and the first screen is laid out again. It is present in the earlier version too (locally both score 63–76 with wide run-to-run swings), so it is not a Phase 9 regression.
+- **Options for later:**
+  - draw the envelope's two Urdu lines as SVG outlines, so the first screen needs no Gulzar;
+  - or let Gulzar use `font-display: optional` on the envelope only.
+
+**Results:** the full browser matrix (Android ×3, iPhone ×2, iPad, Chrome, Firefox, Safari, Edge) and the unit tests (46) pass. Only the timing tests named above can miss under a full parallel run.

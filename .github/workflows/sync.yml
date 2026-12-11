@@ -1,0 +1,45 @@
+# Edit event.config.json on github.com (no computer needed): this copies the change into the pages,
+# the calendar file and the QR codes, and commits the result. Vercel then publishes it.
+# (Pushes made here do not start this workflow again.)
+name: Sync pages with event.config.json
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - event.config.json
+      - tools/tokens.css
+      - tools/fonts.css
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      # also checks the config (schema and consistency); a mistake stops here with a readable message
+      - run: node tools/sync.mjs
+      - name: Commit the synced pages
+        run: |
+          if git diff --quiet; then
+            echo "Pages already match event.config.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A site "Walima Invitation Card.html"
+          git commit -m "Sync pages with event.config.json"
+          git push
