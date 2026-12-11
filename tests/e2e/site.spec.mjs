@@ -762,6 +762,7 @@ test.describe('share & contact', () => {
       navigator.share = (d) => { window.__shared = { keys: Object.keys(d), files: (d.files || []).map((f) => [f.name, f.type, f.size]) }; return Promise.resolve(); };
     });
     await openPage(page, '', { lang: 'en' });
+    if (await page.locator('.js-share-card').isHidden()) test.skip(true, 'the card Share button is turned off for now');
     // the picture is fetched ahead of the tap, once the section is about a screen away
     const fetched = page.waitForResponse((r) => r.url().endsWith('/assets/walima-card.jpg'));
     await page.locator('#card').scrollIntoViewIfNeeded();
@@ -790,6 +791,7 @@ test.describe('share & contact', () => {
       } });
     });
     await openPage(page, '', { lang: 'ur' });
+    if (await page.locator('.js-share-card').isHidden()) test.skip(true, 'the card Share button is turned off for now');
     await page.locator('#card').scrollIntoViewIfNeeded();
     if (await page.evaluate(() => !window.ClipboardItem)) test.skip(true, `${browserName} has no ClipboardItem`);
     await page.locator('.js-share-card').click();
@@ -1463,18 +1465,24 @@ test.describe('card section', () => {
       await expect(save.locator(`[data-lang="${l}"]`)).toHaveText(l === 'en' ? 'Save card image' : 'کارڈ کی تصویر محفوظ کریں');
       await expect(save).toHaveAccessibleName(l === 'en' ? 'Save card image' : 'کارڈ کی تصویر محفوظ کریں');
       const share = sec.locator('.js-share-card');
-      await expect(share.locator(`[data-lang="${l}"]`).first()).toHaveText(l === 'en' ? 'Share' : 'بھیجیں');
-      await expect(share).toHaveAccessibleName(l === 'en' ? 'Share the card picture' : 'کارڈ کی تصویر بھیجیں');
-      const [p, s, h] = [await print.boundingBox(), await save.boundingBox(), await share.boundingBox()];
+      const shareOn = await share.isVisible(); // turned off for now (12 Dec 2026)
+      if (shareOn) {
+        await expect(share.locator(`[data-lang="${l}"]`).first()).toHaveText(l === 'en' ? 'Share' : 'بھیجیں');
+        await expect(share).toHaveAccessibleName(l === 'en' ? 'Share the card picture' : 'کارڈ کی تصویر بھیجیں');
+      }
+      const [p, s] = [await print.boundingBox(), await save.boundingBox()];
+      const h = shareOn ? await share.boundingBox() : null;
+      const all = h ? [p, s, h] : [p, s];
       expect(s.width, 'the save button is the big one').toBeGreaterThan(p.width * 2);
-      expect(Math.abs(h.width - p.width), 'share and print are the same size').toBeLessThan(2);
-      for (const b of [p, s, h]) expect(b.height).toBeGreaterThanOrEqual(48);
-      // English: print, save, share from the left; Urdu: mirrored
-      if (l === 'en') { expect(p.x).toBeLessThan(s.x); expect(s.x).toBeLessThan(h.x); } else { expect(p.x).toBeGreaterThan(s.x); expect(s.x).toBeGreaterThan(h.x); }
-      for (const b of [s, h]) expect(Math.abs((p.y + p.height / 2) - (b.y + b.height / 2)), 'one row').toBeLessThan(2);
+      if (h) expect(Math.abs(h.width - p.width), 'share and print are the same size').toBeLessThan(2);
+      for (const b of all) expect(b.height).toBeGreaterThanOrEqual(48);
+      // English: print, save (, share) from the left; Urdu: mirrored
+      if (l === 'en') expect(p.x).toBeLessThan(s.x); else expect(p.x).toBeGreaterThan(s.x);
+      if (h) { if (l === 'en') expect(s.x).toBeLessThan(h.x); else expect(s.x).toBeGreaterThan(h.x); }
+      for (const b of all.slice(1)) expect(Math.abs((p.y + p.height / 2) - (b.y + b.height / 2)), 'one row').toBeLessThan(2);
       // inside the screen, and the save label on one line
       const vw = page.viewportSize().width;
-      for (const b of [p, s, h]) { expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(vw); }
+      for (const b of all) { expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(vw); }
       expect(await save.evaluate((e) => e.getClientRects().length === 1 && e.scrollWidth <= e.clientWidth + 1)).toBe(true);
       expect(s.height, 'save label on one line').toBeLessThan(80);
     }

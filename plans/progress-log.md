@@ -216,3 +216,9 @@
 - **Results:** unit 52/52; `validate` clean; `sync:check` up to date. Full browser matrix with 4 workers: 816 passed,
   169 skipped, 1 failed: LG-06, a timing test, at 549 ms against 400 ms under load. It passed 5/5 when re-run alone.
   Total 817 passed, 0 failed. VR-02 baselines re-recorded; they had still shown the wording from before plan 15.
+
+## 2026-12-12 — Card Share button turned off
+- On request, the card section's Share button is hidden for now (`hidden` on `.js-share-card` in `site/index.html`),
+  and the page no longer fetches the card picture ahead of a tap. The card section shows the PDF button and
+  "Save card image" again. To bring it back, remove `hidden` from the button.
+- SH-04 and SH-05 skip while it is hidden; CP-01 checks two buttons, or three when it is shown.

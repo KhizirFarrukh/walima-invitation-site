@@ -1028,7 +1028,7 @@
       <div class="card-promo__actions reveal" style="--delay: 60ms">
         <a class="btn btn--ghost btn--on-dark btn--print js-card-link" href="card.html" title="View or print the full card"><svg class="icon"><use href="#i-print"/></svg><span class="btn--print__cap" aria-hidden="true">PDF</span><span class="sr-only"><span data-lang="ur">مکمل کارڈ دیکھیں یا پرنٹ کریں</span><span data-lang="en">View or print the full card</span></span></a>
         <a class="btn btn--gold btn--save" href="assets/walima-card.jpg" download="walima-card-huzaifa-anabia.jpg"><svg class="icon"><use href="#i-download"/></svg><span data-lang="ur">کارڈ کی تصویر محفوظ کریں</span><span data-lang="en">Save card image</span></a>
-        <button type="button" class="btn btn--ghost btn--on-dark btn--share-card js-share-card"><svg class="icon"><use href="#i-share"/></svg><span class="btn--share-card__cap" aria-hidden="true"><span data-lang="ur">بھیجیں</span><span data-lang="en">Share</span></span><span class="sr-only"><span data-lang="ur">کارڈ کی تصویر بھیجیں</span><span data-lang="en">Share the card picture</span></span></button>
+        <button type="button" class="btn btn--ghost btn--on-dark btn--share-card js-share-card" hidden><svg class="icon"><use href="#i-share"/></svg><span class="btn--share-card__cap" aria-hidden="true"><span data-lang="ur">بھیجیں</span><span data-lang="en">Share</span></span><span class="sr-only"><span data-lang="ur">کارڈ کی تصویر بھیجیں</span><span data-lang="en">Share the card picture</span></span></button>
       </div>
     </div>
   </section>
@@ -1441,7 +1441,7 @@
     return cardFetch;
   }
   const shareCardBtn = $('.js-share-card');
-  if (shareCardBtn) {
+  if (shareCardBtn && !shareCardBtn.hidden) {
     if ('IntersectionObserver' in window) {
       const pio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { pio.disconnect(); loadCardFile().catch(() => {}); } }, { rootMargin: '100% 0px' });
       pio.observe($('#card'));
