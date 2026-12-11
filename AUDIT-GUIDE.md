@@ -1,4 +1,4 @@
-# Audit guide: Walima invitation site
+# Audit guide: Valima invitation site
 
 **For:** a code and project auditor reviewing this repository.
 
@@ -36,7 +36,7 @@ Every statement here points to a file, a command or a test ID, so it can be veri
 
 ## 1. What the project is
 
-A wedding-reception (Walima) invitation for **Huzaifa Farrukh & Anabia Salman**.
+A wedding-reception (Valima) invitation for **Huzaifa Farrukh & Anabia Salman**.
 
 **The event.**
 
@@ -88,9 +88,9 @@ npm run verify:prod               # 5. checks the LIVE site: headers, private fi
 | Command | Expected |
 |---|---|
 | `sync:check` | "everything already up to date" |
-| `test:unit` | 50 pass, 0 fail |
+| `test:unit` | 51 pass, 0 fail |
 | `validate` | no errors |
-| `npm test` | 656 passed, 153 skipped, 0 failed |
+| `npm test` | 748 passed, 163 skipped, 0 failed (on a busy machine, re-run the load-sensitive tests of §10.6 with `--last-failed --workers=2` before treating a failure as real) |
 | `verify:prod` | "all checks passed" |
 
 The 153 skipped runs are by design. Some tests run only in the engines they measure, for example pixel measurement
@@ -248,13 +248,16 @@ run step 3; see §13.
 | Language | English by default. Switch "English / اردو" in the top bar, the envelope and the footer. Precedence: cookie → `?lang=` → English. Switches in place, section by section, with no reload; `translate="no"` and `notranslate` stop browser auto-translation. | LG-01…10, I18-01…06 |
 | Theme | **Dark by default**, whatever the device setting. A sun / crescent switch; the cookie wins. Light mode is light from the top bar to the footer, including the envelope backdrop. The address-bar colour follows (`#0E3B2E` / `#FFFDF8`). Print always uses the light look. | TH-01…07 |
 | Countdown and day phases | Phases come from the start time in Asia/Karachi: `upcoming` → `tomorrow` → `today` → `live` (4 h from the start) → `past`. On the day, directions lead; during and after the event the calendar actions are hidden. | CT-01…07 |
+| Big timer | The countdown (label and chips) is one button, `#cd-open`. A tap, Enter or Space opens a modal `<dialog id="timer">` covering the screen: days, hours, minutes and **seconds** in large numerals with the date line. The page behind is blurred (14 px) and tinted in the theme's colour, and page scrolling is locked. Seconds tick once a second, aligned to the clock, only while it is open. A tap anywhere (the numbers included), Escape, or the hint button closes it; focus returns to the countdown. Urdu digits and right-to-left in Urdu. While the walima is on or over there is no button, and an open timer closes itself when the start time comes. | TM-01…07 |
 | One date for everyone | No time-zone conversion is shown (a local event), so every visitor sees "17 January, 2027 (Sunday)". | CT-07, DT-01 |
 | Add to calendar | Chooses an action by platform (§6.4). Three reminders: 1 day, 1 hour, at start. | CA-01…17 |
 | Maps | Google directions to the venue coordinates; Apple Maps only on Apple devices; phones open maps in the same tab. | MP-01…05 |
 | QR codes | Calendar and map codes; behind a toggle on phones. | QR-01…03, QR-06 |
 | Personalisation | `?to=<name>&s=<m\|f\|mm\|x>` addresses the envelope, hero and letter. Details in §7.3. | PS-01…05 |
 | Share | The native share sheet, or copy the plain link with a toast. | SH-01, SH-02 |
-| Layout | No horizontal overflow from 320 to 1440 px; 44 px minimum touch targets; a bottom "dock" on phones only in the middle of the page; layout shift ≤ 0.02. | LY-01…07 |
+| Letter vines | The two gold vines beside the letter grow when they come into view: the stem draws itself from the root (2 s), each branch starts as the stem passes it, every leaf unfurls from its own base on the stem, and the buds open last. Once per page view, about 2.6 s, then still and identical to the drawing. Without JS, with reduced motion and in print they are simply whole (a plain `<use href="#vine">`, or the waiting state overridden by `@media print`). | VN-01…03, PF-01 |
+| Card section | Only the tilted card preview and one row of two buttons. Small square button: printer icon with a "PDF" caption, opening `card.html` (view full size, print or save as PDF); accessible name and tooltip "View or print the full card" / «مکمل کارڈ دیکھیں یا پرنٹ کریں». Big gold button "Save card image" / «کارڈ کی تصویر محفوظ کریں» downloads the JPEG. English: print left, save right; Urdu mirrored. The section heading is kept for screen readers only. | CP-01 |
+| Layout | No horizontal overflow from 320 to 1440 px; 44 px minimum touch targets; a bottom "dock" on phones only in the middle of the page (solid, no backdrop blur); layout shift ≤ 0.02. | LY-01…07, PF-02 |
 
 ### 6.2 `site/card.html`: the printable card
 
@@ -271,6 +274,21 @@ run step 3; see §13.
     inked letters, at desktop and phone size, with a blank and a long guest name.
   - **CD-15:** the gold names are painted whole. Gradient text is clipped to its box; a cut-off tail of «خ» shipped
     once and is now tested.
+  - **Even word spacing (plan 15).** After the fonts load, a script measures each pair of neighbouring words on a
+    canvas in their own font. It gives the second word the smallest margin (in `em`) that meets three conditions:
+    clear ink between the words (0.3 em, diagonals included), an even mean gap over the letter body, and the words'
+    columns apart (so a leaning «ش» never seems to touch the word before).
+    - Without JavaScript the plain spaces remain.
+    - Edit mode removes the margins; "Save HTML" saves plain spaces.
+    - **CD-16** checks the result independently, on screenshots at 2× density in Chromium and WebKit. Every gap must
+      have 0.18–0.66 em of clear ink and the middle 80 % must lie within 0.2 em.
+    - Report: `node tools/check-card-spacing.mjs [url]`. It prints `column/clear` for each pair, in em.
+  - **CD-17:** «باسمہٖ تعالیٰ» sits midway between the frame's inner line and the greeting. The two gaps may differ
+    by at most 0.3u on desktop and 0.5u on phones, where marks shift by a pixel.
+  - **CD-18:** «بتقریب ولیمہ مسنونہ» stands on one baseline.
+  - **CD-19:** the times read «۱۰:۰۰ بجے شب». The colon is an inline span, smaller and lighter than the Urdu zero
+    «۰». It is inline because an inline-block reversed the digits. The site's Urdu times get the same span at
+    runtime.
 - **The card's QR code.** A small corner code (version ≤ 3) to the venue map (QR-01, QR-07, QR-08).
 
 ### 6.3 `site/host.html`: the host tool
@@ -370,13 +388,13 @@ the site.
 
 | Area | What is in place | Tests |
 |---|---|---|
-| Automated audit | axe, no serious or critical issues: the envelope, and the open page in both languages and both themes | A11Y-01, TH-03 |
-| Keyboard | Logical order, every stop visibly focused, the envelope keeps focus inside, the calendar sheet traps focus and returns it | A11Y-02, IN-03, CA-17 |
+| Automated audit | axe, no serious or critical issues: the envelope, the open page and the open big timer, in both languages and both themes | A11Y-01, TH-03, TM-07 |
+| Keyboard | Logical order, every stop visibly focused, the envelope keeps focus inside, the calendar sheet traps focus and returns it; the big timer opens with Enter or Space, keeps focus on its one control and returns it on close | A11Y-02, IN-03, CA-17, TM-04 |
 | Structure | Landmarks, one `h1`, heading outline, skip link | A11Y-03 |
 | Names | Every control has an accessible name; a reading-order review copy is saved | A11Y-05 |
 | Contrast | Measured against the actual pixels behind each text role, in both languages and both themes: ≥ 4.5:1, or ≥ 3:1 for large text | DS-01 |
 | Forced colours | The names and the focus ring stay visible in Windows High Contrast | A11Y-04 |
-| Motion | `prefers-reduced-motion` honoured: no envelope movement, no scroll-cue travel, no cascade; only short fades | IN-04, LG-07, SC-04 |
+| Motion | `prefers-reduced-motion` honoured: no envelope movement, no scroll-cue travel, no cascade, no vine growth, no timer movement; only short fades | IN-04, LG-07, SC-04, VN-02 |
 | Touch | Targets ≥ 44 × 44 px | LY-03, HO-08 |
 | Language | `lang` and `dir` set per section during the progressive switch; mixed-direction runs isolated | I18-05 |
 
@@ -386,10 +404,14 @@ the site.
 
 ## 9. Performance and budgets
 
-**Payload budget (brief G7):** HTML + CSS + JS ≤ 130 KB uncompressed, fonts and images excluded; the card page ≤ 70 KB.
-- ST-03 enforces it. It excludes the synced `@font-face` block (font declarations) and the generated inline QR SVGs,
-  which are pictures. The icon sprite is still counted.
-- The invitation is about 127 KB counted this way, and about 36 KB gzip over the network.
+**Payload budget (brief G7):** HTML + CSS + JS ≤ 145 KB uncompressed, fonts and images excluded, and the whole
+invitation page ≤ 42 KB gzipped; the card page ≤ 70 KB.
+- ST-03 enforces both. The raw count excludes the synced `@font-face` block (font declarations) and the generated
+  inline QR SVGs, which are pictures. The icon sprite is still counted.
+- **Changed in plan 14 (11 December 2026):** the raw limit was 130 KB. The big timer, the growing vines and the card
+  buttons (requested after the brief) brought the page to about 140 KB, much of it comments and Urdu text (two bytes
+  a letter in UTF-8). The code is kept readable rather than minified, since there is no build step, and the gzip
+  limit was added because that is what travels: about 40 KB, up from 36.5 KB.
 
 **Images:** sizes and byte budgets per asset (AS-01…04). The link preview is under 250 KB.
 
@@ -399,9 +421,27 @@ the site.
 - the boot script preloads only the first screen's faces.
 
 **Motion:**
-- only `transform`, `opacity`, stroke offset and background position animate, all compositor-friendly (MO-01, SC-06);
+- only `transform`, `opacity`, stroke offset and background position animate (MO-01, SC-06, VN-01). One known
+  exception to "compositor only": the vine leaves are SVG parts, whose transforms Chrome does not move on the GPU, so
+  each frame of the 2.6 s growth lays out the small vine drawing. Measured on a 6× slowed phone: about 0.4 ms a
+  frame, no frame over 17 ms; PF-01 keeps it under budget;
 - nothing loops once the page is open (MO-02);
 - no task over 100 ms while the envelope opens on a 4× throttled CPU (MO-03).
+
+**Scrolling (plan 14, measured with `artifacts/perf/*.mjs`, git-ignored):**
+- After the entrance animations, a full scroll causes no repaint in Chrome; the work left is the sections settling
+  as they reveal.
+- Fixed:
+  - the dock wrote its height to a custom property on `<html>` each time it appeared or hid, restyling and laying
+    out the whole page mid-scroll. It now toggles `.dock-on` on `<html>`, and the height is measured once into
+    `--dock-space` (PF-02);
+  - the dock's `backdrop-filter: blur(12px)`, redrawn every frame on phones, is gone; the dock is 97 % opaque;
+  - reveals start as soon as an edge is on screen, move 10 px instead of 18 px, last 450 ms instead of 650 ms, and
+    a section already passed is shown at once;
+  - the hero names get their own layer only while the gold sweep runs, so it no longer repaints the whole page.
+- Result, same scroll on a 4× slowed phone profile: style work 181 ms → about 60 ms, main-thread time 499 ms → about
+  330 ms, layouts unchanged at about 10 small ones (PF-01 guards it).
+- Not changeable in a test: how smooth it feels on a given phone. The real-device checklist covers it.
 
 **Language switch:** the new language is on screen within 400 ms on a 4× slowed phone, with no task over 450 ms
 (LG-06).
@@ -464,11 +504,14 @@ every test runs under the real CSP.
 | Share and contact | SH-01, SH-02, CO-01…03 |
 | Design | DS-01 (contrast), DS-02 (gold names whole; also shared-token identity in unit tests) |
 | Scroll cue | SC-01…06 |
+| Card section | CP-01 |
+| Big timer | TM-01…07 |
+| Vines and scrolling | VN-01…03, PF-01, PF-02 |
 | Theme | TH-01…07 |
 | Accessibility | A11Y-01…05 |
-| Card | CD-01…15, PR-00…07, PR-root |
+| Card | CD-01…19, PR-00…07, PR-root |
 | Host tool | HO-01…08 |
-| Config and sync | SY-01…06, DT-01 |
+| Config and sync | SY-01…07, DT-01 |
 | Static | ST-02, ST-03, ST-06, AS-01…06 |
 | Visual | VR-01, VR-02 |
 
@@ -481,12 +524,15 @@ npx playwright test tests/e2e/card.spec.mjs             # one file
 npm run test:quick                                      # android + desktop Chrome, skipping @slow
 npx playwright test tests/e2e/visual.spec.mjs --update-snapshots   # re-record baselines (deliberate changes only)
 node tools/check-card-ink.mjs [url] [--phone]          # the ink-clearance report for the card, any URL
+node tools/check-card-spacing.mjs [url]                 # the word-spacing report for the card (column/clear, in em)
 ```
 
 ### 10.5 Tests that measure pixels, and why
 
 Box geometry cannot see these problems, so these tests sample rendered pixels:
 - **Overlapping Urdu letters (CD-14).** Nastaliq, Gulzar and Amiri glyphs reach far outside their line boxes.
+- **Word spacing and the bismillah's place (CD-16, CD-17).** The gap a reader sees depends on the letters, not on
+  the space character.
 - **Clipped gradient text (CD-15, DS-02).** Each name is compared with the same text in solid ink.
 - **Contrast against real backgrounds (DS-01).** Gradients and patterns sit behind the text.
 - **Light and dark coverage of every section (TH-07).**
@@ -501,6 +547,9 @@ failures.
 |---|---|
 | MO-03, LG-06 | Timing under CPU throttling. Under a full parallel run on a busy machine they can miss. Run them alone before treating a failure as real. |
 | I18-04 in desktop Safari (WebKit) | Waits up to 20 s for the Urdu web fonts to finish loading. Under a full parallel run WebKit has occasionally been slower than that; it passes when run alone. |
+| CA-15 on the small Android profile | Reloads a page that has just started an `.ics` download; under a full parallel run the reload occasionally stalls. Passes when run alone. |
+| Axe scans (TH-03, TM-07), Firefox and Safari page tests in a full parallel run | On a busy machine the axe scans can exceed the 45 s test limit on iPhone and Safari, and Firefox's software compositor can crash ("RenderCompositorSWGL failed mapping default framebuffer"). In the plan-15 run, 17 tests failed this way, and all 17 passed when re-run with two workers. |
+| PF-01 | Its main-thread budgets (style and layout milliseconds) are generous, but they are time measurements and depend on machine load. |
 | All others | Deterministic, with a fixed clock where time matters. |
 
 ---
@@ -540,8 +589,20 @@ These were confirmed by the owner. They are requirements, not oversights.
   in the config are correct.
 - **Names:**
   - Huzaifa's grandfather in the host list is **Feroz Mehmood**: «اہلیہ فیروز محمود پلاسٹک والے» / "Mrs Feroz Mehmood
-    Plastic Wale", corrected from "محمد / Muhammad" on 11 December 2026.
+    Plastic Walay" ("Walay", not "Wale", since plan 15), corrected from "محمد / Muhammad" on 11 December 2026.
   - His paternal grandfather in the family line is Dr S. M. Siddiq Chawla (late).
+  - His father is **Sheikh Muhammad Farrukh Chawla**: the hosts line reads «اہلیہ و جناب شیخ محمد فرخ چاؤلہ» / "Mr &
+    Mrs Sheikh Muhammad Farrukh Chawla" (with «شیخ» / "Sheikh" since 11 December 2026), matching the lineage line
+    «ولد شیخ محمد فرخ چاؤلہ» / "Son of Sheikh Muhammad Farrukh Chawla".
+- **Wording (plan 15):**
+  - the title is «بتقریب ولیمہ مسنونہ»;
+  - the times read «۱۰:۰۰ بجے شب», «۱۰:۳۰ بجے شب»;
+  - the venue on the card reads «بمقام گرینڈ پیلس»;
+  - the card's QR caption is «لوکیشن کے لیے اسکین کریں»;
+  - in English, **"Valima"** wherever a person reads it. The web address, file names (`walima-card.jpg`,
+    `walima-huzaifa-anabia.ics`), the calendar UID and code names keep "walima", so links and QR codes already
+    shared keep working. The calendar `SEQUENCE` was raised to 1 so calendars that hold the entry update its title.
+    SY-07 enforces both spellings.
 - **No end time.** The calendar entry gives only the start; Google and Outlook links use start = end.
 - **Local event:**
   - no "Pakistan time" labels;
@@ -568,7 +629,7 @@ These were confirmed by the owner. They are requirements, not oversights.
 | L3 | `host.html` is public (`noindex`), with no authentication. | Anyone with the address can use the link maker; no data is exposed, because lists live in each user's own browser | Acceptable for a static site; adding authentication would need a server. |
 | L4 | CSP allows `'unsafe-inline'` for scripts and styles. | Weaker defence-in-depth against injected markup | Mitigated: no HTML sinks for user data (PS-03), and no third-party origins. |
 | L5 | No real-device screen-reader pass yet. | Automated axe and keyboard tests only | `plans/real-device-checklist.md` RD items are for the owner. |
-| L6 | MO-03, LG-06 and I18-04 (WebKit) are timing-sensitive. | Rare false failures under a heavy parallel load | Re-run alone. |
+| L6 | MO-03, LG-06, PF-01, CA-15 (small Android) and I18-04 (WebKit) are timing-sensitive. | Rare false failures under a heavy parallel load | Re-run alone. |
 | L7 | `Walima Invitation Card.html` (repository root) loads Google Fonts from Google's servers. | Only affects that standalone local file; it is not deployed | By design: it must work when opened directly from disk. |
 
 ---
@@ -579,13 +640,17 @@ Each line: what to check → how → expected result.
 
 **Source of truth and consistency**
 - [ ] Pages match the config → `npm run sync:check` → "everything already up to date".
-- [ ] Nothing is typed by hand → `npm run test:unit` (SY-06, DT-01) → pass.
+- [ ] Nothing is typed by hand, and the English says "Valima" / "Walay" → `npm run test:unit` (SY-06, SY-07, DT-01)
+  → pass.
 - [ ] Facts are correct → read `event.config.json`. Date 2027-01-17T22:00+05:00, meal 22:30, the names and hosts as
   in §12, no `event.end`.
 - [ ] Facts are the same in every place → open `/`, `/card.html` and `/host.html` (make one message), and the `.ics`:
   - the English date is identical everywhere;
-  - the host list reads "Feroz Mehmood" / «فیروز محمود»;
-  - the photography note concerns the bride.
+  - the host list reads "Feroz Mehmood" / «فیروز محمود» and "Sheikh Muhammad Farrukh Chawla" / «شیخ محمد فرخ چاؤلہ»;
+  - the photography note concerns the bride;
+  - the times read «۱۰:۰۰ بجے شب» / "10:00 PM", and the English title says "Valima".
+- [ ] The card's words are evenly spaced → `node tools/check-card-spacing.mjs http://localhost:4173/card.html` (with
+  `npm run serve` running) → every `column/clear` pair has clear ink of at least 0.2 em. CD-16 passes.
 
 **Security and privacy**
 - [ ] Headers → `curl -sI https://walima-huzaifa-2027.vercel.app/` → the CSP and other headers as in §7.1.
@@ -606,7 +671,7 @@ Each line: what to check → how → expected result.
   envelope, the card and the host tool.
 
 **Process**
-- [ ] Every change has a plan → `plans/11-…`, `plans/12-…`, `plans/13-…` describe the decisions, specifications and
+- [ ] Every change has a plan → `plans/11-…` to `plans/15-…` describe the decisions, specifications and
   tests.
 - [ ] The history is traceable → `git log --oneline`; `plans/progress-log.md` records each batch with its results.
 - [ ] Generated files are committed and current → `git status` is clean after `npm run sync && npm run images`, apart
@@ -626,6 +691,8 @@ Each line: what to check → how → expected result.
 | Language switch and dark mode (phase 9) | `plans/11-language-and-theme.md` |
 | Design audit: card overlaps, alignment, capitalisation | `plans/12-design-audit.md` |
 | Date wording, scroll cue, dark default and full light mode, the clipped «خ», the bride note | `plans/13-date-scroll-cue-theme.md` |
+| Growing vines, smoother scrolling, the card buttons, the big timer, «شیخ» | `plans/14-vine-scroll-card-timer.md` |
+| Card wording («بتقریب», «بجے», «بمقام», the QR caption), even word spacing, the bismillah, the colon, "Valima" / "Walay" | `plans/15-card-wording-and-spacing.md` |
 | What changed when, with test results | `plans/progress-log.md` |
 | Real-phone checks for a person | `plans/real-device-checklist.md` |
 | Owner-facing how-to (editing, deploying) | `README.md` |

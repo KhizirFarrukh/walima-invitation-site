@@ -6,9 +6,10 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { test, expect, fontsReady, openPage, isMobile, foilShortfall } from './helpers.mjs';
+import { test, expect, fontsReady, openPage, isMobile, foilShortfall, useFontCache } from './helpers.mjs';
 import { cardFit } from '../../tools/check-card-fit.mjs';
 import { cardInk } from '../../tools/check-card-ink.mjs';
+import { wordGaps } from '../../tools/check-card-spacing.mjs';
 import { decodeBoth, rgba } from '../lib/qr-decode.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -210,12 +211,95 @@ test.describe('invitation card', () => {
     for (const g of r) for (const side of ['top', 'bottom', 'left', 'right']) expect(g[side], `name ${g.i + 1} ${side}`).toBeLessThan(1.5);
   });
 
+  test('CD-16 even word spacing: every pair of words keeps clear ink between them, none too far apart (plan 15)', async ({ browser, browserName }) => {
+    // measured on screenshots of each word alone (at twice the pixel density, for precision), independent of the
+    // page's own canvas measurement
+    test.skip(!['desktop-chrome', 'desktop-safari'].includes(test.info().project.name), 'pixel measurement, Chromium and WebKit');
+    test.setTimeout(120_000);
+    const ctx = await browser.newContext({ viewport: { width: 1100, height: 1300 }, deviceScaleFactor: 2, baseURL: test.info().project.use.baseURL });
+    const page = await ctx.newPage();
+    await useFontCache(page, browserName);
+    await openCard(page);
+    await page.waitForFunction(() => document.documentElement.dataset.spaced === '1' && getComputedStyle(document.getElementById('stage')).opacity === '1');
+    const lines = await wordGaps(page);
+    await ctx.close();
+    const all = lines.flatMap((l) => l.gaps.map((g) => ({ ...g, line: l.name })));
+    expect(all.length).toBeGreaterThan(80);
+    const say = (g) => `${g.line}: ${g.a} | ${g.b} clear ${g.clear}em, columns ${g.column}em`;
+    for (const g of all) {
+      expect(g.clear, say(g)).toBeGreaterThanOrEqual(0.18); // no two words touch («میرے پیارے», «نسیم پیٹرول» did)
+      expect(g.clear, say(g)).toBeLessThanOrEqual(0.66);
+      // the two words' columns stay apart, unless the ink is already far apart (a head leaning over the word before)
+      if (g.clear < 0.4) expect(g.column, say(g)).toBeGreaterThanOrEqual(0.03);
+    }
+    // the lines that were too loose: the two names and «پروگرام ان شاء اللہ تعالیٰ»
+    for (const g of all.filter((x) => /name$|programme title/.test(x.line) && !/hosts/.test(x.line))) expect(g.clear, say(g)).toBeLessThanOrEqual(0.42);
+    // most gaps sit close together (the middle 80 %: about 0.25–0.39 em in Chromium, 0.25–0.42 em in WebKit)
+    const sorted = all.map((g) => g.clear).sort((x, y) => x - y);
+    const q = (p) => sorted[Math.floor(p * (sorted.length - 1))];
+    expect(q(0.9) - q(0.1), `spread of the middle 80 %: ${q(0.1)}–${q(0.9)}`).toBeLessThanOrEqual(0.2);
+  });
+
+  test('CD-17 «باسمہٖ تعالیٰ» sits midway between the frame and the greeting (plan 15)', async ({ page: phonePage, browser, browserName }) => {
+    test.skip(!['desktop-chrome', 'android-chrome', 'android-small'].includes(test.info().project.name), 'pixel measurement in Chromium, desktop and phones');
+    const desktop = test.info().project.name === 'desktop-chrome';
+    // on desktop, measure at twice the pixel density (one cell of the ink grid is then 0.09u, not 0.18u)
+    const ctx = desktop ? await browser.newContext({ viewport: { width: 1100, height: 1300 }, deviceScaleFactor: 2, baseURL: test.info().project.use.baseURL }) : null;
+    const page = ctx ? await ctx.newPage() : phonePage;
+    if (ctx) await useFontCache(page, browserName);
+    await openCard(page);
+    await page.waitForFunction(() => document.documentElement.dataset.spaced === '1' && getComputedStyle(document.getElementById('stage')).opacity === '1');
+    const { debug: { inner, u, boxes } } = await cardInk(page);
+    await ctx?.close();
+    const above = (boxes.bismillah[1] - inner[1]) / u, below = (boxes.greeting[1] - boxes.bismillah[3]) / u;
+    // at phone size the marks of «تعالیٰ» land a pixel higher or lower from one screen to the next (±0.2u)
+    const allowed = desktop ? 0.3 : 0.5;
+    expect(Math.abs(above - below), `above ${above.toFixed(2)}u, below ${below.toFixed(2)}u`).toBeLessThanOrEqual(allowed);
+  });
+
+  test('CD-18 «بتقریب ولیمہ مسنونہ» stands on one baseline, «ولیمہ» the large word (plan 15)', async ({ page }) => {
+    await openCard(page);
+    await page.waitForFunction(() => document.documentElement.dataset.spaced === '1');
+    const r = await page.locator('.card .title').evaluate((t) => [...t.querySelectorAll(':scope > span')].map((s) => {
+      const i = document.createElement('i'); i.style.cssText = 'display:inline-block;inline-size:0;block-size:0';
+      s.append(i); const base = i.getBoundingClientRect().bottom; i.remove();
+      return { text: s.textContent.trim(), base, size: parseFloat(getComputedStyle(s).fontSize) };
+    }));
+    expect(r.map((x) => x.text)).toEqual(['بتقریب', 'ولیمہ', 'مسنونہ']);
+    for (const x of r) expect(Math.abs(x.base - r[1].base), x.text).toBeLessThanOrEqual(1);
+    expect(r[1].size).toBeGreaterThan(r[0].size * 1.5);
+  });
+
+  test('CD-19 the times: «۱۰:۰۰ بجے شب», digits in order, the colon smaller and lighter than the zero (plan 15)', async ({ page }) => {
+    await openCard(page);
+    await page.waitForFunction(() => document.documentElement.dataset.spaced === '1');
+    const rows = await page.locator('.card .times__time').evaluateAll((els) => els.map((el) => {
+      const colon = el.querySelector('.colon'), cs = getComputedStyle(colon), ps = getComputedStyle(el);
+      // the x position of each character of the number, left to right on the page
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), xs = [];
+      const range = document.createRange();
+      while (walk.nextNode()) {
+        const t = walk.currentNode;
+        for (let i = 0; i < t.nodeValue.length; i++) {
+          if (!/[۰-۹:]/.test(t.nodeValue[i])) continue;
+          range.setStart(t, i); range.setEnd(t, i + 1);
+          xs.push([t.nodeValue[i], range.getBoundingClientRect().left]);
+        }
+      }
+      return { text: el.textContent.replace(/\s+/g, ' ').trim(), ratio: parseFloat(cs.fontSize) / parseFloat(ps.fontSize),
+        lighter: Number(cs.fontWeight) < Number(ps.fontWeight), order: xs.sort((a, b) => a[1] - b[1]).map((x) => x[0]).join('') };
+    }));
+    expect(rows.map((r) => r.text)).toEqual(['۱۰:۰۰ بجے شب', '۱۰:۳۰ بجے شب']);
+    expect(rows.map((r) => r.order)).toEqual(['۱۰:۰۰', '۱۰:۳۰']);
+    for (const r of rows) { expect(r.ratio).toBeLessThanOrEqual(0.7); expect(r.lighter).toBe(true); }
+  });
+
   test('QR-01 the card carries one small QR code in the corner, version 3 or below, captioned', async ({ page }) => {
     await openCard(page);
     const svg = page.locator('.card .qr svg');
     await expect(svg).toHaveCount(1);
     expect(Number(await svg.getAttribute('data-qr-version'))).toBeLessThanOrEqual(3);
-    await expect(page.locator('.card .qr__cap')).toHaveText('مقام کا نقشہ');
+    await expect(page.locator('.card .qr__cap')).toHaveText('لوکیشن کے لیے اسکین کریں');
     const card = await page.locator('.card').boundingBox();
     const qr = await svg.boundingBox();
     expect(qr.width / card.width).toBeLessThan(0.12);

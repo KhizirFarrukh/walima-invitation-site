@@ -137,3 +137,33 @@
 - **One source for every text.** The root card template, the envelope, the footer, the page titles and the two closing notes were typed separately; they now all come from `event.config.json` through bindings (notes: `display.*.notePunctuality`, `display.*.notePhotos`; names: `d.shortNames`, `d.pageTitle`, `d.cardTitle`). New test **SY-06** fails if any name, line, host, date, time, venue or note from the config is typed loose into a page.
 - **AUDIT-GUIDE.md** at the repository root: a detailed guide for a code and project auditor.
 - Releases: one push per finished batch (the owner's request).
+
+## 2026-12-11 — Growing vines, smoother scrolling, the card buttons, the big timer, «شیخ» ([14](14-vine-scroll-card-timer.md))
+- **Vines grow.** The letter's two gold vines draw themselves when they come into view: the stem from the root, the branches as the stem passes them, each leaf unfurling from its base, the buds last. Once, about 2.6 s, then exactly the original drawing. Whole without JS, with reduced motion and in print. VN-01…03.
+- **Smoother scrolling,** measured first (Chromium traces, throttled phone and real GPU):
+  - the dock no longer restyles the whole page each time it appears or hides (a class instead of a custom property on `<html>`), and no longer blurs what is behind it;
+  - reveals start earlier, move less (10 px) and finish sooner (450 ms); passed sections are shown at once;
+  - the hero's gold sweep has its own layer while it runs.
+  - Same scroll on a 4× slowed phone: style work 181 ms → about 60 ms, main-thread time −35 %. PF-01, PF-02.
+- **Card section:** only the preview and two buttons: a small printer "PDF" button (opens the full card to view, print or save as PDF) and a big gold "Save card image". English: print left; Urdu mirrored. CP-01.
+- **Big timer:** tapping the countdown opens a full-screen timer with seconds over the blurred page; a tap anywhere closes it. Keyboard and screen-reader friendly, Urdu digits in Urdu. TM-01…07.
+- **«شیخ» / "Sheikh":** "Mr & Mrs Sheikh Muhammad Farrukh Chawla" / «اہلیہ و جناب شیخ محمد فرخ چاؤلہ» in the hosts list (site, card, pictures, root template).
+- **Payload budget** raised from 130 KB to 145 KB raw, with a new 42 KB gzip limit (about 40 KB now). The new features are kept readable instead of minified.
+
+## 2026-12-11 — Card wording, even word spacing, "Valima" ([15](15-card-wording-and-spacing.md))
+- **Wording:** «بتقریب ولیمہ مسنونہ» (site and card), on one baseline on the card; «۱۰:۰۰ بجے شب», «۱۰:۳۰ بجے شب»
+  (config: card, site, host messages); «بمقام» before «گرینڈ پیلس»; QR caption «لوکیشن کے لیے اسکین کریں».
+- **English:** "Valima" wherever a person reads it (page titles, calendar entry, link preview, host tool); "Walay" for
+  "Wale". Web address, file names and code names keep "walima" so shared links and QR codes still work. The calendar
+  `SEQUENCE` is 1, so calendars that hold the entry update its title.
+- **Even word spacing on the card,** measured on the ink. Each pair of words gets clear ink, an even mean gap and
+  apart columns. «میرے پیارے» and «نسیم پیٹرول» no longer touch. The names and «پروگرام ان شاء اللہ تعالیٰ» are
+  tighter. Gaps went from −0.09–0.81 em to 0.23–0.60 em, most within 0.25–0.42 em. Tool:
+  `tools/check-card-spacing.mjs`; test CD-16.
+- **The bismillah** sits midway between the frame and the greeting (CD-17).
+- **The colon in the times** is smaller and lighter than the Urdu zero «۰», on the card and the site (CD-19).
+- Tests and tools: CD-16…19, SY-07. The QR decoder no longer needs the network, and neither does the link-preview
+  image.- **Results:** unit 51/51; `validate` clean; `sync:check` up to date. Full browser matrix: 730 passed, then the 17
+  that failed under load (axe timeouts, Firefox compositor crashes, Safari font loading, LG-06 and PF-01 timing)
+  passed when re-run with two workers. VR-01 (the card baseline) was re-recorded for the deliberate changes.
+

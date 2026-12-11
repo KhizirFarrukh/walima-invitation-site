@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-bind="d.pageTitle">Walima Invitation · Huzaifa &amp; Anabia</title>
-<meta name="description" content="Walima Invitation: Huzaifa Farrukh &amp; Anabia Salman, 17 January, 2027 (Sunday), Grand Palace, Shahrah-e-Faisal, Karachi." data-bind-content="d.metaDescription">
+<title data-bind="d.pageTitle">Valima Invitation · Huzaifa &amp; Anabia</title>
+<meta name="description" content="Valima Invitation: Huzaifa Farrukh &amp; Anabia Salman, 17 January, 2027 (Sunday), Grand Palace, Shahrah-e-Faisal, Karachi." data-bind-content="d.metaDescription">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0E3B2E">
@@ -12,13 +12,13 @@
 <meta name="google" content="notranslate">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Walima Invitation · دعوتِ ولیمہ">
+<meta property="og:title" content="Valima Invitation · دعوتِ ولیمہ">
 <meta property="og:description" content="Huzaifa &amp; Anabia · 17 January, 2027 (Sunday) · Grand Palace, Karachi" data-bind-content="d.ogDescription">
 <meta property="og:url" content="https://walima-huzaifa-2027.vercel.app/" data-bind-content="d.pageUrl">
 <meta property="og:image" content="https://walima-huzaifa-2027.vercel.app/assets/og-image.jpg" data-bind-content="d.ogImage">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Walima invitation card in ivory, gold and emerald">
+<meta property="og:image:alt" content="The Valima invitation card in ivory, gold and emerald">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="ur_PK">
 <meta name="twitter:card" content="summary_large_image">
@@ -120,7 +120,7 @@
     --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-opacity='.16'%3E%3Cpath d='M32 10l6.4 15.6L54 32l-15.6 6.4L32 54l-6.4-15.6L10 32l15.6-6.4z'/%3E%3Crect x='21' y='21' width='22' height='22' transform='rotate(45 32 32)'/%3E%3Cpath d='M0 0l10 10M64 0L54 10M0 64l10-10M64 64L54 54'/%3E%3C/g%3E%3C/svg%3E");
     /* tokens:end */
   }
-  :root { --dock-h: 0px; } /* set by the dock script */
+  :root { --dock-space: 0px; } /* the dock's height, measured once by the dock script; .dock-on on <html> while it shows */
   /* colour roles. Light is the base (and what prints); dark is the default on screen (set by the boot script).
      --band-*: the top bar, hero, envelope backdrop, card band and footer: emerald in dark, ivory and sand in light */
   :root {
@@ -138,7 +138,7 @@
     --surface: var(--ivory); --surface-2: var(--parchment); --raised: var(--ivory); --raised-2: #fff;
     --text: var(--ink-900); --text-2: var(--ink-700); --text-3: var(--ink-500);
     --heading: var(--emerald-900); --accent-text: var(--gold-text); --link: var(--emerald-800); --link-2: var(--emerald-700);
-    --border: var(--line); --note-bg: rgb(255 253 248 / .7); --dock-bg: rgb(255 253 248 / .92);
+    --border: var(--line); --note-bg: rgb(255 253 248 / .7); --dock-bg: rgb(255 253 248 / .97);
     --btn-primary: var(--emerald-800); --btn-primary-fg: var(--ivory); --btn-primary-hover: var(--emerald-700);
   }
   @media screen { :root[data-theme="dark"] {
@@ -156,7 +156,7 @@
     --surface: #0D3329; --surface-2: #0A2A21; --raised: #11392E; --raised-2: #154536;
     --text: #F6F0E4; --text-2: #DCD2B8; --text-3: #BFB394;
     --heading: var(--gold-200); --accent-text: var(--gold-300); --link: var(--gold-200); --link-2: var(--gold-200);
-    --border: rgb(228 199 127 / .24); --note-bg: rgb(255 253 248 / .04); --dock-bg: rgb(10 42 33 / .92);
+    --border: rgb(228 199 127 / .24); --note-bg: rgb(255 253 248 / .04); --dock-bg: rgb(10 42 33 / .97);
     --btn-primary: var(--gold-500); --btn-primary-fg: var(--ink-900); --btn-primary-hover: var(--gold-300);
     --shadow-1: 0 1px 2px rgb(0 0 0 / .25), 0 2px 8px rgb(0 0 0 / .2);
     --shadow-2: 0 2px 6px rgb(0 0 0 / .3), 0 12px 32px rgb(0 0 0 / .35);
@@ -164,7 +164,8 @@
 }
 
 @layer base {
-  html { font-synthesis: none; background: var(--page-edge); scroll-behavior: smooth; scroll-padding-block-end: calc(var(--dock-h) + 1rem); }
+  html { font-synthesis: none; background: var(--page-edge); scroll-behavior: smooth; scroll-padding-block-end: 1rem; }
+  html.dock-on { scroll-padding-block-end: calc(var(--dock-space) + 1rem); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     min-height: 100svh; background: var(--surface); color: var(--text);
@@ -174,7 +175,7 @@
   }
   /* no one-word last lines: short centred texts balance, running text avoids orphans */
   p, li, .tile__note, .note, .person__lineage > *, .qr-caption { text-wrap: pretty; }
-  h1, h2, h3, .section-title, .letter__text, .hero__venue, .countdown__note, .card-promo__text p, .tile__note, .note, .option__sub { text-wrap: balance; }
+  h1, h2, h3, .section-title, .letter__text, .hero__venue, .countdown__note, .tile__note, .note, .option__sub { text-wrap: balance; }
   :lang(ur) { font-family: var(--font-ur); line-height: 2.05; }
   :lang(ur) :is(h1, h2, h3) { font-family: var(--font-ur-display); font-weight: 400; }
   :lang(en) :is(h1, h2, h3) { font-family: var(--font-en-display); font-weight: 600; letter-spacing: .01em; }
@@ -249,11 +250,12 @@
 
   /* toast */
   .toast {
-    position: fixed; inset-inline: 0; inset-block-end: calc(var(--dock-h) + 1rem + env(safe-area-inset-bottom)); margin-inline: auto; inline-size: max-content; max-inline-size: calc(100% - 2rem);
+    position: fixed; inset-inline: 0; inset-block-end: calc(1rem + env(safe-area-inset-bottom)); margin-inline: auto; inline-size: max-content; max-inline-size: calc(100% - 2rem);
     background: var(--ink-900); color: var(--ivory); padding: .7rem 1.2rem; border-radius: var(--radius-pill); box-shadow: var(--shadow-2); z-index: 60; font-size: .95rem;
     opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
   }
   .toast.is-on { opacity: 1; transform: none; }
+  html.dock-on .toast { inset-block-end: calc(var(--dock-space) + 1rem + env(safe-area-inset-bottom)); }
 
   /* bottom sheet dialog */
   .sheet { inline-size: min(100%, 30rem); max-block-size: min(88svh, 40rem); margin: auto auto 0; border-radius: var(--radius-l) var(--radius-l) 0 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow-3); padding: 0; overflow: auto; }
@@ -359,6 +361,13 @@
   .hero__countdown { margin-block-start: 1.6rem; }
   .countdown__label { margin-block-end: .6rem; color: var(--band-soft); font-size: .95rem; }
   .countdown__note { color: var(--band-soft); font-size: 1rem; max-inline-size: 22rem; margin-inline: auto; }
+  .countdown__open { display: grid; inline-size: fit-content; justify-items: center; padding: .35rem .5rem .5rem; margin: -.35rem auto -.5rem; /* a bigger target, same layout */ border: 0; border-radius: var(--radius-l); background: none; color: inherit; font: inherit; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: transform var(--dur-2) var(--ease-out); }
+  .countdown__open .countdown__label, .countdown__open .chips { display: flex; }
+  .countdown__open .countdown__label { display: block; }
+  .countdown__open .chip { transition: border-color var(--dur-2), background-color var(--dur-2); }
+  @media (hover: hover) { .countdown__open:hover { transform: translateY(-2px); } .countdown__open:hover .chip { border-color: var(--band-frame); background: var(--band-fill-hover); } }
+  .countdown__open:active { transform: scale(.98); }
   .hero__greeting { margin-block-end: 1.1rem; color: var(--band-text); font-size: 1.05rem; }
   .hero__greeting strong { color: var(--band-strong); font-weight: 600; }
   .hero__cta { margin-block-start: 1.75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
@@ -391,6 +400,11 @@
   .letter__vine--b { inset-block-end: -.5rem; inset-inline-start: -1.5rem; transform: rotate(180deg); }
   [dir="ltr"] .letter__vine--a { transform: scaleX(-1); }
   [dir="ltr"] .letter__vine--b { transform: rotate(180deg) scaleX(-1); }
+  .letter__vine .v-stem { stroke-dasharray: var(--len) var(--len); }
+  .letter__vine .v-leaf { transform-box: view-box; }
+  .vine-wait .v-stem { stroke-dashoffset: var(--len); }
+  .vine-wait .v-leaf { opacity: 0; }
+  @media print { .vine-wait .v-stem { stroke-dashoffset: 0; } .vine-wait .v-leaf { opacity: 1; } }
   .letter__body { position: relative; text-align: center; }
   .salutation { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; color: var(--text-2); font-size: 1.02rem; }
   .salutation__name { font-weight: 700; color: var(--text); }
@@ -433,6 +447,8 @@
   .timeline__label { color: var(--text-2); }
   .timeline__line { flex: 1; border-block-end: 1.5px dotted var(--gold-300); }
   .timeline__time { font-weight: 700; color: var(--text); font-size: 1.05rem; }
+  /* the Urdu zero «۰» is a dot: a smaller, lighter colon keeps «۱۰:۰۰» readable (inline, inside the digits' run) */
+  .colon { font-size: .62em; font-weight: 400; position: relative; inset-block-start: -.2em; margin-inline: .1em; }
   .details__venue { margin-block-start: 1.1rem; padding-block-start: 1.1rem; border-block-start: 1px solid var(--border); }
   .details__venue-name { font-size: 1.6rem; color: var(--text); line-height: 1.6; }
   :lang(ur) .details__venue-name { font-family: var(--font-ur-display); font-size: 1.7rem; line-height: 1.9; }
@@ -471,27 +487,55 @@
   .card-promo::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); background-size: 64px; opacity: .6; z-index: -1; }
   .card-promo .section-title { color: var(--band-strong); }
   .card-promo .eyebrow { color: var(--band-accent); }
-  .card-promo__grid { display: grid; gap: 2.25rem; align-items: center; }
-  @media (min-width: 768px) { .card-promo__grid { grid-template-columns: 1fr 1.1fr; } }
+  .card-promo__grid { display: grid; gap: 2.5rem; justify-items: center; }
   .mini-card { position: relative; display: block; inline-size: min(100%, 22rem); aspect-ratio: 1; margin-inline: auto; background: var(--ivory); box-shadow: var(--shadow-3); transform: rotate(-3deg); transition: transform var(--dur-4) var(--ease-out); }
   .mini-card:hover { transform: rotate(-1deg) translateY(-4px); }
   .mini-card img { inline-size: 100%; block-size: 100%; object-fit: cover; }
-  .card-promo__text { display: grid; gap: 1rem; text-align: center; }
-  @media (min-width: 768px) { .card-promo__text { text-align: start; } }
-  .card-promo__text p { color: var(--band-text); }
-  .card-promo__actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
-  @media (min-width: 768px) { .card-promo__actions { justify-content: flex-start; } }
+  .card-promo__actions { display: flex; align-items: stretch; justify-content: center; gap: .75rem; }
+  .btn--print { flex-direction: column; gap: .1rem; inline-size: 4rem; min-block-size: 3.6rem; padding: .35rem; border-radius: var(--radius-l); }
+  .btn--print .icon { inline-size: 1.6rem; block-size: 1.6rem; translate: none !important; }
+  .btn--print__cap { font: 700 .66rem/1 var(--font-ui); letter-spacing: .14em; margin-inline-start: .14em; }
+  .btn--save { min-block-size: 3.6rem; padding-inline: 1.75em; font-size: 1.08rem; }
+  :lang(ur) .btn--save { font-size: 1.05rem; }
 
   /* ---------- footer ---------- */
-  .footer { background: var(--band-foot); color: var(--band-soft); text-align: center; padding: 3rem 1.25rem calc(3rem + var(--dock-h) + env(safe-area-inset-bottom)); }
+  .footer { background: var(--band-foot); color: var(--band-soft); text-align: center; padding: 3rem 1.25rem calc(3rem + env(safe-area-inset-bottom)); } /* the dock hides while the footer shows */
   .footer__names { font-family: var(--font-ur-display); font-size: 1.5rem; color: var(--band-title); line-height: 2; }
   :lang(en) .footer__names { font-family: var(--font-en-display); font-size: 1.7rem; line-height: 1.4; }
   .footer__date { font-size: .95rem; opacity: var(--band-dim); }
   .footer__switches { margin-block-start: 1.25rem; display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
   .footer__actions { margin-block-start: 1rem; display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
 
+  /* ---------- big timer ---------- */
+  html.timer-open { overflow: hidden; scrollbar-gutter: stable; }
+  .timer { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; max-block-size: none; margin: 0; padding: 1.5rem 1rem;
+    border: 0; background: transparent; color: var(--band-text); cursor: pointer; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+  .timer[open] { display: grid; place-items: center; }
+  :root[data-theme="dark"] .timer::backdrop { background: rgb(10 42 33 / .62); }
+  .timer::backdrop { background: rgb(240 231 212 / .62); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); }
+  .timer__inner { display: grid; justify-items: center; gap: 1rem; text-align: center; inline-size: min(100%, 44rem); padding: clamp(1.75rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+    border-radius: var(--radius-l); background: radial-gradient(closest-side, rgb(var(--cue-scrim) / .92), rgb(var(--cue-scrim) / .78) 70%, rgb(var(--cue-scrim) / 0)); }
+  .timer__star { inline-size: 1.6rem; block-size: 1.6rem; color: var(--band-frame); }
+  .timer__label { color: var(--band-title); font-size: 1.1rem; letter-spacing: .02em; }
+  :lang(ur) .timer__label { font-family: var(--font-ur-display); font-size: 1.5rem; line-height: 2; }
+  .timer__grid { display: flex; justify-content: center; gap: clamp(.4rem, 2.5vw, 1.5rem); }
+  .timer__unit { display: grid; justify-items: center; min-inline-size: clamp(4.1rem, 19vw, 8.5rem); padding: .6rem .3rem .5rem; border-radius: var(--radius-m);
+    border: 1px solid var(--band-line); background: var(--band-fill); }
+  .timer__n { display: block; font-family: var(--font-en-display); font-weight: 600; font-size: clamp(2.4rem, 11vw, 5.25rem); line-height: 1.15; color: var(--band-strong); font-variant-numeric: lining-nums tabular-nums; margin-block-end: .3rem; }
+  :lang(ur) .timer__n { font-family: var(--font-ur); font-size: clamp(2rem, 9.5vw, 4.4rem); line-height: 1.6; margin: 0; }
+  .timer__l { display: block; color: var(--band-soft); font-size: clamp(.68rem, 2.5vw, .9rem); letter-spacing: .07em; text-transform: uppercase; }
+  :lang(ur) .timer__l { font-size: clamp(.85rem, 3vw, 1rem); letter-spacing: 0; text-transform: none; line-height: 1.7; }
+  .timer__date { color: var(--band-strong); font-weight: 600; font-size: 1.05rem; }
+  .timer__close { margin-block-start: .5rem; padding: .55rem 1rem; min-block-size: 2.75rem; border: 1px solid var(--band-line-2); border-radius: var(--radius-pill); background: none;
+    color: var(--band-soft); font: inherit; font-size: .9rem; cursor: pointer; }
+  :lang(ur) .timer__close { font-size: .95rem; padding-block: .3rem .6rem; }
+  .timer[open] .timer__inner { animation: timer-in 320ms var(--ease-out) both; }
+  .timer[open]::backdrop { animation: timer-fade 320ms var(--ease-out) both; }
+  @keyframes timer-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+  @keyframes timer-fade { from { opacity: 0; } }
+
   /* ---------- dock (phones) ---------- */
-  .dock { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 35; display: none; padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom)); background: var(--dock-bg); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-block-start: 1px solid var(--border); box-shadow: 0 -6px 24px rgb(31 26 18 / .08); transform: translateY(110%); transition: transform var(--dur-3) var(--ease-out); }
+  .dock { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 35; display: none; padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom)); background: var(--dock-bg); border-block-start: 1px solid var(--border); box-shadow: 0 -6px 24px rgb(31 26 18 / .08); transform: translateY(110%); transition: transform var(--dur-3) var(--ease-out); }
   .dock.is-on { transform: none; }
   .dock__row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; max-inline-size: 30rem; margin-inline: auto; }
   .dock__btn { display: grid; justify-items: center; gap: .1rem; padding: .35rem .25rem; border-radius: var(--radius-m); background: none; border: 0; color: var(--link); text-decoration: none; font-size: .78rem; font-weight: 600; min-block-size: 3rem; }
@@ -567,7 +611,7 @@
 }
 
 @layer motion {
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity var(--dur-4) var(--ease-out), transform var(--dur-4) var(--ease-out); transition-delay: var(--delay, 0ms); }
+  .js .reveal { opacity: 0; transform: translateY(10px); transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out); transition-delay: var(--delay, 0ms); }
   .js .reveal.is-in { opacity: 1; transform: none; }
   .js .hero-item { opacity: 0; }
   .js.hero-ready .hero-item { opacity: 1; }
@@ -583,7 +627,8 @@
   .is-pulse { animation: pulse-once .9s var(--ease-out) 2; }
   @media (prefers-reduced-motion: reduce) {
     .js .reveal { transform: none; transition: opacity var(--dur-2) linear; }
-    .seal.is-idle .seal__glow, .scroll-cue.is-on .scroll-cue__bead, .scroll-cue.is-on .scroll-cue__chev, .is-pulse { animation: none; }
+    .seal.is-idle .seal__glow, .scroll-cue.is-on .scroll-cue__bead, .scroll-cue.is-on .scroll-cue__chev, .is-pulse, .timer[open] .timer__inner, .timer[open]::backdrop { animation: none; }
+    .countdown__open, .countdown__open:hover, .countdown__open:active { transform: none; transition: none; }
     .scroll-cue__inner, .scroll-cue.is-on .scroll-cue__inner { translate: none; transition: none; }
     .mini-card, .mini-card:hover { transition: none; }
   }
@@ -627,6 +672,7 @@
     <symbol id="i-card" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 8h7M8.5 11.5h7M10 15h4"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M15.5 3.6a8.6 8.6 0 1 0 4.9 13.9A7 7 0 0 1 15.5 3.6z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3.5h7.5L17 6v2M14.5 3.5V6H17"/><path d="M7 16.5H5.5a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2H17"/><path d="M7 13h10v7.5H7zM9.5 15.75h5M9.5 18h3"/><circle cx="17.3" cy="10.8" r=".4"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
@@ -679,7 +725,7 @@
       <div class="envelope__back"></div>
       <div class="envelope__letter" id="env-letter" aria-hidden="true">
         <div>
-          <div class="envelope__letter-t">تقریبِ ولیمہ مسنونہ</div>
+          <div class="envelope__letter-t">بتقریب ولیمہ مسنونہ</div>
           <div class="envelope__letter-n"><span data-bind="couple.groom.short.ur">حذیفہ</span> <span class="amp">و</span> <span data-bind="couple.bride.short.ur">انابیہ</span></div>
         </div>
       </div>
@@ -698,7 +744,7 @@
       </div>
       <div class="envelope__address" id="env-address">
         <div class="envelope__to envelope__to--generic" data-guest-blank>
-          <span data-lang="ur">دعوتِ ولیمہ</span><span data-lang="en">Walima Invitation</span>
+          <span data-lang="ur">دعوتِ ولیمہ</span><span data-lang="en">Valima Invitation</span>
           <span class="envelope__to-name js-env-names"><span data-lang="ur" data-bind="d.shortNames.ur">حذیفہ و انابیہ</span><span data-lang="en" data-bind="d.shortNames.en">Huzaifa &amp; Anabia</span></span>
         </div>
         <div class="envelope__to" data-guest-only hidden>
@@ -774,7 +820,7 @@
         <span data-lang="ur"><span class="js-salute-ur">محترم / محترمہ</span> <strong class="js-guest-name"></strong>، السلام علیکم</span>
         <span data-lang="en">Dear <strong class="js-guest-name"></strong>, Assalam Alaikum</span>
       </p>
-      <div class="hero__label hero-item"><span data-lang="ur">تقریبِ ولیمہ مسنونہ</span><span data-lang="en">Walima Reception</span></div>
+      <div class="hero__label hero-item"><span data-lang="ur">بتقریب ولیمہ مسنونہ</span><span data-lang="en">Valima Reception</span></div>
       <h1 class="hero__names hero-item" id="hero-names">
         <span data-lang="ur"><span class="hero__name" data-bind="couple.groom.ur.name">حذیفہ فرخ</span><span class="hero__amp">ہمراہ</span><span class="hero__name" data-bind="couple.bride.ur.name">انابیہ سلمان</span></span>
         <span data-lang="en"><span class="hero__name" data-bind="couple.groom.en.name">Huzaifa Farrukh</span><span class="hero__amp">&amp;</span><span class="hero__name" data-bind="couple.bride.en.name">Anabia Salman</span></span>
@@ -784,12 +830,15 @@
         <p class="hero__venue"><span data-lang="ur"><span data-bind="venue.ur.name">گرینڈ پیلس</span>، <span data-bind="venue.ur.address">شاہراہِ فیصل، کراچی</span></span><span data-lang="en"><span data-bind="venue.en.name">Grand Palace</span>, <span data-bind="venue.en.address">Shahrah-e-Faisal, Karachi</span></span></p>
       </div>
       <div class="hero__countdown hero-item" id="countdown" aria-live="polite">
-        <p class="countdown__label" id="cd-label" hidden></p>
-        <div class="chips" id="cd-chips" hidden>
-          <div class="chip"><span class="chip__n num" id="cd-d">۰</span><span class="chip__l" id="cd-dl">دن</span></div>
-          <div class="chip"><span class="chip__n num" id="cd-h">۰</span><span class="chip__l" id="cd-hl">گھنٹے</span></div>
-          <div class="chip"><span class="chip__n num" id="cd-m">۰</span><span class="chip__l" id="cd-ml">منٹ</span></div>
-        </div>
+        <button type="button" class="countdown__open" id="cd-open" aria-haspopup="dialog" aria-controls="timer" hidden>
+          <span class="countdown__label" id="cd-label" hidden></span>
+          <span class="chips" id="cd-chips" hidden>
+            <span class="chip"><span class="chip__n num" id="cd-d">۰</span><span class="chip__l" id="cd-dl">دن</span></span>
+            <span class="chip"><span class="chip__n num" id="cd-h">۰</span><span class="chip__l" id="cd-hl">گھنٹے</span></span>
+            <span class="chip"><span class="chip__n num" id="cd-m">۰</span><span class="chip__l" id="cd-ml">منٹ</span></span>
+          </span>
+          <span class="sr-only"><span data-lang="ur">بڑا ٹائمر کھولیں</span><span data-lang="en">Open the large timer</span></span>
+        </button>
         <p class="countdown__note" id="cd-note" hidden></p>
       </div>
       <div class="hero__cta hero-item">
@@ -817,7 +866,7 @@
         <span data-lang="ur">السلام علیکم</span>
         <span data-lang="en">Respected <span class="salutation__name js-guest-name" data-guest-only hidden></span><span class="salutation__blank" data-guest-blank aria-hidden="true"></span>, Assalam Alaikum</span>
       </p>
-      <h2 class="letter__title reveal" id="letter-title"><span data-lang="ur">تقریبِ ولیمہ مسنونہ</span><span data-lang="en">The Walima Reception</span></h2>
+      <h2 class="letter__title reveal" id="letter-title"><span data-lang="ur">بتقریب ولیمہ مسنونہ</span><span data-lang="en">The Valima Reception</span></h2>
       <p class="letter__lead reveal"><span data-lang="ur">الحمدللہ! میرے پیارے پوتے</span><span data-lang="en">Alhamdulillah! My dear grandson</span></p>
 
       <div class="person reveal">
@@ -831,7 +880,7 @@
       <div class="person reveal">
         <p class="person__name"><span data-lang="ur"><span class="person__hon" data-bind="couple.bride.ur.honorific">عزیزی</span> <span data-bind="couple.bride.ur.name">انابیہ سلمان</span></span><span data-lang="en" data-bind="couple.bride.en.name">Anabia Salman</span></p>
         <p class="person__lineage" data-lang="ur"><span data-bind="couple.bride.ur.lineage.0">بنت جناب سلمان نسیم پیٹرول والے</span><span data-bind="couple.bride.ur.lineage.1">خلف محمد نسیم پیٹرول والے</span></p>
-        <p class="person__lineage" data-lang="en"><span data-bind="couple.bride.en.lineage.0">Daughter of Mr Salman Naseem Petrol Wale</span><span data-bind="couple.bride.en.lineage.1">Granddaughter of Muhammad Naseem Petrol Wale</span></p>
+        <p class="person__lineage" data-lang="en"><span data-bind="couple.bride.en.lineage.0">Daughter of Mr Salman Naseem Petrol Walay</span><span data-bind="couple.bride.en.lineage.1">Granddaughter of Muhammad Naseem Petrol Walay</span></p>
       </div>
 
       <div class="divider reveal" aria-hidden="true"><svg><use href="#star8"/></svg></div>
@@ -849,8 +898,8 @@
           <h3 class="hosts__title"><span data-lang="ur" data-bind="hosts.hoping.ur.title">متمنی شرکت</span><span data-lang="en" data-bind="hosts.hoping.en.title">Hoping for your presence</span></h3>
           <ul>
             <li><span data-lang="ur" data-bind="hosts.hoping.ur.names.0">اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ</span><span data-lang="en" data-bind="hosts.hoping.en.names.0">Mrs Dr S. M. Siddiq Chawla</span></li>
-            <li><span data-lang="ur" data-bind="hosts.hoping.ur.names.1">اہلیہ فیروز محمود پلاسٹک والے</span><span data-lang="en" data-bind="hosts.hoping.en.names.1">Mrs Feroz Mehmood Plastic Wale</span></li>
-            <li><span data-lang="ur" data-bind="hosts.hoping.ur.names.2">اہلیہ و جناب محمد فرخ چاؤلہ</span><span data-lang="en" data-bind="hosts.hoping.en.names.2">Mr &amp; Mrs Muhammad Farrukh Chawla</span></li>
+            <li><span data-lang="ur" data-bind="hosts.hoping.ur.names.1">اہلیہ فیروز محمود پلاسٹک والے</span><span data-lang="en" data-bind="hosts.hoping.en.names.1">Mrs Feroz Mehmood Plastic Walay</span></li>
+            <li><span data-lang="ur" data-bind="hosts.hoping.ur.names.2">اہلیہ و جناب شیخ محمد فرخ چاؤلہ</span><span data-lang="en" data-bind="hosts.hoping.en.names.2">Mr &amp; Mrs Sheikh Muhammad Farrukh Chawla</span></li>
           </ul>
         </div>
       </div>
@@ -877,8 +926,8 @@
         <p class="details__audience"><span data-lang="ur" data-bind="display.ur.audience">برائے احباب و خواتین</span><span data-lang="en" data-bind="display.en.audience">For gentlemen and ladies</span></p>
         <p class="details__date"><span data-lang="ur" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</span><span data-lang="en" data-bind="display.en.dateLine">17 January, 2027 (Sunday)</span></p>
         <ol class="timeline">
-          <li><span class="timeline__dot"></span><span class="timeline__label"><span data-lang="ur" data-bind="display.ur.startLabel">اجتماع</span><span data-lang="en" data-bind="display.en.startLabel">Gathering</span></span><span class="timeline__line"></span><span class="timeline__time num"><span data-lang="ur" data-bind="display.ur.startTime">۱۰:۰۰ شب</span><span data-lang="en" data-bind="display.en.startTime">10:00 PM</span></span></li>
-          <li><span class="timeline__dot"></span><span class="timeline__label"><span data-lang="ur" data-bind="display.ur.mealLabel">عشائیہ</span><span data-lang="en" data-bind="display.en.mealLabel">Dinner</span></span><span class="timeline__line"></span><span class="timeline__time num"><span data-lang="ur" data-bind="display.ur.mealTime">۱۰:۳۰ شب</span><span data-lang="en" data-bind="display.en.mealTime">10:30 PM</span></span></li>
+          <li><span class="timeline__dot"></span><span class="timeline__label"><span data-lang="ur" data-bind="display.ur.startLabel">اجتماع</span><span data-lang="en" data-bind="display.en.startLabel">Gathering</span></span><span class="timeline__line"></span><span class="timeline__time num"><span data-lang="ur" data-bind="display.ur.startTime">۱۰:۰۰ بجے شب</span><span data-lang="en" data-bind="display.en.startTime">10:00 PM</span></span></li>
+          <li><span class="timeline__dot"></span><span class="timeline__label"><span data-lang="ur" data-bind="display.ur.mealLabel">عشائیہ</span><span data-lang="en" data-bind="display.en.mealLabel">Dinner</span></span><span class="timeline__line"></span><span class="timeline__time num"><span data-lang="ur" data-bind="display.ur.mealTime">۱۰:۳۰ بجے شب</span><span data-lang="en" data-bind="display.en.mealTime">10:30 PM</span></span></li>
         </ol>
         <div class="details__venue">
           <p class="details__venue-name"><span data-lang="ur" data-bind="venue.ur.name">گرینڈ پیلس</span><span data-lang="en" data-bind="venue.en.name">Grand Palace</span></p>
@@ -925,14 +974,10 @@
       <a class="mini-card reveal js-card-link" href="card.html" tabindex="-1" aria-hidden="true">
         <img src="assets/card-preview.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
       </a>
-      <div class="card-promo__text reveal" style="--delay: 80ms">
-        <span class="eyebrow"><span data-lang="ur">دعوتی کارڈ</span><span data-lang="en">Invitation card</span></span>
-        <h2 class="section-title" id="card-title"><span data-lang="ur">دعوت نامہ پرنٹ کریں</span><span data-lang="en">The printable card</span></h2>
-        <p><span data-lang="ur">مکمل دعوتی کارڈ دیکھیں، محفوظ کریں یا پرنٹ کریں۔ <span data-bind="d.cardQr.promoUr">کارڈ کے کونے میں مقام کا کیو آر کوڈ بھی ہے۔</span></span><span data-lang="en">View, save or print the full invitation card. <span data-bind="d.cardQr.promoEn">A small QR code in its corner opens the venue on Google Maps.</span></span></p>
-        <div class="card-promo__actions">
-          <a class="btn btn--gold js-card-link" href="card.html"><svg class="icon"><use href="#i-card"/></svg><span data-lang="ur">کارڈ دیکھیں اور پرنٹ کریں</span><span data-lang="en">View &amp; print the card</span></a>
-          <a class="btn btn--ghost btn--on-dark" href="assets/walima-card.jpg" download="walima-card-huzaifa-anabia.jpg"><svg class="icon"><use href="#i-download"/></svg><span data-lang="ur">کارڈ کی تصویر محفوظ کریں</span><span data-lang="en">Save card image</span></a>
-        </div>
+      <h2 class="sr-only" id="card-title"><span data-lang="ur">دعوتی کارڈ</span><span data-lang="en">Invitation card</span></h2>
+      <div class="card-promo__actions reveal" style="--delay: 60ms">
+        <a class="btn btn--ghost btn--on-dark btn--print js-card-link" href="card.html" title="View or print the full card"><svg class="icon"><use href="#i-print"/></svg><span class="btn--print__cap" aria-hidden="true">PDF</span><span class="sr-only"><span data-lang="ur">مکمل کارڈ دیکھیں یا پرنٹ کریں</span><span data-lang="en">View or print the full card</span></span></a>
+        <a class="btn btn--gold btn--save" href="assets/walima-card.jpg" download="walima-card-huzaifa-anabia.jpg"><svg class="icon"><use href="#i-download"/></svg><span data-lang="ur">کارڈ کی تصویر محفوظ کریں</span><span data-lang="en">Save card image</span></a>
       </div>
     </div>
   </section>
@@ -958,6 +1003,22 @@
   </div>
 </nav>
 
+<!-- ============ Big timer ============ -->
+<dialog class="timer" id="timer" aria-labelledby="timer-title">
+  <div class="timer__inner">
+    <svg class="icon icon--gold timer__star" aria-hidden="true"><use href="#star8"/></svg>
+    <p class="timer__label" id="timer-title"><span data-lang="ur">تقریب میں باقی وقت</span><span data-lang="en">Time until the Valima</span></p>
+    <div class="timer__grid" id="timer-grid">
+      <div class="timer__unit" id="tm-du"><span class="timer__n num" id="tm-d">۰</span><span class="timer__l" id="tm-dl">دن</span></div>
+      <div class="timer__unit"><span class="timer__n num" id="tm-h">۰</span><span class="timer__l" id="tm-hl">گھنٹے</span></div>
+      <div class="timer__unit"><span class="timer__n num" id="tm-m">۰</span><span class="timer__l" id="tm-ml">منٹ</span></div>
+      <div class="timer__unit"><span class="timer__n num" id="tm-s">۰</span><span class="timer__l" id="tm-sl">سیکنڈ</span></div>
+    </div>
+    <p class="timer__date"><span data-lang="ur" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</span><span data-lang="en" data-bind="display.en.dateLine">17 January, 2027 (Sunday)</span></p>
+    <button type="button" class="timer__close" id="timer-close"><span data-lang="ur">بند کرنے کے لیے کہیں بھی ٹیپ کریں</span><span data-lang="en">Tap anywhere to close</span></button>
+  </div>
+</dialog>
+
 <!-- ============ Calendar sheet ============ -->
 <dialog class="sheet" id="cal-sheet" aria-labelledby="cal-title">
   <div class="sheet__inner">
@@ -970,15 +1031,15 @@
       <span class="option__text js-ics-phone"><span class="option__title"><span data-lang="ur">فون کا کیلنڈر</span><span data-lang="en">Phone calendar</span></span><span class="option__sub"><span data-lang="ur">ایپل، سام سنگ، گوگل · تینوں یاد دہانیوں کے ساتھ</span><span data-lang="en">Apple, Samsung, Google · with all three reminders</span></span></span>
       <span class="option__text js-ics-file" hidden><span class="option__title"><span data-lang="ur">دیگر (ics فائل)</span><span data-lang="en">Other (.ics file)</span></span><span class="option__sub"><span data-lang="ur">کیلنڈر ایپ کے لیے فائل · تینوں یاد دہانیوں کے ساتھ</span><span data-lang="en">For your calendar app · with all three reminders</span></span></span>
     </a>
-    <a class="option js-ext" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Walima%3A+Huzaifa+%26+Anabia&amp;dates=20270117T170000Z%2F20270117T170000Z&amp;details=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&amp;location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&amp;ctz=Asia%2FKarachi" data-bind-href="d.googleCalUrl" rel="noopener noreferrer">
+    <a class="option js-ext" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Valima%3A+Huzaifa+%26+Anabia&amp;dates=20270117T170000Z%2F20270117T170000Z&amp;details=Valima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&amp;location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&amp;ctz=Asia%2FKarachi" data-bind-href="d.googleCalUrl" rel="noopener noreferrer">
       <span class="option__icon"><svg class="icon"><use href="#i-google"/></svg></span>
       <span class="option__text"><span class="option__title"><span data-lang="ur">گوگل کیلنڈر</span><span data-lang="en">Google Calendar</span></span><span class="option__sub"><span data-lang="ur">آپ کی معمول کی یاد دہانی لاگو ہوگی</span><span data-lang="en">Your usual reminder applies</span></span></span>
     </a>
-    <a class="option js-ext" href="https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Walima%3A+Huzaifa+%26+Anabia&amp;startdt=2027-01-17T17%3A00%3A00.000Z&amp;enddt=2027-01-17T17%3A00%3A00.000Z&amp;body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&amp;location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi" data-bind-href="d.outlookUrl" rel="noopener noreferrer">
+    <a class="option js-ext" href="https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Valima%3A+Huzaifa+%26+Anabia&amp;startdt=2027-01-17T17%3A00%3A00.000Z&amp;enddt=2027-01-17T17%3A00%3A00.000Z&amp;body=Valima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&amp;location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi" data-bind-href="d.outlookUrl" rel="noopener noreferrer">
       <span class="option__icon"><svg class="icon"><use href="#i-mail"/></svg></span>
       <span class="option__text"><span class="option__title">Outlook.com</span><span class="option__sub"><span data-lang="ur">ذاتی آؤٹ لک اکاؤنٹ</span><span data-lang="en">Personal Outlook account</span></span></span>
     </a>
-    <a class="option js-ext" href="https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Walima%3A+Huzaifa+%26+Anabia&amp;startdt=2027-01-17T17%3A00%3A00.000Z&amp;enddt=2027-01-17T17%3A00%3A00.000Z&amp;body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&amp;location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi" data-bind-href="d.office365Url" rel="noopener noreferrer">
+    <a class="option js-ext" href="https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Valima%3A+Huzaifa+%26+Anabia&amp;startdt=2027-01-17T17%3A00%3A00.000Z&amp;enddt=2027-01-17T17%3A00%3A00.000Z&amp;body=Valima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&amp;location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi" data-bind-href="d.office365Url" rel="noopener noreferrer">
       <span class="option__icon"><svg class="icon"><use href="#i-mail"/></svg></span>
       <span class="option__text"><span class="option__title">Outlook (Microsoft 365)</span><span class="option__sub"><span data-lang="ur">دفتری اکاؤنٹ</span><span data-lang="en">Work or school account</span></span></span>
     </a>
@@ -989,7 +1050,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="application/json" id="event-data">{"start":"2027-01-17T22:00:00+05:00","meal":"2027-01-17T22:30:00+05:00","tz":"Asia/Karachi","title":"Walima: Huzaifa & Anabia","ics":"walima-huzaifa-anabia.ics","siteUrl":"https://walima-huzaifa-2027.vercel.app/","links":{"google":"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima%3A+Huzaifa+%26+Anabia&dates=20270117T170000Z%2F20270117T170000Z&details=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&ctz=Asia%2FKarachi","outlook":"https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","office":"https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","map":"https://maps.app.goo.gl/no3qevQeuReFauoh6","directions":"https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295","apple":"https://maps.apple.com/?ll=24.8621536%2C67.0676295&q=Grand+Palace"},"names":{"ur":"حذیفہ و انابیہ","en":"Huzaifa & Anabia"},"full":{"ur":"حذیفہ فرخ و انابیہ سلمان","en":"Huzaifa Farrukh & Anabia Salman"},"date":{"ur":"۱۷ جنوری ۲۰۲۷ء بروز اتوار","en":"17 January, 2027 (Sunday)"},"venue":{"ur":"گرینڈ پیلس، شاہراہِ فیصل، کراچی","en":"Grand Palace, Shahrah-e-Faisal, Karachi"},"times":{"ur":"اجتماع ۱۰:۰۰ شب، عشائیہ ۱۰:۳۰ شب","en":"Gathering 10:00 PM, Dinner 10:30 PM"},"contact":null,"rsvp":false,"cardQr":{"kind":"map","sample":false}}</script>
+<script type="application/json" id="event-data">{"start":"2027-01-17T22:00:00+05:00","meal":"2027-01-17T22:30:00+05:00","tz":"Asia/Karachi","title":"Valima: Huzaifa & Anabia","ics":"walima-huzaifa-anabia.ics","siteUrl":"https://walima-huzaifa-2027.vercel.app/","links":{"google":"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Valima%3A+Huzaifa+%26+Anabia&dates=20270117T170000Z%2F20270117T170000Z&details=Valima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&ctz=Asia%2FKarachi","outlook":"https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Valima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Valima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","office":"https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Valima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Valima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","map":"https://maps.app.goo.gl/no3qevQeuReFauoh6","directions":"https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295","apple":"https://maps.apple.com/?ll=24.8621536%2C67.0676295&q=Grand+Palace"},"names":{"ur":"حذیفہ و انابیہ","en":"Huzaifa & Anabia"},"full":{"ur":"حذیفہ فرخ و انابیہ سلمان","en":"Huzaifa Farrukh & Anabia Salman"},"date":{"ur":"۱۷ جنوری ۲۰۲۷ء بروز اتوار","en":"17 January, 2027 (Sunday)"},"venue":{"ur":"گرینڈ پیلس، شاہراہِ فیصل، کراچی","en":"Grand Palace, Shahrah-e-Faisal, Karachi"},"times":{"ur":"اجتماع ۱۰:۰۰ بجے شب، عشائیہ ۱۰:۳۰ بجے شب","en":"Gathering 10:00 PM, Dinner 10:30 PM"},"contact":null,"rsvp":false,"cardQr":{"kind":"map","sample":false}}</script>
 <script>
 (() => {
   'use strict';
@@ -1037,7 +1098,8 @@
   const dict = {
     ur: {
       title: `دعوتِ ولیمہ · ${data.names?.ur || ''}`,
-      days: ['دن', 'دن'], hours: ['گھنٹہ', 'گھنٹے'], minutes: ['منٹ', 'منٹ'],
+      days: ['دن', 'دن'], hours: ['گھنٹہ', 'گھنٹے'], minutes: ['منٹ', 'منٹ'], seconds: ['سیکنڈ', 'سیکنڈ'],
+      printCard: 'مکمل کارڈ دیکھیں یا پرنٹ کریں',
       remaining: 'تقریب میں باقی وقت',
       tomorrow: 'کل رات، ان شاء اللہ',
       today: 'آج رات، ان شاء اللہ',
@@ -1058,17 +1120,18 @@
       },
     },
     en: {
-      title: `Walima Invitation · ${data.names?.en || ''}`,
-      days: ['day', 'days'], hours: ['hour', 'hours'], minutes: ['minute', 'minutes'],
-      remaining: 'Time until the Walima',
+      title: `Valima Invitation · ${data.names?.en || ''}`,
+      days: ['day', 'days'], hours: ['hour', 'hours'], minutes: ['minute', 'minutes'], seconds: ['second', 'seconds'],
+      printCard: 'View or print the full card',
+      remaining: 'Time until the Valima',
       tomorrow: 'Tomorrow night, In Sha Allah',
       today: 'Tonight, In Sha Allah',
-      live: 'The Walima is under way. Welcome!',
-      past: 'The Walima has concluded. Thank you for your presence and prayers.',
+      live: 'The Valima is under way. Welcome!',
+      past: 'The Valima has concluded. Thank you for your presence and prayers.',
       copied: 'Link copied',
       copyFail: 'Could not copy the link',
-      shareText: 'Walima Invitation: {names}\n{date}\n{venue}',
-      rsvp: 'Assalam Alaikum! In Sha Allah we will attend the Walima on {date}.',
+      shareText: 'Valima Invitation: {names}\n{date}\n{venue}',
+      rsvp: 'Assalam Alaikum! In Sha Allah we will attend the Valima on {date}.',
       langLabel: 'Language', themeLabel: 'Theme', light: 'Light', dark: 'Dark', share: 'Share',
       help: {
         'ios-safari': 'Choose Phone calendar, then tap “Add All” on the next screen. All three reminders are included.',
@@ -1096,6 +1159,7 @@
     }
     syncSwitches();
     $$('.topbar .js-share').forEach((b) => b.setAttribute('aria-label', t('share'))); // its words hide on small phones
+    $$('.btn--print').forEach((b) => { b.title = t('printCard'); });
     renderCountdown(); renderHelp(); applySalutation(); renderContact();
   }
 
@@ -1119,7 +1183,7 @@
     ur: ['400 1em "Noto Nastaliq Urdu"', '600 1em "Noto Nastaliq Urdu"', '700 1em "Noto Nastaliq Urdu"', '400 1em "Gulzar"', '700 1em "Amiri"'],
     en: ['500 1em "Cormorant Garamond"', '600 1em "Cormorant Garamond"', 'italic 500 1em "Cormorant Garamond"'],
   };
-  const SAMPLE = { ur: 'ولیمہ', en: 'Walima' };
+  const SAMPLE = { ur: 'ولیمہ', en: 'Valima' };
   const warmed = {};
   // Downloading is half of it: the first layout of each word in a Nastaliq font also shapes it (costly on a
   // slow phone); the browser then caches the shaped words. So, in idle moments after the envelope has opened,
@@ -1308,6 +1372,7 @@
   /* ---------------- countdown ---------------- */
   // There is no end time; for the "happening now" note the evening counts as a few hours from the start.
   const LIVE_MS = 4 * 36e5;
+  const timer = $('#timer');
   const startMs = Date.parse(data.start), endMs = startMs + LIVE_MS;
   const pkDay = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: data.tz || 'Asia/Karachi', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
   function countdownState(now = Date.now()) {
@@ -1331,11 +1396,12 @@
     heroCal.classList.toggle('btn--ghost', dayOf);
     heroCal.classList.toggle('btn--on-dark', dayOf);
     if (s.state === 'past' || s.state === 'live') {
-      label.hidden = true; chips.hidden = true; note.hidden = false;
+      label.hidden = true; chips.hidden = true; note.hidden = false; $('#cd-open').hidden = true;
+      if (timer.open) timer.close();
       note.textContent = t(s.state);
       return;
     }
-    note.hidden = true; chips.hidden = false;
+    note.hidden = true; chips.hidden = false; $('#cd-open').hidden = false;
     label.hidden = false;
     label.textContent = s.state === 'upcoming' ? t('remaining') : t(s.state);
     const unit = (key, n) => t(key)[n === 1 ? 0 : 1];
@@ -1351,7 +1417,47 @@
     renderCountdown();
     cdTimer = setTimeout(scheduleCountdown, 60000 - (Date.now() % 60000) + 50);
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) scheduleCountdown(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { scheduleCountdown(); if (timer.open) tickTimer(); } });
+
+  /* ---------------- big timer: the countdown with seconds, over the blurred page ---------------- */
+  let tmTimer;
+  function renderTimer() {
+    const left = Math.floor((startMs - Date.now()) / 1000);
+    if (left <= 0) { timer.close(); scheduleCountdown(); return false; }
+    const v = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
+    const unit = (key, n) => t(key)[n === 1 ? 0 : 1];
+    $('#tm-du').hidden = v.d === 0;
+    for (const [k, key] of [['d', 'days'], ['h', 'hours'], ['m', 'minutes'], ['s', 'seconds']]) {
+      $(`#tm-${k}`).textContent = fmtNum(v[k]);
+      $(`#tm-${k}l`).textContent = unit(key, v[k]);
+    }
+    return true;
+  }
+  function tickTimer() {
+    clearTimeout(tmTimer);
+    if (!timer.open || !renderTimer()) return;
+    if (!reduceMotion.matches && Element.prototype.animate) {
+      $('#tm-s').animate([{ opacity: 0.35, transform: 'translateY(-0.12em)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
+    tmTimer = setTimeout(tickTimer, 1000 - (Date.now() % 1000) + 15);
+  }
+  function openTimer() {
+    if (typeof timer.showModal !== 'function' || timer.open) return;
+    if (!renderTimer()) return;
+    timer.showModal();
+    html.classList.add('timer-open');
+    tmTimer = setTimeout(tickTimer, 1000 - (Date.now() % 1000) + 15);
+  }
+  $('#cd-open').addEventListener('click', openTimer);
+  // a tap or click anywhere closes it, the numbers included
+  timer.addEventListener('click', () => timer.close());
+  timer.addEventListener('keydown', (e) => { if (e.key === 'Tab') e.preventDefault(); }); // one control: keep focus on it
+  timer.addEventListener('close', () => {
+    clearTimeout(tmTimer);
+    html.classList.remove('timer-open');
+    const back = $('#cd-open');
+    if (!back.hidden) back.focus({ preventScroll: true });
+  });
 
   /* ---------------- calendar ---------------- */
   const sheet = $('#cal-sheet');
@@ -1439,29 +1545,112 @@
       .observe(html, { attributes: true, attributeFilter: ['class'] });
   });
 
+  /* ---------------- the colon in the Urdu times (see .colon) ---------------- */
+  $$('.timeline__time [data-lang="ur"]').forEach((el) => {
+    const t = el.firstChild;
+    if (!t || t.nodeType !== 3 || !t.nodeValue.includes(':')) return;
+    const frag = document.createDocumentFragment();
+    t.nodeValue.split(/(:)/).forEach((p) => {
+      if (p === ':') { const c = document.createElement('span'); c.className = 'colon'; c.textContent = ':'; frag.append(c); } else if (p) frag.append(p);
+    });
+    t.replaceWith(frag);
+  });
+
   /* ---------------- reveal on scroll ---------------- */
   const revealEls = $$('.reveal');
   let io;
   if ('IntersectionObserver' in window) {
     io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      // shown as soon as an edge comes on screen; a section already passed (a jump or a fast fling) is shown too,
+      // so nothing is left to catch up behind the reader
+      entries.forEach((en) => {
+        if (en.isIntersecting || en.boundingClientRect.bottom < 0) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
   }
   function startReveals() {
+    // the vines are prepared when the browser is idle, not in the busy moment the envelope opens
+    if (window.requestIdleCallback) requestIdleCallback(growVines, { timeout: 1200 }); else setTimeout(growVines, 300);
     if (!io) { revealEls.forEach((el) => el.classList.add('is-in')); return; }
     revealEls.forEach((el) => io.observe(el));
   }
 
+  /* ---------------- the letter's vines grow when they come into view ---------------- */
+  // Without JS (or with reduced motion) each vine is a plain <use href="#vine"> and shows whole.
+  // Here the <use> becomes a copy of the symbol's parts, so the stem can draw itself and each leaf unfurl.
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const sym = () => $('#vine');
+  function growVines() {
+    const vines = $$('.letter__vine');
+    if (!sym() || !vines.length || vines[0].dataset.grown || reduceMotion.matches || !Element.prototype.animate || !('IntersectionObserver' in window)) return;
+    const plans = vines.map(prepareVine);
+    const vio = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting && en.boundingClientRect.bottom >= 0) return;
+      vio.unobserve(en.target);
+      const plan = plans[vines.indexOf(en.target)];
+      if (en.isIntersecting) playVine(plan); else en.target.classList.remove('vine-wait'); // passed already: just show it
+    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+    vines.forEach((v) => vio.observe(v));
+  }
+  function prepareVine(svg) {
+    svg.dataset.grown = '1';
+    svg.setAttribute('viewBox', sym().getAttribute('viewBox'));
+    svg.replaceChildren(...[...sym().children].map((n) => n.cloneNode(true)));
+    const paths = $$('path', svg);
+    const lens = paths.map((p) => p.getTotalLength());
+    const samples = paths.map((p, i) => Array.from({ length: 41 }, (_, k) => { const pt = p.getPointAtLength((lens[i] * k) / 40); return [pt.x, pt.y, k / 40]; }));
+    const near = (x, y, i) => samples[i].reduce((b, [px, py, f]) => { const d = (px - x) ** 2 + (py - y) ** 2; return d < b.d ? { d, f } : b; }, { d: Infinity, f: 0 });
+    const STEM = 2000, BRANCH = 700;
+    // each branch starts when the stem reaches the point it grows from
+    const starts = paths.map((p, i) => {
+      if (!i) return 0;
+      const s0 = p.getPointAtLength(0);
+      return near(s0.x, s0.y, 0).f * STEM;
+    });
+    const durs = paths.map((_, i) => (i ? BRANCH : STEM));
+    paths.forEach((p, i) => { p.classList.add('v-stem'); p.style.setProperty('--len', (lens[i] + 1).toFixed(1)); });
+    // leaves and buds: wrapped, so they can grow from their own base on the stem
+    const items = $$(':scope > use', svg).map((u) => {
+      const m = /translate\(([-\d.]+),\s*([-\d.]+)\)/.exec(u.getAttribute('transform') || '');
+      const x = m ? +m[1] : 0, y = m ? +m[2] : 0;
+      const g = document.createElementNS(SVGNS, 'g');
+      g.setAttribute('class', u.getAttribute('href') === '#bud' ? 'v-leaf v-bud' : 'v-leaf');
+      g.style.transformOrigin = `${x}px ${y}px`;
+      u.replaceWith(g); g.append(u);
+      // the path it sits on: the nearest one
+      let best = { d: Infinity, at: 0 };
+      paths.forEach((_, i) => { const n = near(x, y, i); if (n.d < best.d) best = { d: n.d, at: starts[i] + n.f * durs[i] }; });
+      return { g, at: best.at, bud: g.classList.contains('v-bud') };
+    });
+    svg.classList.add('vine-wait');
+    return { svg, paths, lens, starts, durs, items };
+  }
+  function playVine({ svg, paths, lens, starts, durs, items }) {
+    const ease = 'cubic-bezier(.2,.7,.2,1)';
+    paths.forEach((p, i) => p.animate([{ strokeDashoffset: lens[i] + 1 }, { strokeDashoffset: 0 }],
+      { duration: durs[i], delay: starts[i], easing: i ? 'cubic-bezier(.3,0,.4,1)' : 'linear', fill: 'backwards' }));
+    items.forEach(({ g, at, bud }) => g.animate(
+      [{ transform: 'scale(0)', opacity: 0 }, { transform: `scale(${bud ? 1.25 : 1.08})`, opacity: 1, offset: 0.7 }, { transform: 'none', opacity: 1 }],
+      { duration: bud ? 600 : 700, delay: at + (bud ? 120 : 40), easing: ease, fill: 'backwards' }));
+    svg.classList.remove('vine-wait');
+  }
+
   /* ---------------- dock ---------------- */
   const dock = $('#dock');
+  const dockShown = () => getComputedStyle(dock).display !== 'none';
   function setupDock() {
     if (!('IntersectionObserver' in window)) return;
     const hero = $('#hero'), footer = $('.footer'), actions = $('#actions');
     let heroVisible = true, footerVisible = false, actionsVisible = false;
+    // the dock's height, measured once (and again only when the window changes size)
+    const measure = () => { if (dockShown()) html.style.setProperty('--dock-space', `${dock.offsetHeight}px`); };
+    measure();
+    addEventListener('resize', measure, { passive: true });
     const update = () => {
       const on = !heroVisible && !footerVisible && !actionsVisible;
       dock.classList.toggle('is-on', on);
-      html.style.setProperty('--dock-h', on && getComputedStyle(dock).display !== 'none' ? `${dock.offsetHeight}px` : '0px');
+      // a class, not a custom property on <html>: that would restyle and lay out the whole page mid-scroll
+      html.classList.toggle('dock-on', on && dockShown());
     };
     new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }, { threshold: 0.15 }).observe(hero);
     new IntersectionObserver(([e]) => { footerVisible = e.isIntersecting; update(); }).observe(footer);
@@ -1477,10 +1666,16 @@
       [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
       { duration: 650, delay: 80 * i, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' },
     ));
-    $$('.hero__name').forEach((el) => el.animate(
-      [{ backgroundPosition: '160% 0, 0 0' }, { backgroundPosition: '-60% 0, 0 0' }],
-      { duration: 1400, delay: 80 * items.length + 500, easing: 'cubic-bezier(.45,0,.55,1)' },
-    ));
+    $$('.hero__name').forEach((el) => {
+      // its own layer while the light sweeps across, so only the names repaint, not the whole page
+      el.style.willChange = 'transform';
+      const sweep = el.animate(
+        [{ backgroundPosition: '160% 0, 0 0' }, { backgroundPosition: '-60% 0, 0 0' }],
+        { duration: 1400, delay: 80 * items.length + 500, easing: 'cubic-bezier(.45,0,.55,1)' },
+      );
+      const done = () => { el.style.willChange = ''; };
+      sweep.finished.then(done, done);
+    });
     $$('.arch__frame path').forEach((p, i) => {
       const len = archLengths()[i];
       if (!len) return;

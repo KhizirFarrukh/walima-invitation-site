@@ -11,8 +11,8 @@
     "start": "2027-01-17T22:00:00+05:00",
     "meal": "2027-01-17T22:30:00+05:00",
     "reminders": ["-P1D", "-PT1H", "PT0S"],
-    "calendarTitle": "Walima: Huzaifa & Anabia",
-    "sequence": 0
+    "calendarTitle": "Valima: Huzaifa & Anabia",
+    "sequence": 1
   },
   "couple": {
     "groom": {
@@ -22,7 +22,7 @@
     },
     "bride": {
       "ur": { "honorific": "عزیزی", "name": "انابیہ سلمان", "lineage": ["بنت جناب سلمان نسیم پیٹرول والے", "خلف محمد نسیم پیٹرول والے"] },
-      "en": { "honorific": "", "name": "Anabia Salman", "lineage": ["Daughter of Mr Salman Naseem Petrol Wale", "Granddaughter of Muhammad Naseem Petrol Wale"] },
+      "en": { "honorific": "", "name": "Anabia Salman", "lineage": ["Daughter of Mr Salman Naseem Petrol Walay", "Granddaughter of Muhammad Naseem Petrol Walay"] },
       "short": { "ur": "انابیہ", "en": "Anabia" }
     }
   },
@@ -32,8 +32,8 @@
       "en": { "title": "Awaiting you", "names": ["Family and friends"] }
     },
     "hoping": {
-      "ur": { "title": "متمنی شرکت", "names": ["اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ", "اہلیہ فیروز محمود پلاسٹک والے", "اہلیہ و جناب محمد فرخ چاؤلہ"] },
-      "en": { "title": "Hoping for your presence", "names": ["Mrs Dr S. M. Siddiq Chawla", "Mrs Feroz Mehmood Plastic Wale", "Mr & Mrs Muhammad Farrukh Chawla"] }
+      "ur": { "title": "متمنی شرکت", "names": ["اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ", "اہلیہ فیروز محمود پلاسٹک والے", "اہلیہ و جناب شیخ محمد فرخ چاؤلہ"] },
+      "en": { "title": "Hoping for your presence", "names": ["Mrs Dr S. M. Siddiq Chawla", "Mrs Feroz Mehmood Plastic Walay", "Mr & Mrs Sheikh Muhammad Farrukh Chawla"] }
     }
   },
   "display": {
@@ -41,8 +41,8 @@
       "date": "۱۷ جنوری ۲۰۲۷ء",
       "weekday": "بروز اتوار",
       "dateLine": "۱۷ جنوری ۲۰۲۷ء بروز اتوار",
-      "startTime": "۱۰:۰۰ شب",
-      "mealTime": "۱۰:۳۰ شب",
+      "startTime": "۱۰:۰۰ بجے شب",
+      "mealTime": "۱۰:۳۰ بجے شب",
       "startLabel": "اجتماع",
       "mealLabel": "عشائیہ",
       "audience": "برائے احباب و خواتین",

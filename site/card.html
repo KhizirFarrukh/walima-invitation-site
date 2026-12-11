@@ -148,22 +148,21 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .vine--a { inset-block-start: calc(var(--u) * 3.2); inset-inline-start: calc(var(--u) * 3.2); }
   .vine--b { inset-block-start: calc(var(--u) * 3.2); inset-inline-end: calc(var(--u) * 3.2); transform: scaleX(-1); }
 
-  .content { position: absolute; inset: calc(var(--u) * 4.2) calc(var(--u) * 6) calc(var(--u) * 4.1); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .content { position: absolute; inset: calc(var(--u) * 4.5) calc(var(--u) * 6) calc(var(--u) * 4.1); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
   .grp { display: flex; flex-direction: column; align-items: center; inline-size: 100%; }
   [contenteditable="true"] { outline: 1px dashed rgb(201 162 74 / .6); outline-offset: 2px; border-radius: 2px; }
   [contenteditable="true"]:focus { outline: 2px solid var(--gold-500); background: rgb(243 230 196 / .35); }
 
   /* header */
-  .bismi { font-family: var(--font-ur-display); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.65; }
-  .salute { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * 1.4); inline-size: 100%; font-size: var(--fs-m); line-height: 1.9; margin-block-start: calc(var(--u) * -.3); }
+  .bismi { font-family: var(--font-ur-display); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.65; margin-block-start: calc(var(--u) * -.65); } /* ink centred between the frame and the greeting (CD-17) */
+  .salute { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * 1.4); inline-size: 100%; font-size: var(--fs-m); line-height: 1.9; margin-block-start: calc(var(--u) * .4); }
   .salute__blank { flex: 0 1 calc(var(--u) * 32); min-inline-size: calc(var(--u) * 16); min-block-size: 1.3em; border-block-end: max(1px, calc(var(--u) * .14)) solid var(--ink-700); text-align: center; font-weight: 700; font-size: 1.05em; line-height: 2.2; color: var(--ink-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: flex-end; margin-block-end: .35em; }
   .salute__blank.has-name { border-block-end-style: dotted; padding-inline: .3em; }
-  /* calligraphic title: small – large – small, stepping down like a hand-lettered heading */
-  .title { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * .5); color: var(--emerald-900); font-weight: 400; margin-block: calc(var(--u) * .9) calc(var(--u) * -1); }
+  /* calligraphic title: «بتقریب ولیمہ مسنونہ» on one baseline, «ولیمہ» the large word */
+  .title { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * .5); color: var(--emerald-900); font-weight: 400; margin-block: calc(var(--u) * .7) calc(var(--u) * -1); }
   .title span { font-family: var(--font-ur-display); }
-  .title__a { font-size: var(--fs-xl); line-height: 1.5; align-self: flex-start; margin-block-start: calc(var(--u) * .3); }
+  .title__a, .title__c { font-size: var(--fs-xl); line-height: 1.5; }
   .title__b { font-size: calc(var(--fs-display) * 1.15); line-height: 1.55; }
-  .title__c { font-size: var(--fs-xl); line-height: 1.6; align-self: flex-end; }
   .lead { font-size: var(--fs-l); color: var(--gold-text); font-weight: 600; line-height: 1.75; }
 
   /* couple */
@@ -199,14 +198,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .times__label { text-align: start; min-inline-size: calc(var(--u) * 6.5); }
   .times__rule { block-size: 0; border-block-end: max(1px, calc(var(--u) * .14)) solid var(--ink-900); } /* a leader on the baseline, as on the family card */
   .times__time { font-weight: 700; }
-  .venue { display: grid; justify-items: center; margin-block-start: calc(var(--u) * .9); } /* room for the tall strokes of the venue name */
+  /* the Urdu zero «۰» is a dot: the colon is drawn smaller and lighter, so its two dots never read as zeros */
+  .colon { font-size: .62em; font-weight: 400; position: relative; inset-block-start: -.2em; margin-inline: .1em; } /* inline: it must stay inside the number's left-to-right run */
+  .venue { display: grid; justify-items: center; margin-block-start: calc(var(--u) * 1.5); } /* room for the tall strokes of the venue name */
+  .venue__line { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * .6); }
+  .venue__at { font-size: var(--fs-m); font-weight: 600; color: var(--ink-700); line-height: 1.6; }
   .venue__name { font-family: var(--font-ur-display); font-size: var(--fs-venue); line-height: 1.6; color: var(--ink-900); }
-  .venue__addr { font-size: var(--fs-m); font-weight: 700; line-height: 1.8; margin-block-start: 0; }
+  .venue__addr { font-size: var(--fs-m); font-weight: 700; line-height: 1.8; margin-block-start: calc(var(--u) * -.3); }
   /* QR: a small extra tucked into the bottom corner, outside the reading flow */
   .qr { position: absolute; inset-inline-end: calc(var(--u) * 4.3); inset-block-end: calc(var(--u) * 4.4); display: grid; justify-items: center; margin: 0; }
   .qr__code { inline-size: calc(var(--u) * 8.4); aspect-ratio: 1; }
   .qr__code svg { display: block; inline-size: 100%; block-size: 100%; }
-  .qr__cap { font-size: var(--fs-xs); line-height: 1.6; color: var(--ink-500); white-space: nowrap; margin-block-start: calc(var(--u) * -.2); }
+  .qr__cap { font-size: var(--fs-xs); line-height: 1.75; color: var(--ink-500); max-inline-size: calc(var(--u) * 10.5); text-align: center; text-wrap: balance; margin-block-start: calc(var(--u) * -.2); }
 
   .notes { display: grid; justify-items: center; padding-block-start: calc(var(--u) * .3); border-block-start: max(.5px, calc(var(--u) * .1)) solid var(--line); inline-size: 80%; }
   .notes p { font-size: var(--fs-xs); color: var(--ink-700); line-height: 2.2; }
@@ -314,7 +317,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 <main class="stage" id="stage">
   <div class="sheet" id="sheet-template">
-    <article class="card" aria-label="Walima invitation card">
+    <article class="card" aria-label="Valima invitation card">
       <div class="frame" aria-hidden="true">
         <svg class="corner corner--tl"><use href="#rosette"/></svg>
         <svg class="corner corner--tr"><use href="#rosette"/></svg>
@@ -333,9 +336,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             <span data-edit>السلام علیکم</span>
           </p>
           <h1 class="title">
-            <span class="title__a" aria-hidden="true">تقریبِ</span>
-            <span class="title__b" aria-hidden="true">ولیمہ</span>
-            <span class="title__c" aria-hidden="true">مسنونہ</span>
+            <span class="title__a">بتقریب</span>
+            <span class="title__b">ولیمہ</span>
+            <span class="title__c">مسنونہ</span>
           </h1>
           <p class="lead" data-edit>الحمدللہ! میرے پیارے پوتے</p>
         </div>
@@ -365,7 +368,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
               <ul data-edit>
                 <li data-bind="hosts.hoping.ur.names.0">اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ</li>
                 <li data-bind="hosts.hoping.ur.names.1">اہلیہ فیروز محمود پلاسٹک والے</li>
-                <li data-bind="hosts.hoping.ur.names.2">اہلیہ و جناب محمد فرخ چاؤلہ</li>
+                <li data-bind="hosts.hoping.ur.names.2">اہلیہ و جناب شیخ محمد فرخ چاؤلہ</li>
               </ul>
             </div>
           </div>
@@ -375,10 +378,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
             <p class="prog__aud" data-bind="display.ur.audience">برائے احباب و خواتین</p>
             <p class="prog__date"><span>۱۷ جنوری</span><span class="sanah"><span class="sanah__y">۲۰۲۷</span><svg aria-hidden="true"><use href="#sanah"/></svg><span class="sr-only">ء</span></span><span data-bind="display.ur.weekday">بروز اتوار</span></p>
             <div class="times">
-              <p class="times__row"><span class="times__label" data-bind="display.ur.startLabel">اجتماع</span><span class="times__rule"></span><span class="times__time" data-bind="display.ur.startTime">۱۰:۰۰ شب</span></p>
-              <p class="times__row"><span class="times__label" data-bind="display.ur.mealLabel">عشائیہ</span><span class="times__rule"></span><span class="times__time" data-bind="display.ur.mealTime">۱۰:۳۰ شب</span></p>
+              <p class="times__row"><span class="times__label" data-bind="display.ur.startLabel">اجتماع</span><span class="times__rule"></span><span class="times__time" data-bind="display.ur.startTime">۱۰:۰۰ بجے شب</span></p>
+              <p class="times__row"><span class="times__label" data-bind="display.ur.mealLabel">عشائیہ</span><span class="times__rule"></span><span class="times__time" data-bind="display.ur.mealTime">۱۰:۳۰ بجے شب</span></p>
             </div>
-            <p class="venue"><span class="venue__name" data-bind="venue.ur.name">گرینڈ پیلس</span><span class="venue__addr" data-bind="venue.ur.address">شاہراہِ فیصل، کراچی</span></p>
+            <p class="venue"><span class="venue__line"><span class="venue__at">بمقام</span> <span class="venue__name" data-bind="venue.ur.name">گرینڈ پیلس</span></span><span class="venue__addr" data-bind="venue.ur.address">شاہراہِ فیصل، کراچی</span></p>
           </div>
         </div>
 
@@ -389,14 +392,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       </div>
       <figure class="qr">
         <div class="qr__code" data-qr="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-label="QR code: venue location on Google Maps" shape-rendering="crispEdges" data-qr-version="3" data-qr-ecc="M"><rect width="37" height="37" fill="#FFFDF8"/><path fill="#1F1A12" d="M4 4h7v1h-7zM14 4h1v1h-1zM18 4h2v1h-2zM21 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h4v1h-4zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM15 6h2v1h-2zM19 6h1v1h-1zM22 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h4v1h-4zM18 7h2v1h-2zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h3v1h-3zM16 8h1v1h-1zM21 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM17 9h4v1h-4zM22 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM14 11h1v1h-1zM17 11h6v1h-6zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h3v1h-3zM20 12h2v1h-2zM23 12h2v1h-2zM28 12h1v1h-1zM31 12h1v1h-1zM4 13h2v1h-2zM7 13h2v1h-2zM11 13h1v1h-1zM14 13h2v1h-2zM20 13h1v1h-1zM25 13h3v1h-3zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h2v1h-2zM8 14h1v1h-1zM10 14h2v1h-2zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h2v1h-2zM25 14h1v1h-1zM27 14h1v1h-1zM30 14h3v1h-3zM8 15h1v1h-1zM13 15h6v1h-6zM21 15h1v1h-1zM24 15h4v1h-4zM31 15h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h2v1h-2zM15 16h3v1h-3zM21 16h1v1h-1zM23 16h5v1h-5zM29 16h1v1h-1zM31 16h2v1h-2zM4 17h3v1h-3zM11 17h1v1h-1zM13 17h3v1h-3zM19 17h2v1h-2zM24 17h3v1h-3zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM10 18h2v1h-2zM13 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM21 18h1v1h-1zM26 18h1v1h-1zM28 18h2v1h-2zM31 18h2v1h-2zM6 19h1v1h-1zM8 19h1v1h-1zM12 19h2v1h-2zM16 19h2v1h-2zM19 19h4v1h-4zM24 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM7 20h6v1h-6zM14 20h1v1h-1zM17 20h2v1h-2zM21 20h7v1h-7zM29 20h1v1h-1zM31 20h2v1h-2zM7 21h1v1h-1zM9 21h1v1h-1zM13 21h3v1h-3zM17 21h2v1h-2zM20 21h3v1h-3zM24 21h1v1h-1zM26 21h1v1h-1zM29 21h2v1h-2zM32 21h1v1h-1zM4 22h1v1h-1zM8 22h3v1h-3zM14 22h1v1h-1zM17 22h1v1h-1zM21 22h2v1h-2zM26 22h3v1h-3zM31 22h2v1h-2zM5 23h2v1h-2zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h2v1h-2zM16 23h2v1h-2zM19 23h4v1h-4zM24 23h2v1h-2zM27 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM7 24h4v1h-4zM12 24h1v1h-1zM14 24h3v1h-3zM18 24h1v1h-1zM20 24h2v1h-2zM24 24h5v1h-5zM12 25h1v1h-1zM15 25h2v1h-2zM20 25h5v1h-5zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM13 26h2v1h-2zM16 26h2v1h-2zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM19 27h1v1h-1zM21 27h2v1h-2zM24 27h1v1h-1zM28 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h4v1h-4zM21 28h1v1h-1zM24 28h5v1h-5zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM14 29h1v1h-1zM17 29h1v1h-1zM19 29h3v1h-3zM23 29h2v1h-2zM27 29h2v1h-2zM30 29h3v1h-3zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h3v1h-3zM18 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM27 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h6v1h-6zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h2v1h-2zM17 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h2v1h-2zM31 32h2v1h-2z"/></svg></div>
-        <figcaption class="qr__cap" data-bind="d.cardQr.ur">مقام کا نقشہ</figcaption>
+        <figcaption class="qr__cap" data-bind="d.cardQr.ur">لوکیشن کے لیے اسکین کریں</figcaption>
       </figure>
     </article>
     <div class="trim" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i></div>
   </div>
 </main>
 
-<script type="application/json" id="event-data">{"start":"2027-01-17T22:00:00+05:00","meal":"2027-01-17T22:30:00+05:00","tz":"Asia/Karachi","title":"Walima: Huzaifa & Anabia","ics":"walima-huzaifa-anabia.ics","siteUrl":"https://walima-huzaifa-2027.vercel.app/","links":{"google":"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima%3A+Huzaifa+%26+Anabia&dates=20270117T170000Z%2F20270117T170000Z&details=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&ctz=Asia%2FKarachi","outlook":"https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","office":"https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","map":"https://maps.app.goo.gl/no3qevQeuReFauoh6","directions":"https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295","apple":"https://maps.apple.com/?ll=24.8621536%2C67.0676295&q=Grand+Palace"},"names":{"ur":"حذیفہ و انابیہ","en":"Huzaifa & Anabia"},"full":{"ur":"حذیفہ فرخ و انابیہ سلمان","en":"Huzaifa Farrukh & Anabia Salman"},"date":{"ur":"۱۷ جنوری ۲۰۲۷ء بروز اتوار","en":"17 January, 2027 (Sunday)"},"venue":{"ur":"گرینڈ پیلس، شاہراہِ فیصل، کراچی","en":"Grand Palace, Shahrah-e-Faisal, Karachi"},"times":{"ur":"اجتماع ۱۰:۰۰ شب، عشائیہ ۱۰:۳۰ شب","en":"Gathering 10:00 PM, Dinner 10:30 PM"},"contact":null,"rsvp":false,"cardQr":{"kind":"map","sample":false}}</script>
+<script type="application/json" id="event-data">{"start":"2027-01-17T22:00:00+05:00","meal":"2027-01-17T22:30:00+05:00","tz":"Asia/Karachi","title":"Valima: Huzaifa & Anabia","ics":"walima-huzaifa-anabia.ics","siteUrl":"https://walima-huzaifa-2027.vercel.app/","links":{"google":"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Valima%3A+Huzaifa+%26+Anabia&dates=20270117T170000Z%2F20270117T170000Z&details=Valima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&ctz=Asia%2FKarachi","outlook":"https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Valima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Valima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","office":"https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Valima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Valima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","map":"https://maps.app.goo.gl/no3qevQeuReFauoh6","directions":"https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295","apple":"https://maps.apple.com/?ll=24.8621536%2C67.0676295&q=Grand+Palace"},"names":{"ur":"حذیفہ و انابیہ","en":"Huzaifa & Anabia"},"full":{"ur":"حذیفہ فرخ و انابیہ سلمان","en":"Huzaifa Farrukh & Anabia Salman"},"date":{"ur":"۱۷ جنوری ۲۰۲۷ء بروز اتوار","en":"17 January, 2027 (Sunday)"},"venue":{"ur":"گرینڈ پیلس، شاہراہِ فیصل، کراچی","en":"Grand Palace, Shahrah-e-Faisal, Karachi"},"times":{"ur":"اجتماع ۱۰:۰۰ بجے شب، عشائیہ ۱۰:۳۰ بجے شب","en":"Gathering 10:00 PM, Dinner 10:30 PM"},"contact":null,"rsvp":false,"cardQr":{"kind":"map","sample":false}}</script>
 <script>
 (() => {
   'use strict';
@@ -422,9 +425,182 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     $('#image').title = 'The general card image (no name). For a copy with the guest’s name, use Print / PDF.';
   }
 
-  /* fade the card in once its fonts are ready (never longer than 1.2 s) */
+  /* the colon in the times: its own span, drawn smaller (see .colon) */
+  function markColons(root = document) {
+    $$('.times__time', root).forEach((el) => {
+      if (el.querySelector('.colon') || !el.textContent.includes(':')) return;
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walk.nextNode()) if (walk.currentNode.nodeValue.includes(':')) nodes.push(walk.currentNode);
+      nodes.forEach((n) => {
+        const frag = document.createDocumentFragment();
+        n.nodeValue.split(/(:)/).forEach((p) => {
+          if (p === ':') { const c = document.createElement('span'); c.className = 'colon'; c.textContent = ':'; frag.append(c); } else if (p) frag.append(p);
+        });
+        n.replaceWith(frag);
+      });
+    });
+  }
+
+  /* Even word spacing, measured on the ink (plan 15). Nastaliq, Gulzar and Amiri each draw the space differently and
+     letters such as «م», «ے» and «ی» reach into it, so the plain space leaves some words touching and others far apart.
+     Each word is drawn on a canvas in its own font, and the second word of each pair gets the smallest margin (or
+     the largest pull) that gives: clear ink all round (diagonals included), an even mean gap over the letter body,
+     and the two words' columns apart, so a leaning head such as «ش» never seems to touch the word before. */
+  const SPACED = '.bismi, .title, .lead, .gold, .lineage, .para, .hosts li, .prog__head, .prog__aud, .times__time, .venue__line, .venue__addr, .notes p, .qr__cap';
+  const GAP = 0.55, CLEAR = 0.3, COL = 0.12, FREE = 0.5, MIN_SHIFT = -0.35, MAX_SHIFT = 0.6; // shares of the font size (calibrated in plan 15)
+  function unspace(root) {
+    $$('.sw', root).forEach((w) => w.replaceWith(...w.childNodes));
+    $$(SPACED, root).forEach((el) => el.normalize());
+  }
+  // a word's baseline on the page, from its font's ascent and descent (the span's box is exactly that tall); an
+  // empty inline-block appended to the word would tell too, but it can re-break a balanced line while it is there
+  const metric = document.createElement('canvas').getContext('2d');
+  function baselineOf(word, r) {
+    const cs = getComputedStyle(word);
+    metric.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = metric.measureText(word.textContent);
+    if (m.fontBoundingBoxAscent > 0) return r.top + r.height * m.fontBoundingBoxAscent / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent);
+    const probe = document.createElement('i');
+    probe.style.cssText = 'display:inline-block;inline-size:0;block-size:0';
+    word.append(probe);
+    const y = probe.getBoundingClientRect().bottom;
+    probe.remove();
+    return y;
+  }
+  function inkOf(word, k) {
+    const r = word.getBoundingClientRect();
+    const fs = parseFloat(getComputedStyle(word).fontSize);
+    const pad = fs, W = Math.ceil((r.width + 2 * pad) * k), H = Math.ceil(fs * 4 * k), base = fs * 2.6 * k;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#000';
+    const walk = document.createTreeWalker(word, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const t = walk.currentNode, cs = getComputedStyle(t.parentElement);
+      const range = document.createRange(); range.selectNodeContents(t);
+      const tr = range.getBoundingClientRect();
+      ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${parseFloat(cs.fontSize) * k}px ${cs.fontFamily}`;
+      ctx.fillText(t.nodeValue, (tr.right - r.left + pad) * k, base);
+    }
+    const baseY = baselineOf(word, r);
+    const px = ctx.getImageData(0, 0, W, H).data;
+    const rows = new Map(); // page row (in 1/k px) → [left, right] in page CSS px
+    for (let y = 0; y < H; y++) {
+      let lo = -1, hi = -1;
+      for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 110) { if (lo < 0) lo = x; hi = x + 1; }
+      if (lo >= 0) rows.set(Math.round(baseY * k + (y - base)), [r.left - pad + lo / k, r.left - pad + hi / k]);
+    }
+    return { rows, fs, top: r.top, base: Math.round(baseY * k) };
+  }
+  // shortest distance between a (on the right) and b (on its left, moved `s` further left), in CSS px
+  function gapAt(a, b, s, k, fs) {
+    const band = Math.round(fs * 0.8 * k), touch = fs * 0.04;
+    let best = Infinity;
+    for (const [y, ra] of a.rows) {
+      if (y % 2) continue;
+      for (let d = -band; d <= band; d += 2) {
+        const rb = b.rows.get(y + d);
+        if (!rb) continue;
+        const dx = ra[0] - (rb[1] - s), dy = Math.abs(d) / k;
+        const g = dx < 0 ? (dy <= touch ? dx : dy) : Math.hypot(dx, dy);
+        if (g < best) best = g;
+      }
+    }
+    return best;
+  }
+  // the gap a reader sees: the mean sideways space between the two words over the height where letters sit
+  // (from 0.7 em above the baseline to 0.1 em below it; tall strokes and deep tails left out), in CSS px
+  function opticalGap(a, b, s, k, fs) {
+    const top = Math.round(a.base - 0.7 * fs * k), bottom = Math.round(a.base + 0.1 * fs * k);
+    let sum = 0, n = 0;
+    for (let y = top; y <= bottom; y++) {
+      const ra = a.rows.get(y), rb = b.rows.get(y);
+      if (!ra || !rb) continue;
+      sum += Math.min(ra[0] - (rb[1] - s), 1.5 * fs); n++;
+    }
+    return n >= 0.08 * fs * k ? sum / n : gapAt(a, b, s, k, fs);
+  }
+  // the gap between the two words' columns over the body of the line (1 em above the baseline to 0.1 em below):
+  // a tall head such as «ش» leaning over the word before counts, a tail under the baseline does not
+  function columnGap(a, b, s, k, fs) {
+    const top = Math.round(a.base - fs * k), bottom = Math.round(a.base + 0.1 * fs * k);
+    let left = Infinity, right = -Infinity;
+    for (let y = top; y <= bottom; y++) {
+      const ra = a.rows.get(y), rb = b.rows.get(y);
+      if (ra && ra[0] < left) left = ra[0];
+      if (rb && rb[1] > right) right = rb[1];
+    }
+    return Number.isFinite(left) && Number.isFinite(right) ? left - (right - s) : Infinity;
+  }
+  function spaceLine(el) {
+    const words = [];
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walk.nextNode()) if (walk.currentNode.nodeValue.trim()) nodes.push(walk.currentNode);
+    nodes.forEach((n) => {
+      // a run already inside one word (the colon's span) stays with its word
+      if (n.parentElement.closest('.colon')) return;
+      const frag = document.createDocumentFragment();
+      n.nodeValue.split(/(\s+)/).forEach((p) => {
+        if (!p) return;
+        if (/^\s+$/.test(p)) { frag.append(p); return; }
+        const w = document.createElement('span'); w.className = 'sw'; w.textContent = p; frag.append(w); words.push(w);
+      });
+      n.replaceWith(frag);
+    });
+    // the colon belongs to the number it sits in: move it (and the digits after it) into that word
+    $$('.colon', el).forEach((c) => {
+      const prev = c.previousSibling, next = c.nextSibling;
+      if (prev && prev.classList?.contains('sw')) {
+        prev.append(c);
+        if (next && next.classList?.contains('sw')) { prev.append(...next.childNodes); words.splice(words.indexOf(next), 1); next.remove(); }
+      }
+    });
+    if (words.length < 2) return;
+    const k = Math.max(2, 48 / parseFloat(getComputedStyle(el).fontSize));
+    const ink = words.map((w) => inkOf(w, k));
+    const shifts = [];
+    for (let i = 1; i < words.length; i++) {
+      const a = ink[i - 1], b = ink[i];
+      if (Math.abs(a.top - b.top) > Math.min(a.fs, b.fs) * 0.9 && !el.matches('.title, .venue__line')) { shifts.push(0); continue; } // another line
+      const fs = Math.min(a.fs, b.fs);
+      // every measure grows as b moves left: the smallest move with clear ink all round, an even mean gap, and
+      // the two words' columns apart (unless the inks are already far apart, as under a leaning head)
+      const ok = (m) => {
+        const g = gapAt(a, b, m, k, fs);
+        return g >= CLEAR * fs && opticalGap(a, b, m, k, fs) >= GAP * fs && (g >= FREE * fs || columnGap(a, b, m, k, fs) >= COL * fs);
+      };
+      let lo = MIN_SHIFT * b.fs, hi = MAX_SHIFT * b.fs;
+      if (ok(lo)) { shifts.push(lo / b.fs); continue; }
+      if (!ok(hi)) { shifts.push(hi / b.fs); continue; }
+      for (let j = 0; j < 14; j++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m; }
+      shifts.push(hi / b.fs);
+    }
+    shifts.forEach((sh, i) => { if (sh) words[i + 1].style.marginInlineStart = `${sh.toFixed(3)}em`; });
+    // a word that now starts a new line keeps no margin (it would indent the line)
+    for (let i = 1; i < words.length; i++) {
+      if (words[i].style.marginInlineStart && Math.abs(words[i].getBoundingClientRect().top - words[i - 1].getBoundingClientRect().top) > ink[i].fs * 0.9
+        && !el.matches('.title, .venue__line')) words[i].style.marginInlineStart = '';
+    }
+  }
+  function spaceCard(root = document) {
+    $$('.card', root).forEach((card) => {
+      unspace(card);
+      markColons(card);
+      $$(SPACED, card).forEach((el) => { try { spaceLine(el); } catch (e) { /* plain spaces */ } });
+    });
+    html.dataset.spaced = '1';
+  }
+  window.spaceCard = spaceCard;
+
+  /* fade the card in once its fonts are ready and its words are spaced (never longer than 1.2 s) */
   html.classList.add('fonts-wait');
-  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1200))])
+  markColons();
+  const fontsIn = document.fonts ? document.fonts.ready : Promise.resolve();
+  fontsIn.then(() => spaceCard());
+  Promise.race([fontsIn.then(() => new Promise((r) => requestAnimationFrame(r))), new Promise((r) => setTimeout(r, 1200))])
     .then(() => { html.classList.remove('fonts-wait'); html.classList.add('fonts-ok'); });
 
   /* container-query fallback (very old browsers) */
@@ -479,7 +655,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       sheet.prepend(label);
       if (i > 0) $('#stage').append(sheet);
     });
-    document.title = `Walima cards (${batch.length})`;
+    document.title = `Valima cards (${batch.length})`;
     const n = batch.length;
     $('.js-print-label').innerHTML = '';
     const ur = document.createElement('span'); ur.dataset.ui = 'ur'; ur.textContent = `${n.toLocaleString('ur-PK-u-nu-arabext')} کارڈ تیار · سب پرنٹ کریں`;
@@ -554,18 +730,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   /* edit mode (text changes stay on this device; save a copy as HTML) */
   const editBtn = $('#edit-toggle');
-  function setEdit(on) {
+  function setEdit(on, respace = true) {
     editBtn.setAttribute('aria-pressed', String(on));
+    if (on) $$('.card').forEach(unspace); else if (respace) spaceCard();
     $('#save-html').hidden = !on;
     $('#edit-hint').hidden = !on;
-    $$('[data-edit], .js-guest, .gold, .person__hon, .venue span, .prog__aud, .prog__date > span:not(.sanah), .sanah__y, .times__row span:not(.times__rule), .qr__cap, .hosts__title').forEach((el) => {
+    $$('[data-edit], .js-guest, .gold, .person__hon, .venue__at, .venue__name, .venue__addr, .prog__aud, .prog__date > span:not(.sanah), .sanah__y, .times__row span:not(.times__rule):not(.colon), .qr__cap, .hosts__title').forEach((el) => {
       if (on) { el.setAttribute('contenteditable', 'true'); el.spellcheck = false; } else el.removeAttribute('contenteditable');
     });
   }
   editBtn.addEventListener('click', () => setEdit(editBtn.getAttribute('aria-pressed') !== 'true'));
   if (params.has('edit')) { editBtn.hidden = false; setEdit(true); }
   $('#save-html').addEventListener('click', () => {
-    setEdit(false);
+    setEdit(false, false); // the copy keeps plain spaces: it spaces its words itself when it is opened
+    delete html.dataset.spaced;
     const doc = '<!DOCTYPE html>\n' + html.outerHTML;
     setEdit(true);
     const a = document.createElement('a');

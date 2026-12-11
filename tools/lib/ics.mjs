@@ -63,7 +63,7 @@ export function buildIcs(o) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Walima Invitation//Invitation Site//EN',
+    'PRODID:-//Valima Invitation//Invitation Site//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

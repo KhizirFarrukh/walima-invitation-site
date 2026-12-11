@@ -98,7 +98,7 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 |---|---|---|
 | ST-01 | `html-validate` on `site/*.html` | 0 errors |
 | ST-02 | Internal links and assets referenced by `href`/`src` | All files exist |
-| ST-03 | Payload budgets | index ≤ 130 KB, card ≤ 70 KB raw (see [05](05-technical-architecture.md) §19) |
+| ST-03 | Payload budgets | index ≤ 145 KB raw (130 KB before plan 14) and ≤ 42 KB gzipped, card ≤ 70 KB raw (see [05](05-technical-architecture.md) §19) |
 | ST-04 | Network allow-list on load (all pages) | Only `fonts.googleapis.com` / `fonts.gstatic.com` requested externally |
 | ST-05 **[Q]** | Console | No errors or warnings on any page/project |
 | ST-06 | Privacy meta & files | `noindex` meta on all pages; `robots.txt` doesn't disallow; `_headers` has `.ics` MIME |
@@ -107,6 +107,7 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 | SY-03 | Config validation (unit) | Rejects end ≤ start, weekday mismatch, Urdu-digit mismatch, bad phone, non-https URL |
 | SY-04 | Bind coverage | Every `data-bind` key exists in config, and every config display string appears in the pages |
 | SY-05 | Region surgery (unit) | Only marked ranges change. Comments, scripts and styles are untouched |
+| SY-07 | English wording (unit, plan 15) | No English "Walima" or "Wale" where a person reads it (addresses, file names and code names excepted); calendar `SEQUENCE` ≥ 1 |
 
 ### 5.2 Design & layout (DS / LY)
 | ID | Test | Expected |
@@ -229,6 +230,10 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 | CD-10 | Image button | Share/download behaviour |
 | CD-11 | Print media emulation | Toolbar hidden |
 | CD-12 | Fonts-ready guard | `print()` only after fonts are loaded |
+| CD-16 | Even word spacing (plan 15) | On screenshots at 2× density: every gap has 0.18–0.66 em of clear ink; below 0.4 em the columns are apart; the names and programme heading ≤ 0.42 em; the middle 80 % within 0.2 em |
+| CD-17 | Bismillah centred (plan 15) | Ink gap to the frame and to the greeting differ by ≤ 0.3u (desktop) / 0.5u (phones) |
+| CD-18 | Title on one baseline (plan 15) | «بتقریب ولیمہ مسنونہ» share a baseline (±1 px) |
+| CD-19 | Times and colon (plan 15) | «۱۰:۰۰ بجے شب», digits in order, colon ≤ 70 % size and lighter |
 | PR-01 **[Q]** | A4 PDF | **1 page**, 595×842 pt |
 | PR-02 | A5 PDF | 1 page, 420×595 pt |
 | PR-03 | Letter PDF | 1 page, 612×792 pt |

@@ -44,11 +44,20 @@ try {
 
   // 2. Open Graph image
   const cardData = `data:image/png;base64,${(await sharp(png).resize(860, 860).png().toBuffer()).toString('base64')}`;
-  const og = readFileSync(path.join(ROOT, 'tools', 'templates', 'og.html'), 'utf8').replace('CARD_SRC', cardData);
+  // the template names Google Fonts for previewing it on its own; here it uses the site's self-hosted copies of the
+  // same fonts, served from the local server (no network needed)
+  const og = readFileSync(path.join(ROOT, 'tools', 'templates', 'og.html'), 'utf8').replace('CARD_SRC', cardData)
+    .replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/, `<style>${readFileSync(path.join(ROOT, 'tools', 'fonts.css'), 'utf8')}</style>`);
   const ogCtx = await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   const ogPage = await ogCtx.newPage();
-  await ogPage.setContent(og, { waitUntil: 'networkidle' });
-  await ogPage.evaluate(() => document.fonts.ready);
+  const ogUrl = `http://localhost:${PORT}/__og.html`;
+  await ogPage.route(ogUrl, (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: og }));
+  await ogPage.goto(ogUrl, { waitUntil: 'networkidle' });
+  await ogPage.evaluate(async () => {
+    await Promise.all(['700 40px Amiri', '500 40px "Cormorant Garamond"', '600 40px "Cormorant Garamond"', '40px Gulzar', '600 40px "Noto Nastaliq Urdu"']
+      .map((f) => document.fonts.load(f, 'ولیمہ Valima')));
+    await document.fonts.ready;
+  });
   await ogPage.waitForTimeout(300);
   const ogPng = await ogPage.screenshot();
   let q = 86;

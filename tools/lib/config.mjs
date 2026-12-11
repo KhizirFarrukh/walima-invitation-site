@@ -65,16 +65,13 @@ export function checkConsistency(cfg) {
 
 const CARD_QR_TEXT = {
   map: {
-    ur: 'مقام کا نقشہ', en: 'Venue location', label: 'QR code: venue location on Google Maps',
-    promoUr: 'کارڈ کے کونے میں مقام کا کیو آر کوڈ بھی ہے۔', promoEn: 'A small QR code in its corner opens the venue on Google Maps.',
+    ur: 'لوکیشن کے لیے اسکین کریں', en: 'Venue location', label: 'QR code: venue location on Google Maps',
   },
   site: {
     ur: 'آن لائن دعوت نامہ', en: 'Online invitation', label: 'QR code: online invitation',
-    promoUr: 'کارڈ کے کونے میں آن لائن دعوت نامے کا کیو آر کوڈ بھی ہے۔', promoEn: 'A small QR code in its corner opens this online invitation.',
   },
   calendar: {
     ur: 'کیلنڈر یاد دہانی', en: 'Calendar reminder', label: 'QR code: add to calendar',
-    promoUr: 'کارڈ کے کونے میں کیلنڈر یاد دہانی کا کیو آر کوڈ بھی ہے۔', promoEn: 'A small QR code in its corner adds the Walima to your calendar.',
   },
 };
 
@@ -93,7 +90,7 @@ export function derive(cfg) {
   const { groom, bride } = cfg.couple;
   const en = cfg.display.en;
   const description = [
-    `Walima of ${groom.en.name} & ${bride.en.name}.`,
+    `Valima of ${groom.en.name} & ${bride.en.name}.`,
     `${en.startLabel} ${en.startTime}, ${en.mealLabel} ${en.mealTime}.`,
     `${venue.en.name}, ${venue.en.address}.`,
     `Map: ${mapUrl}`,
@@ -133,10 +130,10 @@ export function derive(cfg) {
     ogImage: `${siteUrl}assets/og-image.jpg`,
     // the couple's short names together, and the page titles built from them
     shortNames: { ur: `${groom.short.ur} و ${bride.short.ur}`, en: `${groom.short.en} & ${bride.short.en}` },
-    pageTitle: `Walima Invitation · ${groom.short.en} & ${bride.short.en}`,
+    pageTitle: `Valima Invitation · ${groom.short.en} & ${bride.short.en}`,
     cardTitle: `دعوت نامہ · ${groom.short.ur} و ${bride.short.ur}`,
     // the page description and the link-preview text (the date in its one English form)
-    metaDescription: `Walima Invitation: ${groom.en.name} & ${bride.en.name}, ${en.dateLine}, ${venue.en.name}, ${venue.en.address}.`,
+    metaDescription: `Valima Invitation: ${groom.en.name} & ${bride.en.name}, ${en.dateLine}, ${venue.en.name}, ${venue.en.address}.`,
     ogDescription: `${groom.short.en} & ${bride.short.en} · ${en.dateLine} · ${venue.en.name}, ${venue.en.address.split(', ').pop()}`,
     icsPath: cfg.site.icsFile,
     ics,

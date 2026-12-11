@@ -1,15 +1,15 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Walima Invitation//Invitation Site//EN
+PRODID:-//Valima Invitation//Invitation Site//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:walima-huzaifa-anabia-20270117@walima-invitation
 DTSTAMP:20261210T120000Z
 DTSTART:20270117T170000Z
-SEQUENCE:0
-SUMMARY:Walima: Huzaifa & Anabia
-DESCRIPTION:Walima of Huzaifa Farrukh & Anabia Salman.\nGathering 10:00 PM
+SEQUENCE:1
+SUMMARY:Valima: Huzaifa & Anabia
+DESCRIPTION:Valima of Huzaifa Farrukh & Anabia Salman.\nGathering 10:00 PM
  \, Dinner 10:30 PM.\nGrand Palace\, Shahrah-e-Faisal\, Karachi.\nMap: http
  s://maps.app.goo.gl/no3qevQeuReFauoh6\nInvitation: https://walima-huzaifa-
  2027.vercel.app/
@@ -25,17 +25,17 @@ TRANSP:OPAQUE
 CLASS:PUBLIC
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Walima: Huzaifa & Anabia (tomorrow)
+DESCRIPTION:Valima: Huzaifa & Anabia (tomorrow)
 TRIGGER;RELATED=START:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Walima: Huzaifa & Anabia (in 1 hour)
+DESCRIPTION:Valima: Huzaifa & Anabia (in 1 hour)
 TRIGGER;RELATED=START:-PT1H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Walima: Huzaifa & Anabia (starting now)
+DESCRIPTION:Valima: Huzaifa & Anabia (starting now)
 TRIGGER;RELATED=START:PT0S
 END:VALARM
 END:VEVENT

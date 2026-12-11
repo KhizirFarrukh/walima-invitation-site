@@ -5,7 +5,7 @@
 
 > **Note:** the detailed documents below were written before the real details were known. Names and dates in them (Umar & Abeera, March 2027) are placeholders; the real ones are in `event.config.json` (Huzaifa & Anabia, 17 January 2027). Where a decision changed, the document carries an *Update* note.
 
-A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **invitation envelope**. It presents the Walima of **Huzaifa & Anabia** beautifully, and gives guests one-tap **Add to calendar** (with reminders 24 h before, 1 h before and at the start), one-tap **Directions** (opens the maps app), **QR codes** for both, and a redesigned, **printable Urdu invitation card**.
+A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **invitation envelope**. It presents the Valima of **Huzaifa & Anabia** beautifully, and gives guests one-tap **Add to calendar** (with reminders 24 h before, 1 h before and at the start), one-tap **Directions** (opens the maps app), **QR codes** for both, and a redesigned, **printable Urdu invitation card**.
 
 ---
 
@@ -26,6 +26,8 @@ A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **
 | 11 | [English default, language switch & dark mode](11-language-and-theme.md) | Added 2026-12-11: English / اردو and sun / crescent pill switches, cookies, fast no-reload switching, dark theme; the card never changes. **Done** |
 | 12 | [Design audit](12-design-audit.md) | 2026-12-11: website and card checked against the design system; the card's overlapping text fixed (ink-measured); capitalisation and alignment |
 | 13 | [Date wording, scroll cue, dark default, full light mode](13-date-scroll-cue-theme.md) | 2026-12-11: "17 January, 2027 (Sunday)" everywhere; a scroll cue after the envelope; dark by default, light from top to bottom; gold names painted whole; photography note about the bride. **Done** |
+| 14 | [Vines, scrolling, card buttons, big timer](14-vine-scroll-card-timer.md) | 2026-12-11: the letter's vines grow into view; smoother scrolling (measured); the card section is the preview with a PDF/print button and "Save card image"; tapping the countdown opens a big timer with seconds; «شیخ» / "Sheikh" in the hosts list. **Done** |
+| 15 | [Card wording and even word spacing](15-card-wording-and-spacing.md) | 2026-12-11: «بتقریب ولیمہ مسنونہ» on one baseline; «بجے» after the times, «بمقام» before the venue; QR caption «لوکیشن کے لیے اسکین کریں»; even spacing between words, measured on the ink; the bismillah centred; the colon smaller than the zero; "Valima" and "Walay" in English. **Done** |
 
 | — | [Progress log](progress-log.md) | What was built, changes from the plan, test results, open items |
 

@@ -238,3 +238,19 @@ test('SY-06 one source for every name and line: no text from event.config.json i
     assert.deepEqual(loose, [], `${path.basename(file)} has text typed outside a binding`);
   }
 });
+
+test('SY-07 English wording: "Valima", never "Walima"; "Walay", never "Wale" (plan 15)', () => {
+  // only what a person reads: file names, the web address, cookie keys and code names (window.Walima…) keep "walima"
+  const files = [...['index.html', 'card.html', 'host.html', 'walima-huzaifa-anabia.ics'].map((f) => path.join(SITE, f)),
+    path.join(ROOT, 'Walima Invitation Card.html'), path.join(ROOT, 'event.config.json'), path.join(ROOT, 'tools', 'templates', 'og.html')];
+  for (const file of files) {
+    const text = readFileSync(file, 'utf8')
+      .replace(/https?:\/\/[^\s"'<>)]+/g, '') // addresses
+      .replace(/window\.Walima\w*/g, '') // code names
+      .replace(/[\w-]*walima[\w-]*\.(ics|jpg|webp|png|pdf|html)/gi, ''); // file names
+    assert.doesNotMatch(text, /\bWalima\b/, `${path.basename(file)} says "Walima"`);
+    assert.doesNotMatch(text, /\bWale\b/, `${path.basename(file)} says "Wale"`);
+  }
+  assert.match(d.calendarTitle ?? cfg.event.calendarTitle, /^Valima\b/);
+  assert.ok(cfg.event.sequence >= 1, 'the calendar SEQUENCE moved on, so calendars that hold the old title update it');
+});

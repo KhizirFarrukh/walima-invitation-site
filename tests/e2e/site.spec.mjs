@@ -238,6 +238,9 @@ test.describe('motion', () => {
         return animate.call(this, keyframes, options);
       };
       const seen = () => document.getAnimations().forEach((a) => {
+        // the language and theme switches fade their label colour on a 0.2 s state change: a control's feedback,
+        // not page motion
+        if (a.effect?.target?.closest?.('.switch')) return;
         if (a.transitionProperty) window.__props.add(a.transitionProperty);
         else if (a.animationName) a.effect.getKeyframes().forEach((k) => Object.keys(k).forEach((p) => window.__props.add(p)));
       });
@@ -251,7 +254,7 @@ test.describe('motion', () => {
       await page.waitForTimeout(250);
     }
     const props = await page.evaluate(() => [...window.__props]);
-    const allowed = new Set(['transform', 'opacity', 'strokeDashoffset', 'stroke-dashoffset', 'backgroundPosition', 'background-position',
+    const allowed = new Set(['transform', 'translate', 'opacity', 'strokeDashoffset', 'stroke-dashoffset', 'backgroundPosition', 'background-position',
       'zIndex', 'offset', 'easing', 'composite', 'computedOffset']);
     expect(props.filter((p) => !allowed.has(p))).toEqual([]);
   });
@@ -322,7 +325,7 @@ test.describe('language', () => {
   test('I18-01 English by default; ?lang=ur opens in Urdu; the title follows', async ({ page }) => {
     await openPage(page, '', { lang: null });
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page).toHaveTitle(/Walima Invitation/);
+    await expect(page).toHaveTitle(/Valima Invitation/);
     await openPage(page, 'lang=ur', { lang: null });
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page).toHaveTitle(/دعوتِ ولیمہ/);
@@ -855,7 +858,7 @@ test.describe('design', () => {
     await revealAll(page);
     const sels = ['.hero__label', '.hero__date', '.hero__venue', '.hero__bismi', '.countdown__label', '.letter__lead', '.letter__text', '.person__lineage', '.with',
       '.hosts__title', '.hosts li', '.details__audience', '.details__date', '.timeline__time', '.details__venue-addr', '.tile__note', '.qr-caption',
-      '.note', '.card-promo__text p', '.footer__date', '.footer__names', '.hero__cta .btn--gold', '.topbar .pill', '#tile-cal .btn'];
+      '.note', '.btn--save', '.footer__date', '.footer__names', '.hero__cta .btn--gold', '.topbar .pill', '#tile-cal .btn'];
     const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
     const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
     const failures = [];
@@ -1349,8 +1352,8 @@ test.describe('accessibility', () => {
     expect(outline.landmarks).toEqual([1, 1, 1, 1]);
     expect(outline.headings[0]).toMatch(/^H1:[\s\S]*حذیفہ فرخ[\s\S]*انابیہ سلمان/);
     expect(outline.headings.slice(1)).toEqual([
-      'H2:تقریبِ ولیمہ مسنونہ', 'H3:چشم براہ', 'H3:متمنی شرکت', 'H2:پروگرام ان شاء اللہ تعالیٰ',
-      'H3:یاد دہانی', 'H3:مقام', 'H2:دعوت نامہ پرنٹ کریں',
+      'H2:بتقریب ولیمہ مسنونہ', 'H3:چشم براہ', 'H3:متمنی شرکت', 'H2:پروگرام ان شاء اللہ تعالیٰ',
+      'H3:یاد دہانی', 'H3:مقام', 'H2:دعوتی کارڈ', // the card section's heading is for screen readers only (plan 14)
     ]);
   });
 
@@ -1382,6 +1385,237 @@ test.describe('accessibility', () => {
     if (project() === 'desktop-chrome') {
       mkdirSync('artifacts/a11y', { recursive: true });
       writeFileSync('artifacts/a11y/index-tree.yml', await page.locator('body').ariaSnapshot());
+    }
+  });
+});
+
+/* ================================================================ card section (plan 14) */
+test.describe('card section', () => {
+  test('CP-01 just the preview and two buttons: a small PDF/print button and a big "Save card image"', async ({ page }) => {
+    for (const l of ['en', 'ur']) {
+      await openPage(page, '', { lang: l });
+      await revealAll(page);
+      const sec = page.locator('#card');
+      // no visible texts other than the two buttons
+      await expect(sec.locator('.eyebrow, p, .section-title')).toHaveCount(0);
+      await expect(sec.locator('#card-title')).toHaveClass(/sr-only/);
+      const print = sec.locator('.btn--print'), save = sec.locator('.btn--save');
+      await expect(print).toHaveAttribute('href', /card\.html/);
+      await expect(print).toContainText('PDF');
+      await expect(print).toHaveAccessibleName(l === 'en' ? /View or print the full card/ : /مکمل کارڈ دیکھیں یا پرنٹ کریں/);
+      await expect(save).toHaveAttribute('download', /\.jpg$/);
+      await expect(save.locator(`[data-lang="${l}"]`)).toHaveText(l === 'en' ? 'Save card image' : 'کارڈ کی تصویر محفوظ کریں');
+      await expect(save).toHaveAccessibleName(l === 'en' ? 'Save card image' : 'کارڈ کی تصویر محفوظ کریں');
+      const [p, s] = [await print.boundingBox(), await save.boundingBox()];
+      expect(s.width, 'the save button is the big one').toBeGreaterThan(p.width * 2);
+      expect(p.height).toBeGreaterThanOrEqual(48);
+      // English: print on the left; Urdu: mirrored
+      if (l === 'en') expect(p.x).toBeLessThan(s.x); else expect(p.x).toBeGreaterThan(s.x);
+      expect(Math.abs((p.y + p.height / 2) - (s.y + s.height / 2)), 'one row').toBeLessThan(2);
+    }
+  });
+});
+
+/* ================================================================ big timer (plan 14) */
+test.describe('big timer', () => {
+  const when = '2027-01-15T21:00:30+05:00'; // 2 days, 0 hours, 59 minutes, 30 seconds to go
+  // the page loads on a running fake clock, then time stops exactly at `when`
+  const at = async (page, t = when, opts) => {
+    await page.clock.install({ time: new Date(Date.parse(t) - 60_000) });
+    await openPage(page, '', opts);
+    await page.clock.pauseAt(new Date(t));
+  };
+
+  test('TM-01 tapping the countdown opens a full-screen timer with seconds over the blurred page', async ({ page }) => {
+    await at(page, when, { lang: 'en' });
+    const open = page.locator('#cd-open');
+    await expect(open).toBeVisible();
+    await expect(open).toHaveAccessibleName(/Open the large timer/);
+    await open.click();
+    const timer = page.locator('#timer');
+    await expect(timer).toBeVisible();
+    expect(await timer.evaluate((d) => d.open && d.matches(':modal'))).toBe(true);
+    await expect(page.locator('#tm-d')).toHaveText('2');
+    await expect(page.locator('#tm-h')).toHaveText('0');
+    await expect(page.locator('#tm-m')).toHaveText('59');
+    await expect(page.locator('#tm-s')).toHaveText('30');
+    await expect(page.locator('#tm-sl')).toHaveText('seconds');
+    // the whole window (less a desktop scrollbar's gutter, kept so the page behind does not shift)
+    const box = await timer.boundingBox(), vp = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+    expect(box.width).toBeGreaterThanOrEqual(vp.width - 20);
+    expect(box.height).toBeGreaterThanOrEqual(vp.height - 1);
+    const blur = await timer.evaluate((d) => { const s = getComputedStyle(d, '::backdrop'); return s.backdropFilter || s.webkitBackdropFilter || ''; });
+    expect(blur).toContain('blur');
+  });
+
+  test('TM-02 the seconds tick while it is open', async ({ page }) => {
+    await at(page, when, { lang: 'en' });
+    await page.locator('#cd-open').click();
+    await expect(page.locator('#tm-s')).toHaveText('30');
+    await page.clock.runFor(3000);
+    await expect(page.locator('#tm-s')).toHaveText('27');
+    await page.clock.runFor(28_000);
+    await expect(page.locator('#tm-m')).toHaveText('58');
+    await expect(page.locator('#tm-s')).toHaveText('59');
+  });
+
+  test('TM-03 a tap anywhere closes it (the numbers too) and focus goes back to the countdown', async ({ page }) => {
+    await at(page, when, { lang: 'en' });
+    for (const where of ['corner', 'numbers']) {
+      await page.locator('#cd-open').click();
+      await expect(page.locator('#timer')).toBeVisible();
+      if (where === 'corner') await page.mouse.click(5, 5);
+      else await page.locator('#tm-m').click();
+      await expect(page.locator('#timer')).toBeHidden();
+      await expect(page.locator('#cd-open')).toBeFocused();
+    }
+  });
+
+  test('TM-04 keyboard: Enter opens it, focus lands on its one control, Escape closes it', async ({ page }) => {
+    await at(page, when, { lang: 'en' });
+    await page.locator('#cd-open').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#timer')).toBeVisible();
+    await expect(page.locator('#timer-close')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#timer-close')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#timer')).toBeHidden();
+    await expect(page.locator('#cd-open')).toBeFocused();
+  });
+
+  test('TM-05 Urdu: Urdu digits and words, right to left', async ({ page }) => {
+    await at(page);
+    await page.locator('#cd-open').click();
+    await expect(page.locator('#tm-s')).toHaveText('۳۰');
+    await expect(page.locator('#tm-sl')).toHaveText('سیکنڈ');
+    await expect(page.locator('#timer-title [data-lang="ur"]')).toBeVisible();
+    expect(await page.locator('#timer').evaluate((d) => getComputedStyle(d).direction)).toBe('rtl');
+    const text = await page.locator('#timer').innerText();
+    expect(text).not.toMatch(/[0-9]/);
+    // days first, from the right
+    const [d, s] = [await page.locator('#tm-d').boundingBox(), await page.locator('#tm-s').boundingBox()];
+    expect(d.x).toBeGreaterThan(s.x);
+  });
+
+  test('TM-06 no timer while the walima is on or over; it closes itself when the time comes', async ({ page }) => {
+    await at(page, '2027-01-17T21:59:57+05:00', { lang: 'en' });
+    await page.locator('#cd-open').click();
+    await expect(page.locator('#timer')).toBeVisible();
+    await page.clock.runFor(4000);
+    await expect(page.locator('#timer')).toBeHidden();
+    await expect(page.locator('#countdown')).toHaveAttribute('data-state', 'live');
+    await expect(page.locator('#cd-open')).toBeHidden();
+  });
+
+  test('TM-07 axe is clean with the timer open, in both themes and languages', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const th of ['dark', 'light']) {
+      for (const l of ['en', 'ur']) {
+        await at(page, when, { lang: l });
+        await page.evaluate((t) => window.Walima.setTheme(t, false), th);
+        await page.locator('#cd-open').click();
+        await page.clock.resume(); // axe needs timers
+        const results = await new AxeBuilder({ page }).include('#timer').analyze();
+        expect(results.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${th} ${l} ${v.id}`)).toEqual([]);
+      }
+    }
+  });
+});
+
+/* ================================================================ vines and smooth scrolling (plan 14) */
+test.describe('vines and scrolling', () => {
+  test('VN-01 the vines grow once when they come into view, then rest exactly as drawn', async ({ page }) => {
+    await openPage(page, '', { lang: 'en' });
+    const vine = page.locator('.letter__vine--a');
+    await expect(vine).toHaveClass(/vine-wait/);
+    expect(await vine.locator('.v-leaf').count()).toBe(30);
+    await vine.scrollIntoViewIfNeeded();
+    await expect(vine).not.toHaveClass(/vine-wait/);
+    const props = await page.evaluate(() => [...new Set(document.getAnimations().filter((a) => a.effect.target?.closest?.('.letter__vine'))
+      .flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k))))]);
+    const allowed = new Set(['transform', 'opacity', 'strokeDashoffset', 'offset', 'easing', 'composite', 'computedOffset']);
+    expect(props.length).toBeGreaterThan(0);
+    expect(props.filter((p) => !allowed.has(p))).toEqual([]);
+    await page.waitForFunction(() => !document.getAnimations().some((a) => a.effect.target?.closest?.('.letter__vine') && a.playState === 'running'), null, { timeout: 8000 });
+    // at rest: every stroke fully drawn, every leaf whole
+    const rest = await vine.evaluate((svg) => ({
+      stems: [...svg.querySelectorAll('.v-stem')].map((p) => parseFloat(getComputedStyle(p).strokeDashoffset)),
+      leaves: [...svg.querySelectorAll('.v-leaf')].map((g) => [getComputedStyle(g).opacity, getComputedStyle(g).transform]),
+    }));
+    expect(rest.stems.every((o) => o === 0)).toBe(true);
+    expect(rest.leaves.every(([o, t]) => o === '1' && t === 'none')).toBe(true);
+  });
+
+  test('VN-02 reduced motion and no JavaScript: the vines are simply there, whole', async ({ page, browser }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openPage(page, '', { lang: 'en' });
+    await expect(page.locator('.letter__vine--a use[href="#vine"]')).toHaveCount(1);
+    await expect(page.locator('.vine-wait')).toHaveCount(0);
+    const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: test.info().project.use.baseURL });
+    const p2 = await ctx.newPage();
+    await p2.goto('/?lang=en');
+    await expect(p2.locator('.letter__vine--b use[href="#vine"]')).toHaveCount(1);
+    await ctx.close();
+  });
+
+  test('VN-03 print shows the vines whole even before they have grown', async ({ page }) => {
+    await openPage(page, '', { lang: 'en' });
+    await expect(page.locator('.letter__vine--b')).toHaveClass(/vine-wait/);
+    await page.emulateMedia({ media: 'print' });
+    const ok = await page.locator('.letter__vine--b').evaluate((svg) => [...svg.querySelectorAll('.v-leaf')].every((g) => getComputedStyle(g).opacity === '1')
+      && [...svg.querySelectorAll('.v-stem')].every((p) => parseFloat(getComputedStyle(p).strokeDashoffset) === 0));
+    expect(ok).toBe(true);
+  });
+
+  test('PF-01 scrolling the whole page does no layout and little style work; the vines grow cheaply (Chromium, 4× slower CPU)', async ({ page, browserName }) => {
+    chromiumOnly(browserName, 'CDP metrics');
+    await openPage(page, '', { lang: 'en' });
+    await fontsReady(page);
+    await page.waitForTimeout(3500); // entrance animations over
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Performance.enable');
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const H = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    const get = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((m) => [m.name, m.value]));
+    // 1. the vines grow (SVG parts cannot move on the GPU, so each frame lays out the small drawing): keep it cheap
+    const g0 = await get();
+    await page.evaluate(() => document.querySelector('.letter__vine--a').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.evaluate(() => document.querySelector('.letter__vine--b').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(3800);
+    const g1 = await get();
+    const growMs = (g1.LayoutDuration - g0.LayoutDuration + g1.RecalcStyleDuration - g0.RecalcStyleDuration) * 1000;
+    expect(growMs, 'layout and style for both vines growing').toBeLessThan(600);
+    // 2. after that, a full scroll from top to bottom
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(800);
+    const a = await get();
+    const steps = 40;
+    for (let i = 1; i <= steps; i++) { await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), (H * i) / steps); await page.waitForTimeout(60); }
+    await page.waitForTimeout(700);
+    const b = await get();
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    const layouts = b.LayoutCount - a.LayoutCount, layoutMs = (b.LayoutDuration - a.LayoutDuration) * 1000;
+    const styleMs = (b.RecalcStyleDuration - a.RecalcStyleDuration) * 1000;
+    test.info().annotations.push({ type: 'scroll', description: `vines ${growMs.toFixed(0)} ms; scroll: ${layouts} layouts, ${layoutMs.toFixed(1)} ms; style ${styleMs.toFixed(1)} ms` });
+    // only the sections settling as they reveal (a few small layouts), never the whole page on every step
+    expect(layouts, 'layouts during a full scroll').toBeLessThanOrEqual(16);
+    expect(layoutMs, 'layout time during a full scroll').toBeLessThan(60);
+    // measured alone: about 60 ms now, 180 ms before the dock stopped restyling the whole page (PF-02 pins the cause);
+    // the limit is loose because a test machine running many browsers at once is slower
+    expect(styleMs, 'style recalculation during a full scroll').toBeLessThan(500);
+  });
+
+  test('PF-02 the dock: no backdrop blur, and showing it does not restyle the whole page', async ({ page }) => {
+    await openPage(page, '', { lang: 'en' });
+    const dock = page.locator('#dock');
+    expect(await dock.evaluate((d) => { const s = getComputedStyle(d); return (s.backdropFilter || s.webkitBackdropFilter || 'none'); })).toBe('none');
+    await page.locator('#letter').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--dock-h'))).toBe('');
+    if (isPhone(page)) {
+      await expect(dock).toHaveClass(/is-on/);
+      await expect(page.locator('html')).toHaveClass(/dock-on/);
     }
   });
 });

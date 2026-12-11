@@ -1,14 +1,14 @@
-# Walima invitation — Huzaifa & Anabia
+# Valima invitation — Huzaifa & Anabia
 
 > **Auditing this project?** Start with [AUDIT-GUIDE.md](AUDIT-GUIDE.md): architecture, data flow, security, tests and a verification checklist.
 
-A static invitation website with a printable card, for the Walima on **17 January, 2027 (Sunday), 10:00 PM** at **Grand Palace, Shahrah-e-Faisal, Karachi**.
+A static invitation website with a printable card, for the Valima on **17 January, 2027 (Sunday), 10:00 PM** at **Grand Palace, Shahrah-e-Faisal, Karachi**.
 
 **Live:** https://walima-huzaifa-2027.vercel.app/ (the host tool: https://walima-huzaifa-2027.vercel.app/host.html)
 
 | Page | What it is |
 |---|---|
-| `site/index.html` | The invitation guests open. It has an envelope intro and the full text in **English or Urdu** (the switch at the top; English first). It also has a light or dark theme, a countdown, **Add to calendar** (a `.ics` file with reminders 1 day, 1 hour and at the start), **Directions**, QR codes and sharing. |
+| `site/index.html` | The invitation guests open. It has an envelope intro and the full text in **English or Urdu** (the switch at the top; English first). It also has a light or dark theme, a countdown (tap it for a big timer with seconds), **Add to calendar** (a `.ics` file with reminders 1 day, 1 hour and at the start), **Directions**, QR codes and sharing. |
 | `site/card.html` | The printable **square Urdu card**: 8 × 8 in for the press, or A4 / A5 / Letter with trim marks for home printing. It can carry the guest's name. It looks the same whatever language or theme the site is in. |
 | `site/host.html` | A **private** tool for the family: personal links, WhatsApp messages, bulk lists with "sent" ticks, CSV export, and printing all cards. It is not linked from the invitation. |
 | `Walima Invitation Card.html` | Your original card template, reworked into a wide square card with the final text. It opens straight from the folder. |

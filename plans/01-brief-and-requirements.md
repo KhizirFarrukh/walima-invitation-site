@@ -48,7 +48,7 @@ The site runs as plain HTML files with embedded (`<style>` / `<script>`) CSS and
 | G4 | Calendar reminders as requested | The `.ics` contains three alarms: **−1 day, −1 hour, at start**. Apps that support multiple alarms keep all three. The known exceptions are listed in [02](02-research-findings.md). |
 | G5 | QR codes that scan reliably | Both QR codes decode with two independent decoders in automated tests, both on screen and from the printed PDF rendered at 150 dpi. They also scan from paper with a real iPhone and Android phone at about 25 cm. |
 | G6 | A printable card that prints right the first time | The card prints to **exactly one page** in Chrome and Edge at A4 (default), A5 and Letter. Gold border and colours print. Fonts are loaded before printing. |
-| G7 | Fast on mobile data | HTML+CSS+JS ≤ 130 KB uncompressed (excluding fonts and images). Lighthouse mobile Performance ≥ 90 and Accessibility ≥ 95. |
+| G7 | Fast on mobile data | HTML+CSS+JS ≤ 130 KB uncompressed (excluding fonts and images); raised to 145 KB, plus ≤ 42 KB gzipped for the whole page, by [plan 14](14-vine-scroll-card-timer.md). Lighthouse mobile Performance ≥ 90 and Accessibility ≥ 95. |
 | G8 | Accessible | WCAG 2.2 AA: contrast verified, keyboard operable, reduced motion respected, screen-reader friendly. 0 serious/critical axe violations. |
 | G9 | Easy to maintain | Event details live in **one JSON block**. One command syncs them everywhere, and a test fails if anything is out of sync. |
 
