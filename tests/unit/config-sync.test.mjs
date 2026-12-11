@@ -185,7 +185,7 @@ test('CA-08/CA-09 link builders: Google Calendar, Outlook.com, Office 365 and ma
   assert.equal(gp.get('ctz'), cfg.event.timezone);
   assert.equal(gp.get('location'), cfg.venue.calendarLocation ?? gp.get('location'));
   assert.match(gp.get('location'), /Grand Palace/);
-  assert.match(gp.get('details'), /10:00 pm/);
+  assert.match(gp.get('details'), /Gathering 10:00 PM, Dinner 10:30 PM/);
   assert.ok(gp.get('details').includes(d.mapUrl), 'details carry the map link');
   assert.ok(!/[?&]to=/.test(d.googleCalUrl), 'no guest name in the calendar link');
   // CA-09: Outlook.com and Office 365 carry the same event (start only: end equals start)

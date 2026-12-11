@@ -74,7 +74,7 @@ try {
       await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(800);
       // phone emulation keeps the visual viewport shifted after typing, which throws pointer clicks
       // off: press the buttons from script (the e2e tests cover real clicks)
-      await page.evaluate(() => { document.activeElement?.blur(); document.getElementById('b-make').click(); });
+      await page.evaluate(() => { document.activeElement?.blur(); document.getElementById('b-input').dispatchEvent(new Event('blur')); document.getElementById('b-make').click(); });
       await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(800);
       await page.evaluate(() => document.querySelector('#b-rows .sent-toggle').click());
       await page.evaluate(() => window.scrollTo(0, 0));

@@ -69,7 +69,7 @@ const CARD_QR_TEXT = {
   },
   calendar: {
     ur: 'کیلنڈر یاد دہانی', en: 'Calendar reminder', label: 'QR code: add to calendar',
-    promoUr: 'کارڈ کے کونے میں کیلنڈر یاد دہانی کا کیو آر کوڈ بھی ہے۔', promoEn: 'A small QR code in its corner adds the walima to your calendar.',
+    promoUr: 'کارڈ کے کونے میں کیلنڈر یاد دہانی کا کیو آر کوڈ بھی ہے۔', promoEn: 'A small QR code in its corner adds the Walima to your calendar.',
   },
 };
 
@@ -89,7 +89,7 @@ export function derive(cfg) {
   const en = cfg.display.en;
   const description = [
     `Walima of ${groom.en.name} & ${bride.en.name}.`,
-    `${en.startLabel} ${en.startTime}, ${en.mealLabel.toLowerCase()} ${en.mealTime} (Pakistan time).`,
+    `${en.startLabel} ${en.startTime}, ${en.mealLabel} ${en.mealTime} (Pakistan time).`,
     `${venue.en.name}, ${venue.en.address}.`,
     `Map: ${mapUrl}`,
     `Invitation: ${pageUrl}`,

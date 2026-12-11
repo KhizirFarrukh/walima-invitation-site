@@ -124,7 +124,9 @@
   table { inline-size: 100%; border-collapse: collapse; background: #fff; font-size: .9rem; }
   th, td { padding: .5rem .65rem; border-block-end: 1px solid var(--line); text-align: start; vertical-align: middle; }
   th { background: var(--parchment); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-500); }
-  td.name { font-family: var(--font-ur), var(--font-ui); line-height: 2; min-inline-size: 10rem; }
+  td.name { font-family: var(--font-ur), var(--font-ui); line-height: 2; min-inline-size: 10rem; text-align: left; }
+  /* the list format reads left to right (name | phone | salutation | language); Urdu names stay whole inside it */
+  #b-input { unicode-bidi: isolate; text-align: left; }
   td.acts { white-space: nowrap; }
   td.acts .btn + .btn { margin-inline-start: .3rem; }
   tr.is-sent td { background: #F2F7F3; }
@@ -142,7 +144,7 @@
 <body>
 <header class="top">
   <div class="top__inner">
-    <h1>Host tools · walima invitations</h1>
+    <h1>Host tools · Walima invitations</h1>
     <p>Private page: not linked from the invitation. Everything stays in this browser.</p>
   </div>
 </header>
@@ -203,7 +205,7 @@
   <section class="panel" aria-labelledby="bulk-h">
     <h2 id="bulk-h">Many guests</h2>
     <p class="hint">One guest per line: <code>name | phone | salutation | language</code>. Only the name is required; salutation is m, f, mm or x (or محترم / محترمہ / محترم و محترمہ); language is ur or en. You can paste straight from a spreadsheet (tab-separated).</p>
-    <label class="field field--wide"><span class="sr-only">Guest list</span><textarea id="b-input" dir="auto" rows="8" placeholder="ناصر صاحب و اہلِ خانہ | 0300 1234567 | mm&#10;محترمہ شاہدہ بیگم | | f&#10;Mr Ahmed Khan | +44 7700 900123 | m | en"></textarea></label>
+    <label class="field field--wide"><span class="sr-only">Guest list</span><textarea id="b-input" dir="ltr" rows="8" placeholder="ناصر صاحب و اہلِ خانہ |&lrm; 0300 1234567 |&lrm; mm&#10;محترمہ شاہدہ بیگم |&lrm; | f&#10;Mr Ahmed Khan |&lrm; +44 7700 900123 |&lrm; m |&lrm; en"></textarea></label>
     <div class="bulk-bar">
       <button type="button" class="btn btn--primary" id="b-make">Make links</button>
       <button type="button" class="btn" id="b-print" disabled>Print all cards</button>
@@ -223,7 +225,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="application/json" id="event-data">{"start":"2027-01-17T22:00:00+05:00","meal":"2027-01-17T22:30:00+05:00","tz":"Asia/Karachi","title":"Walima: Huzaifa & Anabia","ics":"walima-huzaifa-anabia.ics","siteUrl":"https://walima-huzaifa-2027.vercel.app/","links":{"google":"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima%3A+Huzaifa+%26+Anabia&dates=20270117T170000Z%2F20270117T170000Z&details=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+pm%2C+dinner+10%3A30+pm+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&ctz=Asia%2FKarachi","outlook":"https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+pm%2C+dinner+10%3A30+pm+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","office":"https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+pm%2C+dinner+10%3A30+pm+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","map":"https://maps.app.goo.gl/no3qevQeuReFauoh6","directions":"https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295","apple":"https://maps.apple.com/?ll=24.8621536%2C67.0676295&q=Grand+Palace"},"names":{"ur":"حذیفہ و انابیہ","en":"Huzaifa & Anabia"},"full":{"ur":"حذیفہ فرخ و انابیہ سلمان","en":"Huzaifa Farrukh & Anabia Salman"},"date":{"ur":"۱۷ جنوری ۲۰۲۷ء بروز اتوار","en":"Sunday, 17 January 2027"},"venue":{"ur":"گرینڈ پیلس، شاہراہِ فیصل، کراچی","en":"Grand Palace, Shahrah-e-Faisal, Karachi"},"times":{"ur":"اجتماع ۱۰:۰۰ شب، عشائیہ ۱۰:۳۰ شب","en":"Gathering 10:00 pm, dinner 10:30 pm"},"contact":null,"rsvp":false,"cardQr":{"kind":"map","sample":false}}</script>
+<script type="application/json" id="event-data">{"start":"2027-01-17T22:00:00+05:00","meal":"2027-01-17T22:30:00+05:00","tz":"Asia/Karachi","title":"Walima: Huzaifa & Anabia","ics":"walima-huzaifa-anabia.ics","siteUrl":"https://walima-huzaifa-2027.vercel.app/","links":{"google":"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima%3A+Huzaifa+%26+Anabia&dates=20270117T170000Z%2F20270117T170000Z&details=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi&ctz=Asia%2FKarachi","outlook":"https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","office":"https://outlook.office.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=Walima%3A+Huzaifa+%26+Anabia&startdt=2027-01-17T17%3A00%3A00.000Z&enddt=2027-01-17T17%3A00%3A00.000Z&body=Walima+of+Huzaifa+Farrukh+%26+Anabia+Salman.%0AGathering+10%3A00+PM%2C+Dinner+10%3A30+PM+%28Pakistan+time%29.%0AGrand+Palace%2C+Shahrah-e-Faisal%2C+Karachi.%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fno3qevQeuReFauoh6%0AInvitation%3A+https%3A%2F%2Fwalima-huzaifa-2027.vercel.app%2F&location=Grand+Palace%2C+Shahrah-e-Faisal%2C+Karachi","map":"https://maps.app.goo.gl/no3qevQeuReFauoh6","directions":"https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295","apple":"https://maps.apple.com/?ll=24.8621536%2C67.0676295&q=Grand+Palace"},"names":{"ur":"حذیفہ و انابیہ","en":"Huzaifa & Anabia"},"full":{"ur":"حذیفہ فرخ و انابیہ سلمان","en":"Huzaifa Farrukh & Anabia Salman"},"date":{"ur":"۱۷ جنوری ۲۰۲۷ء بروز اتوار","en":"Sunday, 17 January 2027"},"venue":{"ur":"گرینڈ پیلس، شاہراہِ فیصل، کراچی","en":"Grand Palace, Shahrah-e-Faisal, Karachi"},"times":{"ur":"اجتماع ۱۰:۰۰ شب، عشائیہ ۱۰:۳۰ شب","en":"Gathering 10:00 PM, Dinner 10:30 PM"},"contact":null,"rsvp":false,"cardQr":{"kind":"map","sample":false}}</script>
 <script>
 (() => {
   'use strict';
@@ -303,7 +305,7 @@
   /* ---------- message templates ---------- */
   const DEFAULT_TPL = {
     ur: 'السلام علیکم {salute} {name}،\n\n{names} کی تقریبِ ولیمہ میں آپ کو دعوت دی جاتی ہے۔\n{date}\n{time}\n{venue}\n\nدعوت نامہ: {link}\n\nآپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت ہوں گی۔',
-    en: 'Assalamu alaikum {salute} {name},\n\nYou are warmly invited to the walima of {names}.\n{date}\n{time}\n{venue}\n\nYour invitation: {link}\n\nYour presence and prayers would mean a great deal to us.',
+    en: 'Assalam Alaikum {salute} {name},\n\nYou are warmly invited to the Walima of {names}.\n{date}\n{time}\n{venue}\n\nYour invitation: {link}\n\nYour presence and prayers would mean a great deal to us.',
   };
   const tplUr = $('#tpl-ur'), tplEn = $('#tpl-en');
   tplUr.value = store.get('tpl.ur', DEFAULT_TPL.ur);
@@ -381,13 +383,24 @@
 
   /* ---------- bulk ---------- */
   const input = $('#b-input');
+  // The list reads left to right. Digits after an Urdu name would join the Urdu run and swap round
+  // ("0300 1234567" shown as "1234567 0300"); an invisible left-to-right mark after each separator keeps
+  // every column in place. Added when text is pasted or the box is left, never while typing.
+  const showLtr = () => {
+    const v = input.value.replace(/([|\t])(?!\u200e)/g, '$1\u200e');
+    if (v !== input.value) input.value = v;
+  };
   input.value = store.get('bulk', '');
+  showLtr();
+  input.addEventListener('paste', () => setTimeout(showLtr, 0));
+  input.addEventListener('blur', showLtr);
   let guests = [];
   let sent = store.get('sent', {});
   const keyOf = (g) => `${g.name}|${waNumber(g.phone)}`;
 
   function parseBulk(text) {
-    return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
+    // direction marks only shape how the list is shown (see showLtr); they are not part of the data
+    return text.replace(/[\u200e\u200f]/g, '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
       // split on single separators so empty columns (two tabs in a row) keep their place
       const parts = (line.includes('|') ? line.split('|') : line.split('\t')).map((p) => p.trim());
       const g = guestFrom(parts[0], parseSal(parts[2]), !!(parts[2] || '').trim());

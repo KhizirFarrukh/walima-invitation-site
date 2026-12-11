@@ -17,12 +17,12 @@
   "couple": {
     "groom": {
       "ur": { "honorific": "عزیزم", "name": "حذیفہ فرخ", "lineage": ["ولد شیخ محمد فرخ چاؤلہ", "خلف ڈاکٹر ایس ایم صدیق چاؤلہ (مرحوم)"] },
-      "en": { "honorific": "", "name": "Huzaifa Farrukh", "lineage": ["son of Sheikh Muhammad Farrukh Chawla", "grandson of Dr S. M. Siddiq Chawla (late)"] },
+      "en": { "honorific": "", "name": "Huzaifa Farrukh", "lineage": ["Son of Sheikh Muhammad Farrukh Chawla", "Grandson of Dr S. M. Siddiq Chawla (late)"] },
       "short": { "ur": "حذیفہ", "en": "Huzaifa" }
     },
     "bride": {
       "ur": { "honorific": "عزیزی", "name": "انابیہ سلمان", "lineage": ["بنت جناب سلمان نسیم پیٹرول والے", "خلف محمد نسیم پیٹرول والے"] },
-      "en": { "honorific": "", "name": "Anabia Salman", "lineage": ["daughter of Mr Salman Naseem Petrol Wale", "granddaughter of Muhammad Naseem Petrol Wale"] },
+      "en": { "honorific": "", "name": "Anabia Salman", "lineage": ["Daughter of Mr Salman Naseem Petrol Wale", "Granddaughter of Muhammad Naseem Petrol Wale"] },
       "short": { "ur": "انابیہ", "en": "Anabia" }
     }
   },
@@ -51,8 +51,8 @@
       "date": "17 January 2027",
       "weekday": "Sunday",
       "dateLine": "Sunday, 17 January 2027",
-      "startTime": "10:00 pm",
-      "mealTime": "10:30 pm",
+      "startTime": "10:00 PM",
+      "mealTime": "10:30 PM",
       "startLabel": "Gathering",
       "mealLabel": "Dinner",
       "audience": "For gentlemen and ladies"

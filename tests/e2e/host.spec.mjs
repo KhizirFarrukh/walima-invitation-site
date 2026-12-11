@@ -24,7 +24,7 @@ test.describe('host tool', () => {
     await page.locator('label:has(input[value="en"])').click();
     expect(new URL(await page.locator('#s-link').textContent()).searchParams.has('lang')).toBe(false); // English is the default
     await expect(preview).toHaveAttribute('dir', 'ltr');
-    await expect(preview).toContainText('walima of Huzaifa Farrukh & Anabia Salman');
+    await expect(preview).toContainText('Walima of Huzaifa Farrukh & Anabia Salman');
     // preview and print open the local pages with the same guest
     expect(await page.locator('#s-open').getAttribute('href')).toMatch(/^\.\/\?to=/);
     expect(await page.locator('#s-card').getAttribute('href')).toMatch(/^card\.html\?to=.+&s=mm$/);

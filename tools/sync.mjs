@@ -63,7 +63,7 @@ function runtimeData() {
     venue: { ur: `${cfg.venue.ur.name}، ${cfg.venue.ur.address}`, en: `${cfg.venue.en.name}, ${cfg.venue.en.address}` },
     times: {
       ur: `${cfg.display.ur.startLabel} ${cfg.display.ur.startTime}، ${cfg.display.ur.mealLabel} ${cfg.display.ur.mealTime}`,
-      en: `${cfg.display.en.startLabel} ${cfg.display.en.startTime}, ${cfg.display.en.mealLabel.toLowerCase()} ${cfg.display.en.mealTime}`,
+      en: `${cfg.display.en.startLabel} ${cfg.display.en.startTime}, ${cfg.display.en.mealLabel} ${cfg.display.en.mealTime}`,
     },
     contact: cfg.contact.show ? { phone: cfg.contact.phone, whatsapp: cfg.contact.whatsapp, name: cfg.contact.name } : null,
     rsvp: !!cfg.features.rsvp,
