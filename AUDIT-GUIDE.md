@@ -425,6 +425,10 @@ took over 30 s. The site added two delays, both now fixed:
 - every asset was re-checked with the server on every visit (Vercel's default `max-age=0`). Fonts are now cached for
   a year and pictures for an hour (§7.1).
 
+Checked live after the deploy (commit 7576035): fonts answer `max-age=31536000, immutable`, pictures `max-age=3600,
+stale-while-revalidate=86400`, pages and the `.ics` `max-age=0, must-revalidate`; the live Share button hands a
+311 KB JPEG to the share menu with no console errors; `verify:prod` passes.
+
 Still open: the Urdu font files are large (Nastaliq 239 KB, Gulzar 209 KB). Subsetting them to the letters Urdu
 needs would cut a first visit on a slow connection; it needs `fonttools` and a check that every guest name still
 renders (§13 L8).
@@ -482,7 +486,7 @@ Performance and LCP are **below target**; see §13 for the cause and the options
 
 | Layer | Runner | Files | Count |
 |---|---|---|---|
-| Unit and static | `node --test` | `tests/unit/*.test.mjs` | 50 |
+| Unit and static | `node --test` | `tests/unit/*.test.mjs` | 52 |
 | End-to-end | Playwright | `tests/e2e/*.spec.mjs` | 932 runs across projects (769 executed, 163 skipped by design) |
 | Visual baselines | Playwright `toHaveScreenshot` | `tests/e2e/visual.spec.mjs` | the card; the hero and programme in English light and Urdu dark |
 | PDF probe (optional) | Python + PyMuPDF | `tests/lib/pdf_probe.py` | page sizes, embedded fonts and page renders of the print PDFs; used by the PR-* and QR-04 print tests |
