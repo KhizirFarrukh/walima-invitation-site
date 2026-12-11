@@ -8,7 +8,7 @@
     --ink-900: #1F1A12; --ink-700: #3A2E15; --ink-500: #5B4D33; --line: #E3D3A8;
     --font-ur: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Gulzar', serif;
     --font-ur-display: 'Gulzar', 'Noto Nastaliq Urdu', serif;
-    --font-en-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-en-display: 'Cormorant Garamond', 'CG Fallback Iowan', 'CG Fallback Palatino', 'CG Fallback Georgia', 'CG Fallback Noto', 'CG Fallback Times', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
     --font-naskh: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
     --foil-light: linear-gradient(180deg, #F6E7BC 0%, #E2C47C 38%, #C29A45 62%, #EBD49A 100%);
     --foil: linear-gradient(180deg, #E4C77F 0%, #C9A24A 34%, #93702A 60%, #C49A45 82%, #E2C27A 100%);

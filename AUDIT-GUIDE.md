@@ -90,10 +90,10 @@ npm run verify:prod               # 5. checks the LIVE site: headers, private fi
 | `sync:check` | "everything already up to date" |
 | `test:unit` | 52 pass, 0 fail |
 | `validate` | no errors |
-| `npm test` | 769 passed, 163 skipped, 0 failed (on a busy machine, re-run the load-sensitive tests of §10.6 with `--last-failed --workers=2` before treating a failure as real) |
+| `npm test` | 817 passed, 169 skipped, 0 failed (on a busy machine, re-run the load-sensitive tests of §10.6 with `--last-failed --workers=2` before treating a failure as real) |
 | `verify:prod` | "all checks passed" |
 
-The 163 skipped runs are by design. Some tests run only in the engines they measure, for example pixel measurement
+The 169 skipped runs are by design. Some tests run only in the engines they measure, for example pixel measurement
 in Chromium. Some projects run only the `@layout` tests (§10.2). A skip is always explicit: `test.skip(…, 'reason')`
 with a reason.
 
@@ -136,7 +136,7 @@ tests/
   lib/qr-decode.mjs      two independent QR decoders (jsQR and ZXing)
   lib/pdf_probe.py       inspects generated PDFs (page sizes, embedded fonts, page renders)
 plans/                   the specification: brief, research, design system, architecture, copy, test strategy,
-                         work plan, change plans 11–16, progress log, real-device checklist
+                         work plan, change plans 11–17, progress log, real-device checklist
 reference/original-card-template.html   the first card template, kept for reference (not deployed)
 .github/workflows/sync.yml              runs the sync when event.config.json is edited on github.com
 vercel.json  .vercelignore              hosting config: output directory, headers, upload allow-list
@@ -243,6 +243,7 @@ run step 3; see §13.
 
 | Feature | Behaviour | Tests |
 |---|---|---|
+| Hero and its arch (plan 17) | The bismillah, the label, the two names, date, venue, countdown and buttons inside a gold double arch.<br>• **The arch keeps its shape:** `drawArch` redraws both lines in the arch's own pixels whenever its size changes (`ResizeObserver`). The point is always 176/300 of the width tall; the straight sides run down to whatever height the content needs. Without JS the original stretched drawing remains.<br>• **Nothing touches the lines:** the side padding is the inner line's position (26/300 of the width) plus `--arch-air` (0.8 rem). Measured on the painted ink, the closest anything comes is 12.6 px, at 320–1280 px, in both languages, with the web fonts and without, and with long guest names.<br>• **One layout whatever the language or font:** each name on one line (`nowrap`, sized to the content width); the venue as name, then address; the buttons in one column of equal width; the countdown as three equal chips. Width-matched local fallbacks for Cormorant Garamond (`CG Fallback …`, `size-adjust`) keep the layout when the web font arrives late. A language switch and back gives the fresh-load layout to within 1 px.<br>• Focus moved by the page (`tabindex="-1"`: the names after the envelope, the letter section) shows no outline; real controls keep their ring. | HR-01…06, VR-02 |
 | Envelope intro | On a first visit, a full-screen envelope; the page behind is `inert`. A tap on the seal opens it in about 1.7 s; Skip, Escape, or a second tap finish at once. Reduced motion: a 250 ms fade. It is skipped on later visits (`walima-opened`), forced with `?intro=1`, and replayable from the footer. | IN-01…08, MO-01, MO-03 |
 | Scroll cue | Appears after the intro, about 1.3 s once the hero has settled: "Scroll down" / «نیچے اسکرول کریں» with a gold star gliding down a thread to a chevron, pinned to the bottom of the screen. Four cycles, then still. Gone at the first scroll of more than 24 px; never on `?cal` / `?map` links or a page that opens scrolled. `aria-hidden` and `pointer-events: none`, so taps pass through. | SC-01…06, MO-02 |
 | Language | English by default. Switch "English / اردو" in the top bar, the envelope and the footer. Precedence: cookie → `?lang=` → English. Switches in place, section by section, with no reload; `translate="no"` and `notranslate` stop browser auto-translation. | LG-01…10, I18-01…06 |
@@ -408,7 +409,7 @@ the site.
 ## 9. Performance and budgets
 
 **Payload budget (brief G7):** HTML + CSS + JS ≤ 150 KB uncompressed, fonts and images excluded, and the whole
-invitation page ≤ 42 KB gzipped; the card page ≤ 70 KB.
+invitation page ≤ 43 KB gzipped; the card page ≤ 70 KB.
 - ST-03 enforces both. The raw count excludes the synced `@font-face` block (font declarations) and the generated
   inline QR SVGs, which are pictures. The icon sprite is still counted.
 - **Changed in plan 14 (11 December 2026):** the raw limit was 130 KB. The big timer, the growing vines and the card
@@ -417,6 +418,8 @@ invitation page ≤ 42 KB gzipped; the card page ≤ 70 KB.
   limit was added because that is what travels: about 40 KB, up from 36.5 KB.
 - **Changed in plan 16:** 145 → 150 KB raw for the card Share button and its fallbacks (about 4 KB). Gzipped: 40.7 KB,
   still within 42 KB.
+- **Changed in plan 17:** gzipped 42 → 43 KB for the width-matched fallback `@font-face` rules (about 1.6 KB raw;
+  that block counts toward the gzip limit).
 
 **Slow connections (plan 16).** On 11 December 2026 the owner saw an empty card preview and a slow page on a desktop
 on a slow connection. `curl` from that machine got 6–12 KB/s from the Vercel edge, so the 209 KB Gulzar font alone
@@ -437,7 +440,10 @@ renders (§13 L8).
 
 **Fonts:**
 - self-hosted woff2 subsets with `unicode-range`, so a browser fetches only what its text needs;
-- `font-display: swap`;
+- `font-display: swap`, with width-matched local stand-ins for Cormorant Garamond (plan 17): Georgia, Palatino
+  Linotype, Times New Roman, Iowan Old Style and Noto Serif, scaled with `size-adjust` to Cormorant's width
+  (measured for the Windows fonts, estimated for the Apple and Android ones). The hero keeps its layout when the web
+  font arrives;
 - the boot script preloads only the first screen's faces.
 
 **Motion:**
@@ -487,7 +493,7 @@ Performance and LCP are **below target**; see §13 for the cause and the options
 | Layer | Runner | Files | Count |
 |---|---|---|---|
 | Unit and static | `node --test` | `tests/unit/*.test.mjs` | 52 |
-| End-to-end | Playwright | `tests/e2e/*.spec.mjs` | 932 runs across projects (769 executed, 163 skipped by design) |
+| End-to-end | Playwright | `tests/e2e/*.spec.mjs` | 986 runs across projects (817 executed, 169 skipped by design) |
 | Visual baselines | Playwright `toHaveScreenshot` | `tests/e2e/visual.spec.mjs` | the card; the hero and programme in English light and Urdu dark |
 | PDF probe (optional) | Python + PyMuPDF | `tests/lib/pdf_probe.py` | page sizes, embedded fonts and page renders of the print PDFs; used by the PR-* and QR-04 print tests |
 | Real devices | a person | `plans/real-device-checklist.md` | RD-01…24 |
@@ -513,6 +519,7 @@ every test runs under the real CSP.
 | Area | Test IDs |
 |---|---|
 | Smoke, layout | ST-04, ST-05, CA-07, LY-01, LY-01b, LY-02…07 |
+| Hero arch | HR-01…06 |
 | Envelope | IN-01…08 |
 | Motion | MO-01…04 |
 | Language | I18-01…06, LG-01…10 |
@@ -545,6 +552,7 @@ npm run test:quick                                      # android + desktop Chro
 npx playwright test tests/e2e/visual.spec.mjs --update-snapshots   # re-record baselines (deliberate changes only)
 node tools/check-card-ink.mjs [url] [--phone]          # the ink-clearance report for the card, any URL
 node tools/check-card-spacing.mjs [url]                 # the word-spacing report for the card (column/clear, in em)
+node tools/check-hero-arch.mjs [url] [widths] [query]    # the hero's clearance from the arch line, per width, language and font state
 ```
 
 ### 10.5 Tests that measure pixels, and why
@@ -671,6 +679,8 @@ Each line: what to check → how → expected result.
   - the host list reads "Feroz Mehmood" / «فیروز محمود» and "Sheikh Muhammad Farrukh Chawla" / «شیخ محمد فرخ چاؤلہ»;
   - the photography note concerns the bride;
   - the times read «۱۰:۰۰ بجے شب» / "10:00 PM", and the English title says "Valima".
+- [ ] Nothing in the hero touches the arch → `node tools/check-hero-arch.mjs http://localhost:4173` (with
+  `npm run serve` running) → every line at least 10 px; HR-01…06 pass.
 - [ ] The card's words are evenly spaced → `node tools/check-card-spacing.mjs http://localhost:4173/card.html` (with
   `npm run serve` running) → every `column/clear` pair has clear ink of at least 0.2 em. CD-16 passes.
 
@@ -694,7 +704,7 @@ Each line: what to check → how → expected result.
   envelope, the card and the host tool.
 
 **Process**
-- [ ] Every change has a plan → `plans/11-…` to `plans/16-…` describe the decisions, specifications and
+- [ ] Every change has a plan → `plans/11-…` to `plans/17-…` describe the decisions, specifications and
   tests.
 - [ ] The history is traceable → `git log --oneline`; `plans/progress-log.md` records each batch with its results.
 - [ ] Generated files are committed and current → `git status` is clean after `npm run sync && npm run images`, apart
@@ -717,6 +727,7 @@ Each line: what to check → how → expected result.
 | Growing vines, smoother scrolling, the card buttons, the big timer, «شیخ» | `plans/14-vine-scroll-card-timer.md` |
 | Card wording («بتقریب», «بجے», «بمقام», the QR caption), even word spacing, the bismillah, the colon, "Valima" / "Walay" | `plans/15-card-wording-and-spacing.md` |
 | The card Share button, the site Share button also copying, the preview stand-in, caching | `plans/16-share-card-and-speed.md` |
+| The hero arch: no focus ring, nothing touching the lines, one layout whatever the language or font | `plans/17-hero-arch-clearance.md` |
 | What changed when, with test results | `plans/progress-log.md` |
 | Real-phone checks for a person | `plans/real-device-checklist.md` |
 | Owner-facing how-to (editing, deploying) | `README.md` |

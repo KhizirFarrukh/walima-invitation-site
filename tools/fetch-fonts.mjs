@@ -53,5 +53,18 @@ for (const [, subset, body] of blocks) {
 
 const header = `/* Self-hosted fonts (SIL Open Font License), made by tools/fetch-fonts.mjs.
    npm run sync copies this block into every page (between the fonts:start / fonts:end markers). */\n`;
-writeFileSync(path.join(ROOT, 'tools', 'fonts.css'), header + rules.join('\n') + '\n');
+const FALLBACKS = `/* Cormorant Garamond stand-ins scaled to its width, so the hero keeps its layout while the web font loads (plan 17).
+   Measured on the hero names and date (Windows fonts); Iowan Old Style and Noto Serif estimated. */
+@font-face { font-family: 'CG Fallback Iowan'; font-weight: 300 500; src: local('Iowan Old Style Roman'), local('IowanOldStyle-Roman'); size-adjust: 85%; }
+@font-face { font-family: 'CG Fallback Iowan'; font-weight: 600 800; src: local('Iowan Old Style Bold'), local('IowanOldStyle-Bold'); size-adjust: 82%; }
+@font-face { font-family: 'CG Fallback Palatino'; font-weight: 300 500; src: local('Palatino Linotype'), local('PalatinoLinotype-Roman'); size-adjust: 87%; }
+@font-face { font-family: 'CG Fallback Palatino'; font-weight: 600 800; src: local('Palatino Linotype Bold'), local('PalatinoLinotype-Bold'); size-adjust: 85%; }
+@font-face { font-family: 'CG Fallback Georgia'; font-weight: 300 500; src: local('Georgia'); size-adjust: 88%; }
+@font-face { font-family: 'CG Fallback Georgia'; font-weight: 600 800; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 74%; }
+@font-face { font-family: 'CG Fallback Noto'; font-weight: 300 500; src: local('Noto Serif'), local('NotoSerif-Regular'); size-adjust: 85%; }
+@font-face { font-family: 'CG Fallback Noto'; font-weight: 600 800; src: local('Noto Serif Bold'), local('NotoSerif-Bold'); size-adjust: 78%; }
+@font-face { font-family: 'CG Fallback Times'; font-weight: 300 500; src: local('Times New Roman'), local('TimesNewRomanPSMT'); size-adjust: 96%; }
+@font-face { font-family: 'CG Fallback Times'; font-weight: 600 800; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'); size-adjust: 88%; }
+`;
+writeFileSync(path.join(ROOT, 'tools', 'fonts.css'), header + rules.join('\n') + '\n' + FALLBACKS);
 console.log(`${files.size} font files (${Math.round(bytes / 1024)} KB) in site/assets/fonts, ${rules.length} @font-face rules in tools/fonts.css`);

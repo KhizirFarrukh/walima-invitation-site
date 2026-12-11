@@ -50,6 +50,18 @@
 @font-face { font-family: 'Noto Nastaliq Urdu'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/noto-nastaliq-urdu-400-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
 @font-face { font-family: 'Noto Nastaliq Urdu'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/noto-nastaliq-urdu-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Noto Nastaliq Urdu'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/noto-nastaliq-urdu-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Cormorant Garamond stand-ins scaled to its width, so the hero keeps its layout while the web font loads (plan 17).
+   Measured on the hero names and date (Windows fonts); Iowan Old Style and Noto Serif estimated. */
+@font-face { font-family: 'CG Fallback Iowan'; font-weight: 300 500; src: local('Iowan Old Style Roman'), local('IowanOldStyle-Roman'); size-adjust: 85%; }
+@font-face { font-family: 'CG Fallback Iowan'; font-weight: 600 800; src: local('Iowan Old Style Bold'), local('IowanOldStyle-Bold'); size-adjust: 82%; }
+@font-face { font-family: 'CG Fallback Palatino'; font-weight: 300 500; src: local('Palatino Linotype'), local('PalatinoLinotype-Roman'); size-adjust: 87%; }
+@font-face { font-family: 'CG Fallback Palatino'; font-weight: 600 800; src: local('Palatino Linotype Bold'), local('PalatinoLinotype-Bold'); size-adjust: 85%; }
+@font-face { font-family: 'CG Fallback Georgia'; font-weight: 300 500; src: local('Georgia'); size-adjust: 88%; }
+@font-face { font-family: 'CG Fallback Georgia'; font-weight: 600 800; src: local('Georgia Bold'), local('Georgia-Bold'); size-adjust: 74%; }
+@font-face { font-family: 'CG Fallback Noto'; font-weight: 300 500; src: local('Noto Serif'), local('NotoSerif-Regular'); size-adjust: 85%; }
+@font-face { font-family: 'CG Fallback Noto'; font-weight: 600 800; src: local('Noto Serif Bold'), local('NotoSerif-Bold'); size-adjust: 78%; }
+@font-face { font-family: 'CG Fallback Times'; font-weight: 300 500; src: local('Times New Roman'), local('TimesNewRomanPSMT'); size-adjust: 96%; }
+@font-face { font-family: 'CG Fallback Times'; font-weight: 600 800; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'); size-adjust: 88%; }
 /* fonts:end */
 </style>
 <script>
@@ -104,7 +116,7 @@
     --ink-900: #1F1A12; --ink-700: #3A2E15; --ink-500: #5B4D33; --line: #E3D3A8;
     --font-ur: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Gulzar', serif;
     --font-ur-display: 'Gulzar', 'Noto Nastaliq Urdu', serif;
-    --font-en-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-en-display: 'Cormorant Garamond', 'CG Fallback Iowan', 'CG Fallback Palatino', 'CG Fallback Georgia', 'CG Fallback Noto', 'CG Fallback Times', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
     --font-naskh: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
     --foil-light: linear-gradient(180deg, #F6E7BC 0%, #E2C47C 38%, #C29A45 62%, #EBD49A 100%);
     --foil: linear-gradient(180deg, #E4C77F 0%, #C9A24A 34%, #93702A 60%, #C49A45 82%, #E2C27A 100%);
@@ -185,6 +197,9 @@
   :root { --focus-ring: var(--emerald-700); }
   :root[data-theme="dark"] { --focus-ring: var(--gold-200); }
   :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
+  /* focus moved by the page (to the names after the envelope, to a section after a link) is for screen readers:
+     no ring around a heading or section (plan 17) */
+  [tabindex="-1"]:focus { outline: none; }
   ::selection { background: var(--gold-200); color: var(--ink-900); }
   [hidden] { display: none !important; }
   /* language switching: only the active language is shown */
@@ -326,39 +341,50 @@
     position: relative; isolation: isolate; overflow: hidden; color: var(--band-text);
     background: var(--band-hero);
     min-block-size: 100svh; display: grid; place-items: center;
-    padding: calc(4.5rem + env(safe-area-inset-top)) 1.25rem 3rem;
+    padding: calc(4.5rem + env(safe-area-inset-top)) 1rem 3rem;
+    container-type: inline-size; /* cqi = the width the arch can take */
   }
   .hero::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); background-size: 64px; opacity: .9; z-index: -1; mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 100%); }
-  .arch { position: relative; inline-size: min(100%, 27rem); padding: clamp(4.25rem, 14vw, 5.75rem) clamp(1.25rem, 6vw, 2.5rem) 2.25rem; text-align: center; }
+  /* The arch (plan 17): drawArch keeps its point in proportion. The inner line is 26/300 of the width in from each
+     side; the content keeps --arch-air clear of it, and the top padding puts the names below the point. */
+  .arch {
+    --aw: min(100cqi, 27rem); --arch-air: .8rem;
+    --cw: calc(var(--aw) * (1 - 2 * 26 / 300) - 2 * var(--arch-air)); /* the content's width */
+    position: relative; inline-size: var(--aw); text-align: center;
+    padding: calc(var(--aw) * .245) calc(var(--aw) * 26 / 300 + var(--arch-air)) 2.25rem;
+  }
   .arch__frame { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; color: var(--band-frame); pointer-events: none; }
   .arch__frame path { vector-effect: non-scaling-stroke; }
   .hero__bismi { font-family: var(--font-ur-display); font-size: 1.35rem; color: var(--band-soft); line-height: 2; }
   .hero__label { margin-block-start: .4rem; }
-  .hero__label [data-lang="ur"] { font-family: var(--font-ur-display); font-size: 1.45rem; color: var(--band-title); }
+  .hero__label [data-lang="ur"] { font-family: var(--font-ur-display); font-size: 1.45rem; line-height: 1.75; color: var(--band-title); }
   .hero__label [data-lang="en"] { font-family: var(--font-ui); font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; color: var(--band-accent); }
   .hero__names { margin-block: 1.25rem 1rem; color: var(--band-strong); }
-  .hero__name { display: block; font-size: clamp(2.1rem, 10.5vw, 3.1rem); line-height: 1.15; text-wrap: balance; }
-  :lang(ur) .hero__name { font-family: var(--font-naskh); font-weight: 700; font-size: clamp(2.6rem, 11.5vw, 3.6rem); line-height: 1.45; }
+  /* each name on one line, sized so the longer name fits with room to spare (plan 17) */
+  .hero__name { display: block; white-space: nowrap; font-size: min(3.1rem, var(--cw) * .135); line-height: 1.15; }
+  :lang(ur) .hero__name { font-family: var(--font-naskh); font-weight: 700; font-size: min(3.1rem, var(--cw) * .2); line-height: 1.35; }
   .hero__name { background: linear-gradient(105deg, transparent 42%, rgb(255 250 235 / .75) 50%, transparent 58%) 160% 0 / 250% 100% no-repeat, var(--name-foil); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--gold-200); padding-inline: .08em;
     /* gradient text is painted only inside the box: cover the tall letters and deep tails («خ», «ن»), give the room back */
     padding-block: .3em .55em; margin-block: -.3em -.55em; }
   :lang(en) .hero__name { font-family: var(--font-en-display); font-weight: 500; }
   .hero__amp { display: block; color: var(--band-accent); font-family: var(--font-en-display); font-style: italic; font-size: 1.6rem; line-height: 1.2; margin-block: .1rem; }
-  :lang(ur) .hero__amp { font-family: var(--font-ur-display); font-style: normal; font-size: 1.25rem; line-height: 1.7; }
+  :lang(ur) .hero__amp { font-family: var(--font-ur-display); font-style: normal; font-size: 1.25rem; line-height: 1.5; }
   .hero__meta { display: grid; gap: .2rem; color: var(--band-text); }
   .hero__date { font-size: 1.15rem; font-weight: 600; color: var(--band-strong); }
-  :lang(en) .hero__date { font-family: var(--font-en-display); font-size: 1.45rem; }
+  :lang(en) .hero__date { font-family: var(--font-en-display); font-size: min(1.45rem, var(--cw) * .092); }
+  .hero__date { white-space: nowrap; }
   .hero__venue { font-size: 1rem; color: var(--band-soft); }
   /* the venue's name and address each stay whole ("Shahrah-e-Faisal" never splits at a hyphen) */
-  .hero__venue [data-bind] { display: inline-block; }
+  /* name, then address: always two lines, the same in both languages and fonts */
+  .hero__venue [data-bind] { display: block; }
+  .hero__venue .hero__sep { display: none; }
+  :lang(ur) .hero__venue { word-spacing: .15em; line-height: 1.8; } /* Nastaliq nearly joins the venue's two words */
   /* the smallest phones: the pointed arch is narrow near the top */
   @media (max-width: 360px) {
-    .hero__name { font-size: 1.85rem; }
-    :lang(ur) .hero__name { font-size: 2.3rem; }
     .hero__label [data-lang="en"] { letter-spacing: .2em; }
   }
   :lang(en) .hero__venue { font-size: .95rem; letter-spacing: .04em; }
-  .hero__countdown { margin-block-start: 1.6rem; }
+  .hero__countdown { margin-block-start: 1.35rem; }
   .countdown__label { margin-block-end: .6rem; color: var(--band-soft); font-size: .95rem; }
   .countdown__note { color: var(--band-soft); font-size: 1rem; max-inline-size: 22rem; margin-inline: auto; }
   .countdown__open { display: grid; inline-size: fit-content; justify-items: center; padding: .35rem .5rem .5rem; margin: -.35rem auto -.5rem; /* a bigger target, same layout */ border: 0; border-radius: var(--radius-l); background: none; color: inherit; font: inherit; cursor: pointer;
@@ -366,11 +392,19 @@
   .countdown__open .countdown__label, .countdown__open .chips { display: flex; }
   .countdown__open .countdown__label { display: block; }
   .countdown__open .chip { transition: border-color var(--dur-2), background-color var(--dur-2); }
+  /* three equal chips that fit inside the arch at any width (plan 17) */
+  .hero__countdown .countdown__open .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; inline-size: min(var(--cw) - .5rem, 15rem); }
+  .hero__countdown .chip { min-inline-size: 0; padding-inline: .2rem; }
+  .hero__countdown .chip__l { letter-spacing: .04em; font-size: min(.75rem, var(--cw) * .052); }
+  :lang(ur) .hero__countdown .chip__l { letter-spacing: 0; font-size: min(.82rem, var(--cw) * .06); }
   @media (hover: hover) { .countdown__open:hover { transform: translateY(-2px); } .countdown__open:hover .chip { border-color: var(--band-frame); background: var(--band-fill-hover); } }
   .countdown__open:active { transform: scale(.98); }
-  .hero__greeting { margin-block-end: 1.1rem; color: var(--band-text); font-size: 1.05rem; }
+  /* in the point of the arch, so narrower than the content below it (plan 17) */
+  .hero__greeting { margin: 0 auto 1.1rem; max-inline-size: calc(var(--cw) * .72); text-wrap: balance; color: var(--band-text); font-size: 1.05rem; }
   .hero__greeting strong { color: var(--band-strong); font-weight: 600; }
-  .hero__cta { margin-block-start: 1.75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+  /* one column of equal buttons, whatever the language, font or width (plan 17) */
+  .hero__cta { margin: 1.4rem auto 0; display: grid; gap: .7rem; inline-size: min(100%, 17rem); }
+  .hero__cta .btn { inline-size: 100%; }
   /* scroll cue: pinned to the bottom of the screen once the invitation is open, gone at the first scroll.
      A gold bead (the four-point star of the pattern) slides down a fine thread to a chevron. Taps pass through. */
   .scroll-cue { --thread: 2.6rem; position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 20; pointer-events: none;
@@ -843,7 +877,7 @@
       </h1>
       <div class="hero__meta hero-item">
         <p class="hero__date"><span data-lang="ur" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</span><span data-lang="en" data-bind="display.en.dateLine">17 January, 2027 (Sunday)</span></p>
-        <p class="hero__venue"><span data-lang="ur"><span data-bind="venue.ur.name">گرینڈ پیلس</span>، <span data-bind="venue.ur.address">شاہراہِ فیصل، کراچی</span></span><span data-lang="en"><span data-bind="venue.en.name">Grand Palace</span>, <span data-bind="venue.en.address">Shahrah-e-Faisal, Karachi</span></span></p>
+        <p class="hero__venue"><span data-lang="ur"><span data-bind="venue.ur.name">گرینڈ پیلس</span><span class="hero__sep">، </span><span data-bind="venue.ur.address">شاہراہِ فیصل، کراچی</span></span><span data-lang="en"><span data-bind="venue.en.name">Grand Palace</span><span class="hero__sep">, </span><span data-bind="venue.en.address">Shahrah-e-Faisal, Karachi</span></span></p>
       </div>
       <div class="hero__countdown hero-item" id="countdown" aria-live="polite">
         <button type="button" class="countdown__open" id="cd-open" aria-haspopup="dialog" aria-controls="timer" hidden>
@@ -1741,6 +1775,27 @@
     new IntersectionObserver(([e]) => { actionsVisible = e.isIntersecting; update(); }, { threshold: 0.2 }).observe(actions);
   }
 
+  /* ---------------- the arch keeps its shape (plan 17) ---------------- */
+  // The markup's arch is stretched to fit, so its point changed with the content. Redrawn here in the arch's own
+  // pixels whenever its size changes: the point scales with the width only, the sides run down to the bottom.
+  const ARCH_LINES = [[14, 176, 104, 74, 52, 10], [26, 180, 114, 82, 66, 26]]; // inset, side top, control points, apex
+  const archBox = $('.arch'), archSvg = $('.arch__frame');
+  function drawArch() {
+    if (!archBox || !archSvg) return;
+    const w = archBox.clientWidth, h = archBox.clientHeight;
+    if (!w || !h) return;
+    const k = w / 300, f = (n) => Math.round(n * 100) / 100;
+    archSvg.setAttribute('viewBox', `0 0 ${f(w)} ${f(h)}`);
+    $$('path', archSvg).forEach((p, i) => {
+      const [x, top, c1, c2x, c2y, apex] = ARCH_LINES[i];
+      const L = x * k, R = w - x * k, mid = w / 2;
+      p.setAttribute('d', `M${f(L)} ${f(h)} V${f(top * k)} C${f(L)} ${f(c1 * k)} ${f(c2x * k)} ${f(c2y * k)} ${f(mid)} ${f(apex * k)}`
+        + ` C${f(w - c2x * k)} ${f(c2y * k)} ${f(R)} ${f(c1 * k)} ${f(R)} ${f(top * k)} V${f(h)}`);
+    });
+  }
+  drawArch();
+  if ('ResizeObserver' in window && archBox) new ResizeObserver(drawArch).observe(archBox);
+
   /* ---------------- hero entrance (M6) ---------------- */
   function heroEntrance() {
     const items = $$('.hero-item');
@@ -1773,7 +1828,7 @@
   // so the moment the envelope opens stays light.
   let archCache = null, archKey = '';
   function archLengths() {
-    const key = `${innerWidth}x${innerHeight}`;
+    const key = `${archBox?.clientWidth}x${archBox?.clientHeight}`;
     if (archCache && archKey === key) return archCache;
     archKey = key;
     archCache = $$('.arch__frame path').map((p) => {

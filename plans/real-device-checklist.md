@@ -35,6 +35,7 @@ Mark each row ✅ (works), ❌ (wrong: add a note and a screenshot) or — (not 
 | RD-22 | Any phone | Tap the **crescent**, then the **sun**; close and reopen | Dark, then light; your choice is remembered | | |
 | RD-23 | Phone set to dark mode (system setting), private tab | Open the link | The page opens dark by itself | | |
 | RD-24 | Chrome on Android with "Translate" enabled | Open the link in Urdu | Chrome does **not** offer to translate the page | | |
+| RD-28 | Android + iPhone, English and اردو | Open the link fresh (first visit: envelope), open it, then switch language twice | No box around the names; no text or button touches the gold arch lines; names and buttons stay where they were | | |
 | RD-25 | Android + iPhone | Card section → **Share** (right of the gold button; left in Urdu) | Share sheet opens with the **card picture**; WhatsApp sends it as an image, with no link | | |
 | RD-26 | Computer · Chrome / Edge (Windows) | Card section → **Share** | The Windows share window opens with the picture (WhatsApp listed if installed) | | |
 | RD-27 | Computer · Firefox | Card section → **Share**, then paste into WhatsApp Web | Toast "Card image copied…"; the picture pastes into the chat | | |

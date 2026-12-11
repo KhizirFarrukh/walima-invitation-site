@@ -188,3 +188,31 @@
   163 skipped, 5 failed. MO-03, DS-01, LG-06 and TM-07 are the known load-sensitive tests and passed when re-run with
   2 workers. SH-04 on the iPhone profile was a race in the test itself (it waited for the picture's download after it
   had finished); it now starts waiting before the scroll and passed 21/21 across all profiles. Total 769 passed, 0 failed.
+
+## 2026-12-11 — Nothing touches the arch; one hero layout ([17](17-hero-arch-clearance.md))
+- **The rectangle around the names** was the focus outline. After the envelope opens, focus moves to the names for
+  screen readers. Focus moved by the page (`tabindex="-1"`) now shows no outline; real controls keep theirs. HR-05.
+- **The arch keeps its shape.** It was a 300 × 440 drawing stretched to the content, so its point grew with the
+  content and the names sat inside the curve. `drawArch` now redraws it in the arch's pixels on every size change:
+  the point scales with the width only, the sides run down to the bottom. HR-06.
+- **Nothing touches the lines.**
+  - The content box was wider than the inner line at every width. The padding is now the inner line's position
+    plus 0.8 rem.
+  - The guest greeting, which sits in the point, is narrower.
+  - The countdown chips are three equal columns that fit.
+  - Measured on the painted ink: from −61 px (worst, before) to at least 12.6 px. That covers 320–1280 px, both
+    languages, with and without the web fonts, and short, long and Urdu guest names. Tool:
+    `tools/check-hero-arch.mjs`. HR-01, HR-02.
+- **One layout whatever the language or font.**
+  - Each name is on one line, sized to the width.
+  - The venue is set as the name, then the address.
+  - The buttons are one column of equal width.
+  - Width-matched local fallbacks for Cormorant Garamond (`size-adjust`) mean a late web font no longer re-wraps
+    the names.
+  - Switching language and back gives the fresh-load layout to within 1 px. HR-03, HR-04.
+- **Fitting a phone screen:** the Urdu names are a little smaller (Amiri at most 3.1 rem), with tighter Urdu line
+  heights. On a 412 × 915 phone the Urdu buttons end at 853 px; English fits 390 × 844 and 412 × 915.
+- **Budget:** gzip limit 42 → 43 KB for the fallback `@font-face` rules.
+- **Results:** unit 52/52; `validate` clean; `sync:check` up to date. Full browser matrix with 4 workers: 816 passed,
+  169 skipped, 1 failed: LG-06, a timing test, at 549 ms against 400 ms under load. It passed 5/5 when re-run alone.
+  Total 817 passed, 0 failed. VR-02 baselines re-recorded; they had still shown the wording from before plan 15.

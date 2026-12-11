@@ -268,6 +268,12 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 | A11Y-05 | Screen-reader spot check (NVDA + Edge, by me; VoiceOver optional, by you) | Sensible reading order and labels |
 | PF-01 | Lighthouse mobile | Perf ≥ 90, A11y ≥ 95, Best Practices ≥ 95 |
 | PF-02 | LCP (slow 4G sim) | ≤ 2.0 s |
+| HR-01 | Hero clearance (plan 17) | Painted ink ≥ 10 px from the inner arch line, both languages, with and without a long guest name |
+| HR-02 | Hero with fonts blocked (plan 17, Chromium) | Same clearance with the fallback fonts; names still one line each |
+| HR-03 | Hero layout (plan 17) | Each name on one line; buttons one column of equal width; venue name and address one line each |
+| HR-04 | Language round trip (plan 17) | Switching language and back gives the fresh-load layout within 1 px, arch included |
+| HR-05 | Focus after the envelope (plan 17) | The names have focus with no outline; Tab reaches a control with a visible ring |
+| HR-06 | Arch proportions (plan 17) | The point is 176/300 (inner 180/300) of the width tall whatever the content height; the sides reach the bottom |
 | PF-03 | Card preview never blank (plan 16) | Not lazy; requested with the page; a `data:` stand-in (< 1.5 KB) fills the frame until the picture loads |
 | LG-01…10 | English default, language switch, cookies, no flash, speed, reveal, a11y, fonts warm-up, card untouched | See [11](11-language-and-theme.md) §7 |
 | TH-01…06 | Dark mode: default from the system, toggle + cookie, contrast, print, QR, theme colour | See [11](11-language-and-theme.md) §7 |

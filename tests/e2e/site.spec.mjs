@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import sharp from 'sharp';
 import { test, expect, openPage, fontsReady, patchEventData, eventData, isMobile, revealAll, foilShortfall } from './helpers.mjs';
+import { archInk } from '../lib/arch-ink.mjs';
 
 const isPhone = (page) => page.viewportSize().width < 768;
 const project = () => test.info().project.name;
@@ -1496,6 +1497,123 @@ test.describe('card preview loading', () => {
       || [...document.images].some((i) => i.src.endsWith('card-preview.webp') && !i.complete))).toBe(true);
     release();
     await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth)).toBe(720);
+  });
+});
+
+/* ================================================================ hero arch (plan 17) */
+test.describe('hero arch', () => {
+  // the page settled: web fonts in (unless blocked), entrance finished
+  async function settle(page) {
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+    await page.evaluate(() => document.getAnimations().forEach((a) => { try { a.finish(); } catch (e) { /* endless */ } }));
+    // two frames, so the arch has been redrawn for the final size (it is redrawn before paint)
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  }
+  const blockFonts = (page) => page.route('**/*.woff2', (r) => r.abort());
+  // positions that must not change: the names, date, venue lines, chips and buttons
+  const heroLayout = (page) => page.evaluate(() => [...document.querySelectorAll('.hero__name, .hero__date, .hero__venue [data-bind], .chip, .hero__cta .btn')]
+    .filter((e) => e.getClientRects().length && !e.closest('[hidden]'))
+    .map((e) => { const r = e.getBoundingClientRect(); return [e.className, Math.round(r.left), Math.round(r.top + scrollY), Math.round(r.width), Math.round(r.height)]; }));
+
+  for (const lang of ['en', 'ur']) {
+    test(`HR-01 nothing in the hero comes within 10 px of the arch's inner line (${lang}; with a long guest name too)`, async ({ page }) => {
+      for (const q of ['', 'to=Muhammad%20Abdullah%20Rehman%20Siddiqui&s=m']) {
+        await openPage(page, q, { lang });
+        await settle(page);
+        const r = await archInk(page);
+        expect(r.rowsWithInk, 'the check sees the content').toBeGreaterThan(200);
+        expect(r.min, `closest: ${JSON.stringify(r.worst)}`).toBeGreaterThanOrEqual(10);
+      }
+    });
+
+    test(`HR-02 the same with the web fonts blocked (a slow connection), and the same layout as with them (${lang})`, async ({ page, browserName }) => {
+      chromiumOnly(browserName, 'one engine is enough for the fallback fonts');
+      await blockFonts(page);
+      await openPage(page, '', { lang });
+      await settle(page);
+      const r = await archInk(page);
+      expect(r.min, `closest: ${JSON.stringify(r.worst)}`).toBeGreaterThanOrEqual(10);
+      // each name on one line, buttons in one column, as with the web fonts
+      const lines = await page.evaluate((l) => [...document.querySelectorAll(`#hero-names [data-lang="${l}"] .hero__name`)].map((e) => {
+        const g = document.createRange(); g.selectNodeContents(e);
+        return new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size;
+      }), lang);
+      expect(lines).toEqual([1, 1]);
+    });
+
+    test(`HR-03 each name on one line; the buttons one column of equal width (${lang})`, async ({ page }) => {
+      await openPage(page, '', { lang });
+      await settle(page);
+      const lines = await page.evaluate((l) => [...document.querySelectorAll(`#hero-names [data-lang="${l}"] .hero__name`)].map((e) => {
+        const g = document.createRange(); g.selectNodeContents(e);
+        return new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size;
+      }), lang);
+      expect(lines).toEqual([1, 1]);
+      const btns = await page.locator('.hero__cta .btn').evaluateAll((bs) => bs.filter((b) => b.getClientRects().length).map((b) => { const r = b.getBoundingClientRect(); return [r.left, r.top, r.width]; }));
+      expect(btns.length).toBeGreaterThanOrEqual(2);
+      for (const [x, , w] of btns) { expect(Math.abs(x - btns[0][0])).toBeLessThan(1); expect(Math.abs(w - btns[0][2])).toBeLessThan(1); }
+      for (let i = 1; i < btns.length; i++) expect(btns[i][1]).toBeGreaterThan(btns[i - 1][1] + 20);
+      // the venue: name, then address, each on its own line
+      const venue = await page.locator(`.hero__venue [data-lang="${lang}"] [data-bind]`).evaluateAll((es) => es.map((e) => e.getClientRects().length));
+      expect(venue).toEqual([1, 1]);
+    });
+  }
+
+  test('HR-04 switching language and back gives exactly the layout of a fresh load', async ({ page }) => {
+    for (const [first, other] of [['en', 'ur'], ['ur', 'en']]) {
+      await page.context().clearCookies(); // a switch saves the language, which then outranks ?lang=
+      await openPage(page, '', { lang: first });
+      expect(await page.evaluate(() => document.documentElement.lang)).toBe(first);
+      await settle(page);
+      const fresh = await heroLayout(page);
+      const arch = await page.locator('.arch__frame path').evaluateAll((ps) => ps.map((p) => p.getAttribute('d')));
+      for (let i = 0; i < 2; i++) {
+        await page.evaluate((l) => window.Walima.setLang(l), other);
+        await settle(page);
+        await page.evaluate((l) => window.Walima.setLang(l), first);
+        await settle(page);
+      }
+      const again = await heroLayout(page);
+      expect(again.length).toBe(fresh.length);
+      again.forEach((a, i) => a.slice(1).forEach((v, k) => expect(Math.abs(v - fresh[i][k + 1]), `${a[0]} ${['x', 'y', 'w', 'h'][k]}`).toBeLessThanOrEqual(1)));
+      expect(await page.locator('.arch__frame path').evaluateAll((ps) => ps.map((p) => p.getAttribute('d')))).toEqual(arch);
+    }
+  });
+
+  test('HR-05 after the envelope opens the names have the focus, with no outline around them', async ({ page }) => {
+    await page.goto('/?lang=en');
+    await page.locator('#seal').click();
+    await expect(page.locator('#intro')).toBeHidden();
+    await expect(page.locator('#hero-names')).toBeFocused();
+    const o = await page.locator('#hero-names').evaluate((e) => { const c = getComputedStyle(e); return [c.outlineStyle, c.outlineWidth]; });
+    expect(o[0] === 'none' || o[1] === '0px', `outline ${o}`).toBe(true);
+    // real controls keep their ring
+    await page.keyboard.press('Tab');
+    const ring = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
+    expect(ring).not.toBe('none');
+  });
+
+  test('HR-06 the point of the arch keeps its proportions whatever the content height', async ({ page }) => {
+    const shape = () => page.evaluate(() => {
+      const a = document.querySelector('.arch'), [outer, inner] = document.querySelectorAll('.arch__frame path');
+      const num = (d) => d.match(/-?\d+(\.\d+)?/g).map(Number);
+      return { w: a.clientWidth, h: a.clientHeight, outer: num(outer.getAttribute('d')), inner: num(inner.getAttribute('d')), vb: document.querySelector('.arch__frame').getAttribute('viewBox') };
+    });
+    const seen = [];
+    for (const q of ['', 'to=Ali&s=m', 'to=Muhammad%20Abdullah%20Rehman%20Siddiqui&s=m']) {
+      await openPage(page, q, { lang: 'ur' });
+      await settle(page);
+      const s = await shape();
+      expect(s.vb).toBe(`0 0 ${Math.round(s.w * 100) / 100} ${Math.round(s.h * 100) / 100}`);
+      // M x h V top: the straight side ends where the drawing's does (176/300 and 180/300 of the width)
+      expect(Math.abs(s.outer[2] - (176 * s.w) / 300)).toBeLessThan(0.6);
+      expect(Math.abs(s.inner[2] - (180 * s.w) / 300)).toBeLessThan(0.6);
+      expect(Math.abs(s.outer[1] - s.h)).toBeLessThan(0.6); // down to the bottom
+      seen.push(s);
+    }
+    expect(new Set(seen.map((s) => s.h)).size, 'the content heights differ').toBeGreaterThan(1);
+    expect(new Set(seen.map((s) => s.outer[2])).size, 'the point does not').toBe(1);
   });
 });
 
