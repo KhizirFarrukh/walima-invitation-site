@@ -230,15 +230,15 @@
     <!-- دولہا ‹ہمراہ› دلہن -->
     <div class="couple">
       <div class="person">
-        <div class="person__line"><span class="person__hon">عزیزم</span> <span class="person__name">حذیفہ فرخ</span></div>
-        <div class="person__lineage">ولد شیخ محمد فرخ چاؤلہ</div>
-        <div class="person__lineage">خلف ڈاکٹر ایس ایم صدیق چاؤلہ (مرحوم)</div>
+        <div class="person__line"><span class="person__hon" data-bind="couple.groom.ur.honorific">عزیزم</span> <span class="person__name" data-bind="couple.groom.ur.name">حذیفہ فرخ</span></div>
+        <div class="person__lineage" data-bind="couple.groom.ur.lineage.0">ولد شیخ محمد فرخ چاؤلہ</div>
+        <div class="person__lineage" data-bind="couple.groom.ur.lineage.1">خلف ڈاکٹر ایس ایم صدیق چاؤلہ (مرحوم)</div>
       </div>
       <div class="with"><span>ہمراہ</span></div>
       <div class="person">
-        <div class="person__line"><span class="person__hon">عزیزی</span> <span class="person__name">انابیہ سلمان</span></div>
-        <div class="person__lineage">بنت جناب سلمان نسیم پیٹرول والے</div>
-        <div class="person__lineage">خلف محمد نسیم پیٹرول والے</div>
+        <div class="person__line"><span class="person__hon" data-bind="couple.bride.ur.honorific">عزیزی</span> <span class="person__name" data-bind="couple.bride.ur.name">انابیہ سلمان</span></div>
+        <div class="person__lineage" data-bind="couple.bride.ur.lineage.0">بنت جناب سلمان نسیم پیٹرول والے</div>
+        <div class="person__lineage" data-bind="couple.bride.ur.lineage.1">خلف محمد نسیم پیٹرول والے</div>
       </div>
     </div>
 
@@ -249,14 +249,14 @@
     <div class="lower">
       <div class="hosts">
         <div class="hosts__group">
-          <div class="hosts__title">چشم براہ</div>
-          <div class="hosts__name">عزیز و اقارب</div>
+          <div class="hosts__title" data-bind="hosts.awaiting.ur.title">چشم براہ</div>
+          <div class="hosts__name" data-bind="hosts.awaiting.ur.names.0">عزیز و اقارب</div>
         </div>
         <div class="hosts__group">
-          <div class="hosts__title">متمنی شرکت</div>
-          <div class="hosts__name">اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ</div>
-          <div class="hosts__name">اہلیہ فیروز محمد پلاسٹک والے</div>
-          <div class="hosts__name">اہلیہ و جناب محمد فرخ چاؤلہ</div>
+          <div class="hosts__title" data-bind="hosts.hoping.ur.title">متمنی شرکت</div>
+          <div class="hosts__name" data-bind="hosts.hoping.ur.names.0">اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ</div>
+          <div class="hosts__name" data-bind="hosts.hoping.ur.names.1">اہلیہ فیروز محمود پلاسٹک والے</div>
+          <div class="hosts__name" data-bind="hosts.hoping.ur.names.2">اہلیہ و جناب محمد فرخ چاؤلہ</div>
         </div>
       </div>
 
@@ -264,15 +264,15 @@
 
       <div class="prog">
         <div class="prog__head">پروگرام ان شاء اللہ تعالیٰ</div>
-        <div class="prog__aud">( برائے احباب و خواتین )</div>
-        <div class="prog__date">۱۷ جنوری ۲۰۲۷ء بروز اتوار</div>
+        <div class="prog__aud">( <span data-bind="display.ur.audience">برائے احباب و خواتین</span> )</div>
+        <div class="prog__date" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</div>
         <div class="times">
-          <div class="times__row"><span class="times__label">اجتماع</span><span class="leader"></span><span class="times__time">۱۰:۰۰ شب</span></div>
-          <div class="times__row"><span class="times__label">عشائیہ</span><span class="leader"></span><span class="times__time">۱۰:۳۰ شب</span></div>
+          <div class="times__row"><span class="times__label" data-bind="display.ur.startLabel">اجتماع</span><span class="leader"></span><span class="times__time" data-bind="display.ur.startTime">۱۰:۰۰ شب</span></div>
+          <div class="times__row"><span class="times__label" data-bind="display.ur.mealLabel">عشائیہ</span><span class="leader"></span><span class="times__time" data-bind="display.ur.mealTime">۱۰:۳۰ شب</span></div>
         </div>
         <div class="venue">
-          <span class="venue__name">گرینڈ پیلس</span>
-          <span class="venue__addr">شاہراہِ فیصل، کراچی</span>
+          <span class="venue__name" data-bind="venue.ur.name">گرینڈ پیلس</span>
+          <span class="venue__addr" data-bind="venue.ur.address">شاہراہِ فیصل، کراچی</span>
         </div>
       </div>
 
@@ -281,8 +281,8 @@
     <!-- اختتامی گزارشات -->
     <div class="group">
       <svg class="orn"><use href="#orn"/></svg>
-      <div class="notes">پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</div>
-      <div class="notes">براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</div>
+      <div class="notes" data-bind="display.ur.notePunctuality">پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</div>
+      <div class="notes" data-bind="display.ur.notePhotos">براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</div>
     </div>
 
   </div>

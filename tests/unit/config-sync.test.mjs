@@ -221,3 +221,20 @@ test('reference copy of the original template is unchanged', () => {
   const ref = readFileSync(path.join(ROOT, 'reference', 'original-card-template.html'));
   assert.ok(ref.length > 10000);
 });
+
+test('SY-06 one source for every name and line: no text from event.config.json is typed loose into a page', () => {
+  // every name, family line, host, date, time, venue and note on the site, the card and the root card template
+  // must come from a binding (so a change in event.config.json reaches every copy); none may be typed by hand
+  const strings = new Set();
+  const take = (v) => { if (typeof v === 'string' && v.trim().length >= 4) strings.add(v.trim()); else if (v && typeof v === 'object') Object.values(v).forEach(take); };
+  take(cfg.couple); take(cfg.hosts); take(cfg.display); take({ n: cfg.venue.ur, e: cfg.venue.en });
+  const files = [...['index.html', 'card.html', 'host.html'].map((f) => path.join(SITE, f)), path.join(ROOT, 'Walima Invitation Card.html')];
+  for (const file of files) {
+    let html = readFileSync(file, 'utf8');
+    html = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<meta[^>]*>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+    html = html.replace(/\sdata-bind-(href|content|src)="[^"]*"\s+(href|content|src)="[^"]*"|\s(href|content|src)="[^"]*"(?=[^>]*\sdata-bind-(href|content|src)=)/g, ''); // generated links
+    html = html.replace(/(<[a-z]+[^>]*\sdata-bind="[^"]+"[^>]*>)[^<]*/g, '$1'); // bound text is fine
+    const loose = [...strings].filter((s) => html.includes(s.replace(/&/g, '&amp;')) || html.includes(s));
+    assert.deepEqual(loose, [], `${path.basename(file)} has text typed outside a binding`);
+  }
+});

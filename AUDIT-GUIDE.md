@@ -1,0 +1,631 @@
+# Audit guide: Walima invitation site
+
+**For:** a code and project auditor reviewing this repository.
+
+**Purpose.** This guide explains:
+- what the project is;
+- how it is built, how data flows and how it is deployed;
+- how each claim it makes can be checked;
+- where the known gaps are.
+
+Every statement here points to a file, a command or a test ID, so it can be verified rather than taken on trust.
+
+**State described.** The `main` branch as of 11 December 2026.
+
+---
+
+## Contents
+
+1. [What the project is](#1-what-the-project-is)
+2. [Verify it in ten minutes](#2-verify-it-in-ten-minutes)
+3. [Repository map](#3-repository-map)
+4. [Architecture](#4-architecture)
+5. [One source of truth: event.config.json and the sync tool](#5-one-source-of-truth-eventconfigjson-and-the-sync-tool)
+6. [The three pages, feature by feature](#6-the-three-pages-feature-by-feature)
+7. [Security and privacy](#7-security-and-privacy)
+8. [Accessibility](#8-accessibility)
+9. [Performance and budgets](#9-performance-and-budgets)
+10. [Testing](#10-testing)
+11. [Build, deploy and release workflow](#11-build-deploy-and-release-workflow)
+12. [Confirmed content decisions](#12-confirmed-content-decisions)
+13. [Known limitations and open items](#13-known-limitations-and-open-items)
+14. [Audit checklist](#14-audit-checklist)
+15. [Where the history is](#15-where-the-history-is)
+
+---
+
+## 1. What the project is
+
+A wedding-reception (Walima) invitation for **Huzaifa Farrukh & Anabia Salman**.
+
+**The event.**
+
+| | |
+|---|---|
+| Date | 17 January, 2027 (Sunday) |
+| Gathering | 22:00 Pakistan Standard Time (UTC+5, no daylight saving) |
+| Dinner | 22:30 |
+| Venue | Grand Palace, Shahrah-e-Faisal, Karachi |
+| End time | None, by decision (§12) |
+
+**Deliverables.**
+
+| Deliverable | File | Audience |
+|---|---|---|
+| The invitation site | `site/index.html` | Guests, opened from a WhatsApp link. English by default, Urdu on a switch. Dark theme by default, light on a switch. |
+| The printable card | `site/card.html` | A square Urdu card for the printing press or a home printer. It can be personalised with a guest's name. |
+| The host tool | `site/host.html` | The family, to make personal links and WhatsApp messages and to print one card per guest. |
+| A standalone card template | `Walima Invitation Card.html` (repository root) | A self-contained file of the card for local use. It is **not deployed**. |
+| Calendar file | `site/walima-huzaifa-anabia.ics` | Generated. Three reminders. |
+| Images | `site/assets/*` | Generated from the real pages: the card picture, preview, link preview and icons. |
+
+**Live address:** https://walima-huzaifa-2027.vercel.app/. Hosted on Vercel; a push to `main` deploys it (§11).
+
+**Non-goals.** There is no backend, no database, no accounts, no analytics and no third-party scripts. RSVP is off by
+configuration (`features.rsvp`). Guests reply by WhatsApp only if a contact is configured, and none is now
+(`contact.show: false`).
+
+---
+
+## 2. Verify it in ten minutes
+
+**Requirements.** Node 20 or newer (CI uses 22). Python with PyMuPDF only for the optional PDF probe.
+
+```bash
+npm ci
+npx playwright install            # browsers for the end-to-end suite
+npm run sync:check                # 1. every page matches event.config.json (exit 1 if stale)
+npm run test:unit                 # 2. 50 unit tests: config, sync, calendar file, budgets, dates, single source
+npm run validate                  # 3. html-validate on the three pages
+npm test                          # 4. full browser matrix (about 5 minutes on a laptop)
+npm run verify:prod               # 5. checks the LIVE site: headers, private files absent, envelope opens
+```
+
+`npm run check` runs steps 1 to 4 in order.
+
+**Expected results at the time of writing.**
+
+| Command | Expected |
+|---|---|
+| `sync:check` | "everything already up to date" |
+| `test:unit` | 50 pass, 0 fail |
+| `validate` | no errors |
+| `npm test` | 656 passed, 153 skipped, 0 failed |
+| `verify:prod` | "all checks passed" |
+
+The 153 skipped runs are by design. Some tests run only in the engines they measure, for example pixel measurement
+in Chromium. Some projects run only the `@layout` tests (§10.2). A skip is always explicit: `test.skip(…, 'reason')`
+with a reason.
+
+**Reports and evidence.**
+- Playwright HTML report: `artifacts/report/`.
+- Failure traces and screenshots: `artifacts/test-results/`.
+- `artifacts/` is git-ignored.
+
+---
+
+## 3. Repository map
+
+```
+event.config.json        THE single source of every fact (names, dates, times, venue, hosts, notes, links)
+tools/event.schema.json  JSON Schema for it (draft-07, checked with ajv)
+tools/
+  sync.mjs               writes config values into the pages (format-preserving), the .ics, the QR codes
+  lib/config.mjs         loads + validates config (schema + cross-field checks), derives values (links, titles…)
+  lib/ics.mjs            RFC 5545 calendar writer (CRLF, 75-octet folding, escaping, alarms)
+  lib/links.mjs          Google / Outlook / Office 365 calendar links, Google / Apple maps links
+  lib/qr-svg.mjs         QR code → SVG (smallest version that fits, strongest error correction at that version)
+  tokens.css             shared design tokens, copied into each page between markers
+  fonts.css              @font-face rules for the self-hosted fonts, copied into each page between markers
+  fetch-fonts.mjs        downloads the woff2 subsets once (OFL fonts) and writes fonts.css
+  make-images.mjs        renders the card picture, preview, link-preview image and icons from the real pages
+  templates/og.html      the 1200 × 630 link-preview layout
+  print-pdf.mjs          print PDFs: 8 × 8 in, A4, A5, Letter with trim marks, and the root template
+  check-card-fit.mjs     box-based card layout check (overflow, overlap, frame)
+  check-card-ink.mjs     pixel-based card check: measured clear space between the inked letters of each line
+  serve.mjs              local static server with the PRODUCTION headers from vercel.json (tests run under the real CSP)
+  verify-prod.mjs        post-deploy check of the live site
+  lighthouse.mjs         Lighthouse, median of 3 runs, budgets enforced for the invitation page
+  shots.mjs              screenshots for visual review (not a test)
+site/                    EVERYTHING that is deployed (and nothing else, see §11)
+  index.html  card.html  host.html  walima-huzaifa-anabia.ics  robots.txt  assets/
+tests/
+  unit/*.test.mjs        node:test, no browser
+  e2e/*.spec.mjs         Playwright: site, card, host tool, QR, visual baselines
+  e2e/visual.spec.mjs-snapshots/   committed screenshot baselines
+  lib/qr-decode.mjs      two independent QR decoders (jsQR and ZXing)
+  lib/pdf_probe.py       inspects generated PDFs (page sizes, embedded fonts, page renders)
+plans/                   the specification: brief, research, design system, architecture, copy, test strategy,
+                         work plan, change plans 11–13, progress log, real-device checklist
+reference/original-card-template.html   the first card template, kept for reference (not deployed)
+.github/workflows/sync.yml              runs the sync when event.config.json is edited on github.com
+vercel.json  .vercelignore              hosting config: output directory, headers, upload allow-list
+```
+
+**Runtime dependencies: none.** The pages are plain HTML, CSS and JavaScript with no framework and no bundler.
+All packages in `package.json` are dev dependencies used for the tools and tests:
+
+| Package | Used for |
+|---|---|
+| `@playwright/test` | browser tests |
+| `@axe-core/playwright` | accessibility tests |
+| `ajv` | config schema check |
+| `html-validate` | HTML validation |
+| `ical.js` | independent check of the calendar file |
+| `jsqr`, `zxing-wasm` | QR decoding in tests |
+| `parse5` | format-preserving HTML edits during sync |
+| `qrcode` | QR generation |
+| `sharp` | image work |
+
+---
+
+## 4. Architecture
+
+- **Static files only.**
+  - Each page is one self-contained HTML file: inline CSS in cascade layers, then an inline script.
+  - Fonts and images are the only other requests, all from the same origin.
+- **No build step at deploy time.**
+  - The committed `site/` folder is the deployed site. Vercel's install and build commands are empty
+    (`vercel.json`: `"framework": null, "installCommand": "", "outputDirectory": "site"`).
+  - Generated content is produced on a developer machine (or by the GitHub Action) and committed. What is reviewed is
+    exactly what is served.
+- **Progressive enhancement.**
+  - Without JavaScript the invitation shows all content and links; there is no envelope (IN-08).
+  - A tiny boot script in `<head>` runs before first paint. It applies the saved language and theme, decides whether
+    the envelope intro shows, and preloads only the fonts the first screen needs.
+- **State on the client.**
+
+  | Storage | Key | Holds |
+  |---|---|---|
+  | Cookie (1 year, `SameSite=Lax`, `Secure` on https) | `walima_lang` | language choice |
+  | Cookie (same) | `walima_theme` | theme choice |
+  | `localStorage` | `walima-opened` | the envelope has been opened (skip it next time) |
+  | `localStorage` | `walima.host.*` | host tool data only (§7) |
+
+  Nothing is sent to any server: the cookies are only read by the page's own script.
+- **Runtime data.** Each page carries `<script type="application/json" id="event-data">`, written by the sync tool.
+  It holds the start time, time zone, links, names, date line and similar. Scripts read facts from this block, never
+  from literals in the code.
+
+---
+
+## 5. One source of truth: event.config.json and the sync tool
+
+**Rule.** Every name, family line, host, date, time, venue, note and link exists once, in `event.config.json`. Every
+page shows copies written by `tools/sync.mjs`.
+
+### 5.1 Binding types (in the HTML)
+
+| Attribute | What sync writes |
+|---|---|
+| `data-bind="path"` | the element's text (config path, or `d.*` for derived values) |
+| `data-bind-href` / `data-bind-content` / `data-bind-src` | that attribute |
+| `data-qr="cal\|map\|card"` | a QR code SVG |
+| `#event-data` script | the runtime data block |
+| `/* tokens:start … tokens:end */`, `/* fonts:start … fonts:end */` | the shared CSS regions |
+
+**Derived values (`d.*`).** Defined in `tools/lib/config.mjs` → `derive()`. They include:
+- calendar and map links, and the `.ics` text;
+- the link-preview URL, page titles and the couple's short names together;
+- the page description and the link-preview description.
+
+### 5.2 Guarantees and how they are enforced
+
+| Guarantee | Enforced by |
+|---|---|
+| The config is valid JSON matching the schema | `loadConfig()` with ajv; SY-01 |
+| Cross-field consistency: weekday matches the date in Asia/Karachi; Urdu digits match; meal after start on the same evening; no end time; https links; valid phone numbers; one English date form "17 January, 2027 (Sunday)" | `checkConsistency()`; SY-01, SY-03a–d |
+| Pages are up to date with the config | `npm run sync:check` (exit 1 if stale); SY-01b for the `.ics` |
+| Sync edits only bound ranges: comments, scripts and styles stay byte-identical | SY-05 |
+| Running sync twice changes nothing | SY-02 |
+| No config text is typed by hand anywhere: every occurrence of a name, line, host, date, time, venue or note in the three pages and the root template is inside a binding | **SY-06** |
+| Every binding resolves | SY-04 (an unknown path throws) |
+| Every English date reads exactly "17 January, 2027 (Sunday)", including the preview template and the host messages | DT-01 |
+| The bound card texts match the config in the browser | CD-02 |
+
+### 5.3 How a content change flows
+
+1. Edit `event.config.json`, either locally or on github.com.
+2. Run `npm run sync`. It writes the pages, the `.ics` and the QR codes; it validates first and stops with a readable
+   message on any inconsistency.
+3. If the card's text changed, run `npm run images` to re-render the card picture, preview and link preview. AS-06
+   fails if a picture was captured mid-fade.
+4. Run the tests, commit and push. Vercel deploys.
+
+**On github.com,** `.github/workflows/sync.yml` performs step 2 and commits as `github-actions[bot]`. It does **not**
+run step 3; see §13.
+
+---
+
+## 6. The three pages, feature by feature
+
+### 6.1 `site/index.html`: the invitation
+
+| Feature | Behaviour | Tests |
+|---|---|---|
+| Envelope intro | On a first visit, a full-screen envelope; the page behind is `inert`. A tap on the seal opens it in about 1.7 s; Skip, Escape, or a second tap finish at once. Reduced motion: a 250 ms fade. It is skipped on later visits (`walima-opened`), forced with `?intro=1`, and replayable from the footer. | IN-01…08, MO-01, MO-03 |
+| Scroll cue | Appears after the intro, about 1.3 s once the hero has settled: "Scroll down" / «نیچے اسکرول کریں» with a gold star gliding down a thread to a chevron, pinned to the bottom of the screen. Four cycles, then still. Gone at the first scroll of more than 24 px; never on `?cal` / `?map` links or a page that opens scrolled. `aria-hidden` and `pointer-events: none`, so taps pass through. | SC-01…06, MO-02 |
+| Language | English by default. Switch "English / اردو" in the top bar, the envelope and the footer. Precedence: cookie → `?lang=` → English. Switches in place, section by section, with no reload; `translate="no"` and `notranslate` stop browser auto-translation. | LG-01…10, I18-01…06 |
+| Theme | **Dark by default**, whatever the device setting. A sun / crescent switch; the cookie wins. Light mode is light from the top bar to the footer, including the envelope backdrop. The address-bar colour follows (`#0E3B2E` / `#FFFDF8`). Print always uses the light look. | TH-01…07 |
+| Countdown and day phases | Phases come from the start time in Asia/Karachi: `upcoming` → `tomorrow` → `today` → `live` (4 h from the start) → `past`. On the day, directions lead; during and after the event the calendar actions are hidden. | CT-01…07 |
+| One date for everyone | No time-zone conversion is shown (a local event), so every visitor sees "17 January, 2027 (Sunday)". | CT-07, DT-01 |
+| Add to calendar | Chooses an action by platform (§6.4). Three reminders: 1 day, 1 hour, at start. | CA-01…17 |
+| Maps | Google directions to the venue coordinates; Apple Maps only on Apple devices; phones open maps in the same tab. | MP-01…05 |
+| QR codes | Calendar and map codes; behind a toggle on phones. | QR-01…03, QR-06 |
+| Personalisation | `?to=<name>&s=<m\|f\|mm\|x>` addresses the envelope, hero and letter. Details in §7.3. | PS-01…05 |
+| Share | The native share sheet, or copy the plain link with a toast. | SH-01, SH-02 |
+| Layout | No horizontal overflow from 320 to 1440 px; 44 px minimum touch targets; a bottom "dock" on phones only in the middle of the page; layout shift ≤ 0.02. | LY-01…07 |
+
+### 6.2 `site/card.html`: the printable card
+
+- **Static by decision.** The same square Urdu card in every site language and theme (LG-10, VR-01).
+- **Layout.** All sizes are in card units: `--u` = 1% of the card width. The card is identical at any screen width
+  and in print.
+- **Paper.** A selector offers 8 × 8 in (press) or A4 / A5 / Letter with trim marks. The choice is remembered, and
+  `?paper=` wins (CD-06). Print waits for the Urdu fonts to load (CD-12).
+- **Personalisation.** `?to=` writes the guest's name on the greeting line; a long name is shrunk to fit (CD-04, CD-05).
+- **Batch printing.** `?batch=` prints one page per guest; it is created by the host tool (CD-08, PR-07).
+- **Edit mode.** `?edit` makes the card editable and saves a clean HTML copy (CD-07).
+- **Typography.** Measured from pixels, not boxes:
+  - **CD-14:** every pair of lines keeps at least 0.5 card units (about 1 mm in print) of clear space between their
+    inked letters, at desktop and phone size, with a blank and a long guest name.
+  - **CD-15:** the gold names are painted whole. Gradient text is clipped to its box; a cut-off tail of «خ» shipped
+    once and is now tested.
+- **The card's QR code.** A small corner code (version ≤ 3) to the venue map (QR-01, QR-07, QR-08).
+
+### 6.3 `site/host.html`: the host tool
+
+- **No secrets.** A client-only page: everything happens in the browser, and lists are kept in that browser's
+  `localStorage` under `walima.host.*`.
+- **Single invite.** Name, salutation, language and phone produce the personal link and a WhatsApp message
+  (HO-01, HO-02).
+- **Bulk list.** Pasted lines `name | phone | salutation | language`; per-guest WhatsApp links and "sent" ticks that
+  survive a reload (HO-03, HO-04).
+- **CSV export.** UTF-8 with a BOM, cells guarded against spreadsheet formulas (HO-05).
+- **"Print all cards".** Opens the card page in batch mode (HO-06).
+- **Placeholder warning.** Shown while the site address is a placeholder (HO-07).
+- **Touch targets.** At least 44 × 44 px (HO-08).
+
+The page is deployed at a public address but is `noindex`. It holds no data of its own; whoever opens it starts with
+an empty list. See §13 on access.
+
+### 6.4 Calendar behaviour by platform (CA-10…17)
+
+| Platform | What happens |
+|---|---|
+| iPhone Safari | The `.ics` opens in place (Calendar preview with "Add All"). |
+| Android | The phone-calendar file downloads, with help text, plus a Google Calendar alternative. |
+| iPhone Chrome or Firefox | Guidance with "copy link" and Google (iOS hands `.ics` to no one there). |
+| In-app browsers (WhatsApp, Instagram…) | A dismissable banner, and "open in your browser" guidance. |
+| Desktop | Google → Outlook.com → Microsoft 365 → `.ics`. |
+| `?cal` (the calendar QR) | Skips the intro, cleans the address, runs the platform action once (no repeat on reload). |
+
+The `.ics` (CA-01…06):
+- one `VEVENT` with `DTSTART:20270117T170000Z` (22:00 in Karachi) and no `DTEND`;
+- three `DISPLAY` alarms: `-P1D`, `-PT1H`, `PT0S`;
+- `METHOD:PUBLISH`, and no `ORGANIZER`;
+- CRLF line endings, folding at 75 octets that keeps UTF-8 characters whole, and RFC 5545 text escaping;
+- it is parsed back with `ical.js` in the tests.
+
+---
+
+## 7. Security and privacy
+
+### 7.1 Response headers (`vercel.json`; served identically by `tools/serve.mjs` so tests run under them)
+
+| Header | Value |
+|---|---|
+| Content-Security-Policy | `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` |
+| X-Frame-Options | `DENY` |
+| X-Content-Type-Options | `nosniff` |
+| Referrer-Policy | `strict-origin-when-cross-origin` |
+| Permissions-Policy | `camera=(), microphone=(), geolocation=(), payment=(), usb=()` |
+| X-Robots-Tag | `noindex, nofollow` (also in `<meta name="robots">`; `robots.txt` does not block crawling, so the noindex is seen) |
+| `.ics` | `Content-Type: text/calendar; charset=utf-8`, `Cache-Control: max-age=0, must-revalidate` |
+
+**On `'unsafe-inline'`.** The pages are single self-contained files with inline `<script>` and `<style>`, by design:
+one file per page, no build step, readable source. There is no user-generated HTML. Every guest-supplied value is
+written with `textContent` (PS-03). Nonces or hashes would need a build step or server.
+
+`connect-src 'self'` and `form-action 'none'` mean the page cannot send data anywhere. **ST-04** asserts that no request
+leaves the site's origin; the fonts are self-hosted.
+
+### 7.2 What is never deployed or committed
+
+**Private source documents** stay on the owner's computer only. `.gitignore` lists:
+- `Scanned-Invitation.pdf`
+- `WhatsApp Image *.jpeg`
+- `design-reference-ONLY-*`, another family's card, used only as a style reference
+- `reference/finalized-draft-*`
+
+**Deployment upload.** `.vercelignore` is an **allow-list**: `/*`, then `!/site`, `!/vercel.json`. The CLI uploads only
+the site.
+
+**Checking it live.** `npm run verify:prod` requests these paths and expects 404: `/event.config.json`, `/package.json`,
+`/plans/…`, `/README.md`, `/tools/…`, `/.env.local`, `/.git/config`.
+
+### 7.3 Guest names (the only personal data)
+
+- **Where the name lives.** The name is in the guest's own link (`?to=`). It is never stored by the site and never
+  sent anywhere.
+- **Cleaning** (`cleanName()` in `index.html`):
+  - NFC normalisation;
+  - control and bidi-override characters removed (the zero-width non-joiner, used in Urdu, is kept);
+  - whitespace collapsed;
+  - cut at 60 characters (PS-04).
+- **Output is text only.** It is never inserted as HTML; hostile input stays plain text (PS-03).
+- **The guest's name never travels on.** Share links, the link preview, the calendar entry and outbound links never
+  carry the name. The referrer is trimmed to the origin (PS-01, PS-05).
+
+### 7.4 Things an auditor may flag, with the reasoning
+
+- **`host.html` is publicly reachable.** It is a convenience tool with no stored data and no privileged actions. It
+  only builds links from what the user types. See §13.
+- **Cookies are first-party preferences only** (language and theme). No consent banner is used; they are strictly
+  functional.
+
+---
+
+## 8. Accessibility
+
+| Area | What is in place | Tests |
+|---|---|---|
+| Automated audit | axe, no serious or critical issues: the envelope, and the open page in both languages and both themes | A11Y-01, TH-03 |
+| Keyboard | Logical order, every stop visibly focused, the envelope keeps focus inside, the calendar sheet traps focus and returns it | A11Y-02, IN-03, CA-17 |
+| Structure | Landmarks, one `h1`, heading outline, skip link | A11Y-03 |
+| Names | Every control has an accessible name; a reading-order review copy is saved | A11Y-05 |
+| Contrast | Measured against the actual pixels behind each text role, in both languages and both themes: ≥ 4.5:1, or ≥ 3:1 for large text | DS-01 |
+| Forced colours | The names and the focus ring stay visible in Windows High Contrast | A11Y-04 |
+| Motion | `prefers-reduced-motion` honoured: no envelope movement, no scroll-cue travel, no cascade; only short fades | IN-04, LG-07, SC-04 |
+| Touch | Targets ≥ 44 × 44 px | LY-03, HO-08 |
+| Language | `lang` and `dir` set per section during the progressive switch; mixed-direction runs isolated | I18-05 |
+
+**Not automated:** a real screen-reader pass (VoiceOver, TalkBack). Listed in `plans/real-device-checklist.md`.
+
+---
+
+## 9. Performance and budgets
+
+**Payload budget (brief G7):** HTML + CSS + JS ≤ 130 KB uncompressed, fonts and images excluded; the card page ≤ 70 KB.
+- ST-03 enforces it. It excludes the synced `@font-face` block (font declarations) and the generated inline QR SVGs,
+  which are pictures. The icon sprite is still counted.
+- The invitation is about 127 KB counted this way, and about 36 KB gzip over the network.
+
+**Images:** sizes and byte budgets per asset (AS-01…04). The link preview is under 250 KB.
+
+**Fonts:**
+- self-hosted woff2 subsets with `unicode-range`, so a browser fetches only what its text needs;
+- `font-display: swap`;
+- the boot script preloads only the first screen's faces.
+
+**Motion:**
+- only `transform`, `opacity`, stroke offset and background position animate, all compositor-friendly (MO-01, SC-06);
+- nothing loops once the page is open (MO-02);
+- no task over 100 ms while the envelope opens on a 4× throttled CPU (MO-03).
+
+**Language switch:** the new language is on screen within 400 ms on a 4× slowed phone, with no task over 450 ms
+(LG-06).
+
+**Lighthouse (`npm run lighthouse`, median of 3, mobile profile):**
+
+| Metric | Target | Last measured |
+|---|---|---|
+| Accessibility | ≥ 95 | 100 |
+| Best Practices | ≥ 95 | 100 |
+| CLS | ≤ 0.02 | 0 |
+| LCP | ≤ 2.0 s | 2.7 s |
+| Performance | ≥ 90 | about 71–76 |
+
+Performance and LCP are **below target**; see §13 for the cause and the options.
+
+---
+
+## 10. Testing
+
+### 10.1 Layers
+
+| Layer | Runner | Files | Count |
+|---|---|---|---|
+| Unit and static | `node --test` | `tests/unit/*.test.mjs` | 50 |
+| End-to-end | Playwright | `tests/e2e/*.spec.mjs` | 809 runs across projects (656 executed, 153 skipped by design) |
+| Visual baselines | Playwright `toHaveScreenshot` | `tests/e2e/visual.spec.mjs` | the card; the hero and programme in English light and Urdu dark |
+| PDF probe (optional) | Python + PyMuPDF | `tests/lib/pdf_probe.py` | page sizes, embedded fonts and page renders of the print PDFs; used by the PR-* and QR-04 print tests |
+| Real devices | a person | `plans/real-device-checklist.md` | RD-01…24 |
+
+### 10.2 Browser projects (`playwright.config.mjs`)
+
+| Project | Device | Scope |
+|---|---|---|
+| `android-chrome` | Pixel 7, 412 × 915 | full |
+| `android-small` | Galaxy S9+, 360 × 740 | full |
+| `android-tiny` | 320 × 640 | `@layout` only |
+| `iphone` | iPhone 15 (WebKit) | full |
+| `iphone-se` | iPhone SE | `@layout` only |
+| `ipad` | iPad Pro 11 | `@layout` only |
+| `desktop-chrome` / `desktop-firefox` / `desktop-safari` | 1280 × 860 | full |
+| `desktop-edge` | installed Edge, if present | layout, language, calendar, maps, share, axe, card basics |
+
+All tests run with locale `en-GB` and time zone `Asia/Karachi`. The local server sends the production headers, so
+every test runs under the real CSP.
+
+### 10.3 Test inventory by area (IDs match `plans/08-testing-strategy.md` and the change plans)
+
+| Area | Test IDs |
+|---|---|
+| Smoke, layout | ST-04, ST-05, CA-07, LY-01, LY-01b, LY-02…07 |
+| Envelope | IN-01…08 |
+| Motion | MO-01…04 |
+| Language | I18-01…06, LG-01…10 |
+| Personalisation | PS-01…05 |
+| Countdown and date | CT-01…07 |
+| Calendar | CA-01…17 (the file in unit tests, behaviour in e2e) |
+| Maps | MP-01…06 |
+| QR | QR-01…08 (two independent decoders, several pixel densities, a worn-print simulation) |
+| Share and contact | SH-01, SH-02, CO-01…03 |
+| Design | DS-01 (contrast), DS-02 (gold names whole; also shared-token identity in unit tests) |
+| Scroll cue | SC-01…06 |
+| Theme | TH-01…07 |
+| Accessibility | A11Y-01…05 |
+| Card | CD-01…15, PR-00…07, PR-root |
+| Host tool | HO-01…08 |
+| Config and sync | SY-01…06, DT-01 |
+| Static | ST-02, ST-03, ST-06, AS-01…06 |
+| Visual | VR-01, VR-02 |
+
+### 10.4 How to run a part
+
+```bash
+npx playwright test -g "CD-14"                          # one test, all projects
+npx playwright test --project=desktop-chrome            # one engine
+npx playwright test tests/e2e/card.spec.mjs             # one file
+npm run test:quick                                      # android + desktop Chrome, skipping @slow
+npx playwright test tests/e2e/visual.spec.mjs --update-snapshots   # re-record baselines (deliberate changes only)
+node tools/check-card-ink.mjs [url] [--phone]          # the ink-clearance report for the card, any URL
+```
+
+### 10.5 Tests that measure pixels, and why
+
+Box geometry cannot see these problems, so these tests sample rendered pixels:
+- **Overlapping Urdu letters (CD-14).** Nastaliq, Gulzar and Amiri glyphs reach far outside their line boxes.
+- **Clipped gradient text (CD-15, DS-02).** Each name is compared with the same text in solid ink.
+- **Contrast against real backgrounds (DS-01).** Gradients and patterns sit behind the text.
+- **Light and dark coverage of every section (TH-07).**
+- **QR decodability (QR-02, QR-03, TH-05).**
+
+The tests skip themselves outside the engines they are written for, so that rendering differences do not cause false
+failures.
+
+### 10.6 Known flaky tests
+
+| Test | Why |
+|---|---|
+| MO-03, LG-06 | Timing under CPU throttling. Under a full parallel run on a busy machine they can miss. Run them alone before treating a failure as real. |
+| I18-04 in desktop Safari (WebKit) | Waits up to 20 s for the Urdu web fonts to finish loading. Under a full parallel run WebKit has occasionally been slower than that; it passes when run alone. |
+| All others | Deterministic, with a fixed clock where time matters. |
+
+---
+
+## 11. Build, deploy and release workflow
+
+**Hosting:**
+- Vercel project `walima-huzaifa-2027`, Git-connected to `github.com/KhizirFarrukh/walima-invitation-site`;
+- production branch `main`;
+- the repository is **public**.
+
+**Deploy = push to `main`.**
+- Vercel serves `site/` as is: no install and no build.
+- `.vercelignore` limits the upload to `site/` and `vercel.json`.
+
+**Release procedure** (the owner asks for one push per finished batch of changes, not a trickle of partial deploys):
+1. Change the content in `event.config.json`, or the code in `site/`.
+2. Run `npm run sync`, and `npm run images` if the card or preview changed.
+3. Run `npm run check` (sync check, unit, validate, full e2e). Everything must pass.
+4. Commit and push once.
+5. Wait for the deploy, then run `npm run verify:prod`. Spot-check the text on the live pages; check that the live
+   images are byte-identical to the committed ones (`sha1sum`).
+
+**Editing without a computer.** Edit `event.config.json` on github.com. The Sync workflow commits the synced pages,
+and Vercel deploys. See §13 for its limits.
+
+**Rollback.** Vercel keeps every deployment, so an earlier one can be promoted from the Vercel dashboard. Or revert
+the commit and push.
+
+---
+
+## 12. Confirmed content decisions
+
+These were confirmed by the owner. They are requirements, not oversights.
+
+- **OCR readings are correct as written:** اجتماع (not اہتمام), فیروز, انابیہ, عزیزی (not عزیزہ). The English spellings
+  in the config are correct.
+- **Names:**
+  - Huzaifa's grandfather in the host list is **Feroz Mehmood**: «اہلیہ فیروز محمود پلاسٹک والے» / "Mrs Feroz Mehmood
+    Plastic Wale", corrected from "محمد / Muhammad" on 11 December 2026.
+  - His paternal grandfather in the family line is Dr S. M. Siddiq Chawla (late).
+- **No end time.** The calendar entry gives only the start; Google and Outlook links use start = end.
+- **Local event:**
+  - no "Pakistan time" labels;
+  - no converted local times;
+  - the English date is always "17 January, 2027 (Sunday)";
+  - the Urdu is «۱۷ جنوری ۲۰۲۷ء بروز اتوار», as on the printed card.
+- **Photography note concerns the bride:** "Kindly refrain from photographing or filming the bride." / «براہِ مہربانی
+  دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں».
+- **The card:**
+  - square 1:1;
+  - static: never changes with language or theme;
+  - its QR code is a small corner accessory, never a focal element.
+- **QR codes:** the smallest version that fits (1, 2, else 3), with the strongest error correction at that version.
+- **Site defaults:** English, and the dark theme.
+
+---
+
+## 13. Known limitations and open items
+
+| # | Item | Impact | Status or option |
+|---|---|---|---|
+| L1 | Lighthouse Performance about 71–76 and LCP 2.7 s, against targets of 90 and 2.0 s. The cause is one long re-layout when the web fonts arrive (also present before the language and theme work). | A slower first paint on slow phones; no functional issue | Options: draw the envelope's two Urdu lines as SVG outlines so the first screen needs no web font, or use `font-display: optional` for the envelope only. |
+| L2 | The GitHub Sync workflow does not regenerate images (`npm run images` needs browsers). | A text change made on github.com that affects the card would leave the card picture, preview and link preview stale until images are regenerated locally | Documented in the README; AS-06 only checks image quality, not freshness. |
+| L3 | `host.html` is public (`noindex`), with no authentication. | Anyone with the address can use the link maker; no data is exposed, because lists live in each user's own browser | Acceptable for a static site; adding authentication would need a server. |
+| L4 | CSP allows `'unsafe-inline'` for scripts and styles. | Weaker defence-in-depth against injected markup | Mitigated: no HTML sinks for user data (PS-03), and no third-party origins. |
+| L5 | No real-device screen-reader pass yet. | Automated axe and keyboard tests only | `plans/real-device-checklist.md` RD items are for the owner. |
+| L6 | MO-03, LG-06 and I18-04 (WebKit) are timing-sensitive. | Rare false failures under a heavy parallel load | Re-run alone. |
+| L7 | `Walima Invitation Card.html` (repository root) loads Google Fonts from Google's servers. | Only affects that standalone local file; it is not deployed | By design: it must work when opened directly from disk. |
+
+---
+
+## 14. Audit checklist
+
+Each line: what to check → how → expected result.
+
+**Source of truth and consistency**
+- [ ] Pages match the config → `npm run sync:check` → "everything already up to date".
+- [ ] Nothing is typed by hand → `npm run test:unit` (SY-06, DT-01) → pass.
+- [ ] Facts are correct → read `event.config.json`. Date 2027-01-17T22:00+05:00, meal 22:30, the names and hosts as
+  in §12, no `event.end`.
+- [ ] Facts are the same in every place → open `/`, `/card.html` and `/host.html` (make one message), and the `.ics`:
+  - the English date is identical everywhere;
+  - the host list reads "Feroz Mehmood" / «فیروز محمود»;
+  - the photography note concerns the bride.
+
+**Security and privacy**
+- [ ] Headers → `curl -sI https://walima-huzaifa-2027.vercel.app/` → the CSP and other headers as in §7.1.
+- [ ] Private files are absent → `npm run verify:prod` → all 404 checks "ok".
+- [ ] No third-party requests → ST-04; or the DevTools Network panel on the live page → same origin only.
+- [ ] Guest-name handling → PS-01…05 pass; try `?to=<img src=x onerror=alert(1)>` → shown as plain text.
+- [ ] Private documents are not in git → `git ls-files | grep -iE "scanned|whatsapp|design-reference|finalized-draft"`
+  → no output.
+
+**Quality**
+- [ ] Full suite → `npm test` → 0 failed.
+- [ ] HTML validity → `npm run validate` → no errors.
+- [ ] Accessibility → A11Y-01…05 and TH-03 pass; DS-01 contrast passes in both themes.
+- [ ] Card print quality → `npm run pdf`, then
+  `.venv/Scripts/python tests/lib/pdf_probe.py artifacts/print/walima-card-square.pdf artifacts/pdf-probe` → JSON with
+  one page of 576 × 576 pt (8 × 8 in) and the Urdu fonts listed as embedded.
+- [ ] Visual review → `npm run shots` → `artifacts/shots/*.png`. These include the light and dark pages, the
+  envelope, the card and the host tool.
+
+**Process**
+- [ ] Every change has a plan → `plans/11-…`, `plans/12-…`, `plans/13-…` describe the decisions, specifications and
+  tests.
+- [ ] The history is traceable → `git log --oneline`; `plans/progress-log.md` records each batch with its results.
+- [ ] Generated files are committed and current → `git status` is clean after `npm run sync && npm run images`, apart
+  from image re-encoding noise if the render engine version changed.
+
+---
+
+## 15. Where the history is
+
+| Need | Look at |
+|---|---|
+| Original requirements and goals (G1…G7) | `plans/01-brief-and-requirements.md` |
+| Design system (colours, type, motion rules) | `plans/03-design-system.md` |
+| Architecture and the sync design | `plans/05-technical-architecture.md` |
+| Copy in both languages | `plans/07-content-and-copy.md` |
+| Test strategy and the full ID list | `plans/08-testing-strategy.md` |
+| Language switch and dark mode (phase 9) | `plans/11-language-and-theme.md` |
+| Design audit: card overlaps, alignment, capitalisation | `plans/12-design-audit.md` |
+| Date wording, scroll cue, dark default and full light mode, the clipped «خ», the bride note | `plans/13-date-scroll-cue-theme.md` |
+| What changed when, with test results | `plans/progress-log.md` |
+| Real-phone checks for a person | `plans/real-device-checklist.md` |
+| Owner-facing how-to (editing, deploying) | `README.md` |

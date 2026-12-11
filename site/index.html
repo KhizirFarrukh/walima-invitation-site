@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Walima Invitation · Huzaifa &amp; Anabia</title>
+<title data-bind="d.pageTitle">Walima Invitation · Huzaifa &amp; Anabia</title>
 <meta name="description" content="Walima Invitation: Huzaifa Farrukh &amp; Anabia Salman, 17 January, 2027 (Sunday), Grand Palace, Shahrah-e-Faisal, Karachi." data-bind-content="d.metaDescription">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -680,7 +680,7 @@
       <div class="envelope__letter" id="env-letter" aria-hidden="true">
         <div>
           <div class="envelope__letter-t">تقریبِ ولیمہ مسنونہ</div>
-          <div class="envelope__letter-n">حذیفہ <span class="amp">و</span> انابیہ</div>
+          <div class="envelope__letter-n"><span data-bind="couple.groom.short.ur">حذیفہ</span> <span class="amp">و</span> <span data-bind="couple.bride.short.ur">انابیہ</span></div>
         </div>
       </div>
       <div class="envelope__pocket" aria-hidden="true">
@@ -699,7 +699,7 @@
       <div class="envelope__address" id="env-address">
         <div class="envelope__to envelope__to--generic" data-guest-blank>
           <span data-lang="ur">دعوتِ ولیمہ</span><span data-lang="en">Walima Invitation</span>
-          <span class="envelope__to-name js-env-names"><span data-lang="ur">حذیفہ و انابیہ</span><span data-lang="en">Huzaifa &amp; Anabia</span></span>
+          <span class="envelope__to-name js-env-names"><span data-lang="ur" data-bind="d.shortNames.ur">حذیفہ و انابیہ</span><span data-lang="en" data-bind="d.shortNames.en">Huzaifa &amp; Anabia</span></span>
         </div>
         <div class="envelope__to" data-guest-only hidden>
           <span class="js-salute-ur" data-lang="ur">محترم / محترمہ</span><span data-lang="en">For</span>
@@ -849,7 +849,7 @@
           <h3 class="hosts__title"><span data-lang="ur" data-bind="hosts.hoping.ur.title">متمنی شرکت</span><span data-lang="en" data-bind="hosts.hoping.en.title">Hoping for your presence</span></h3>
           <ul>
             <li><span data-lang="ur" data-bind="hosts.hoping.ur.names.0">اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ</span><span data-lang="en" data-bind="hosts.hoping.en.names.0">Mrs Dr S. M. Siddiq Chawla</span></li>
-            <li><span data-lang="ur" data-bind="hosts.hoping.ur.names.1">اہلیہ فیروز محمد پلاسٹک والے</span><span data-lang="en" data-bind="hosts.hoping.en.names.1">Mrs Feroz Muhammad Plastic Wale</span></li>
+            <li><span data-lang="ur" data-bind="hosts.hoping.ur.names.1">اہلیہ فیروز محمود پلاسٹک والے</span><span data-lang="en" data-bind="hosts.hoping.en.names.1">Mrs Feroz Mehmood Plastic Wale</span></li>
             <li><span data-lang="ur" data-bind="hosts.hoping.ur.names.2">اہلیہ و جناب محمد فرخ چاؤلہ</span><span data-lang="en" data-bind="hosts.hoping.en.names.2">Mr &amp; Mrs Muhammad Farrukh Chawla</span></li>
           </ul>
         </div>
@@ -913,8 +913,8 @@
       <button type="button" class="link-btn qr-toggle mt-2" id="qr-toggle" aria-expanded="false" aria-controls="actions"><svg class="icon"><use href="#i-qr"/></svg><span class="js-qr-show"><span data-lang="ur">کیو آر کوڈ دکھائیں (دوسرے فون کے لیے)</span><span data-lang="en">Show QR codes (for another phone)</span></span><span class="js-qr-hide" hidden><span data-lang="ur">کیو آر کوڈ چھپائیں</span><span data-lang="en">Hide QR codes</span></span></button>
 
       <div class="etiquette">
-        <p class="note reveal"><svg class="icon"><use href="#i-clock"/></svg><span><span data-lang="ur">پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</span><span data-lang="en">We kindly request your cooperation in keeping to time.</span></span></p>
-        <p class="note reveal" style="--delay: 80ms"><svg class="icon"><use href="#i-nocam"/></svg><span><span data-lang="ur">براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</span><span data-lang="en">Kindly refrain from photographing or filming the bride.</span></span></p>
+        <p class="note reveal"><svg class="icon"><use href="#i-clock"/></svg><span><span data-lang="ur" data-bind="display.ur.notePunctuality">پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</span><span data-lang="en" data-bind="display.en.notePunctuality">We kindly request your cooperation in keeping to time.</span></span></p>
+        <p class="note reveal" style="--delay: 80ms"><svg class="icon"><use href="#i-nocam"/></svg><span><span data-lang="ur" data-bind="display.ur.notePhotos">براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</span><span data-lang="en" data-bind="display.en.notePhotos">Kindly refrain from photographing or filming the bride.</span></span></p>
       </div>
     </div>
   </section>
@@ -940,7 +940,7 @@
 
 <footer class="footer">
   <svg class="icon icon--gold footer__star" aria-hidden="true"><use href="#star8"/></svg>
-  <p class="footer__names"><span data-lang="ur">حذیفہ و انابیہ</span><span data-lang="en">Huzaifa &amp; Anabia</span></p>
+  <p class="footer__names"><span data-lang="ur" data-bind="d.shortNames.ur">حذیفہ و انابیہ</span><span data-lang="en" data-bind="d.shortNames.en">Huzaifa &amp; Anabia</span></p>
   <p class="footer__date"><span data-lang="ur" data-bind="display.ur.dateLine">۱۷ جنوری ۲۰۲۷ء بروز اتوار</span><span data-lang="en" data-bind="display.en.dateLine">17 January, 2027 (Sunday)</span></p>
   <div class="footer__switches"><div class="switch js-lang-switch" role="radiogroup" aria-label="Language"><label class="switch__opt" lang="en"><input type="radio" name="lang-foot" value="en" checked>English</label><label class="switch__opt" lang="ur"><input type="radio" name="lang-foot" value="ur">اردو</label></div><div class="switch switch--icons js-theme-switch" role="radiogroup" aria-label="Theme"><label class="switch__opt"><input type="radio" name="theme-foot" value="light" checked aria-label="Light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></label><label class="switch__opt"><input type="radio" name="theme-foot" value="dark" aria-label="Dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></label></div></div>
   <div class="footer__actions">
@@ -1036,7 +1036,7 @@
   const urNum = (n) => String(n).replace(/\d/g, (d) => UR_DIGITS[d]);
   const dict = {
     ur: {
-      title: 'دعوتِ ولیمہ · حذیفہ و انابیہ',
+      title: `دعوتِ ولیمہ · ${data.names?.ur || ''}`,
       days: ['دن', 'دن'], hours: ['گھنٹہ', 'گھنٹے'], minutes: ['منٹ', 'منٹ'],
       remaining: 'تقریب میں باقی وقت',
       tomorrow: 'کل رات، ان شاء اللہ',
@@ -1058,7 +1058,7 @@
       },
     },
     en: {
-      title: 'Walima Invitation · Huzaifa & Anabia',
+      title: `Walima Invitation · ${data.names?.en || ''}`,
       days: ['day', 'days'], hours: ['hour', 'hours'], minutes: ['minute', 'minutes'],
       remaining: 'Time until the Walima',
       tomorrow: 'Tomorrow night, In Sha Allah',

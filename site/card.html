@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دعوت نامہ · حذیفہ و انابیہ</title>
+<title data-bind="d.cardTitle">دعوت نامہ · حذیفہ و انابیہ</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0E3B2E">
@@ -364,7 +364,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
               <h2 class="hosts__title" data-bind="hosts.hoping.ur.title">متمنی شرکت</h2>
               <ul data-edit>
                 <li data-bind="hosts.hoping.ur.names.0">اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ</li>
-                <li data-bind="hosts.hoping.ur.names.1">اہلیہ فیروز محمد پلاسٹک والے</li>
+                <li data-bind="hosts.hoping.ur.names.1">اہلیہ فیروز محمود پلاسٹک والے</li>
                 <li data-bind="hosts.hoping.ur.names.2">اہلیہ و جناب محمد فرخ چاؤلہ</li>
               </ul>
             </div>
@@ -383,8 +383,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
         </div>
 
         <div class="notes" data-edit>
-          <p>پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</p>
-          <p>براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</p>
+          <p data-bind="display.ur.notePunctuality">پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</p>
+          <p data-bind="display.ur.notePhotos">براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</p>
         </div>
       </div>
       <figure class="qr">

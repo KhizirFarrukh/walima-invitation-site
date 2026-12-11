@@ -131,3 +131,9 @@
 - **Date:** one English form, "17 January, 2027 (Sunday)", on the page, in the descriptions, the link preview picture and the host messages; the config check and DT-01 enforce it. The "In your local time" line is gone (it could show another day abroad).
 - **Scroll cue:** after the envelope opens, "Scroll down" with a gold star gliding down a thread to a chevron, pinned to the bottom of the screen; four cycles, then still; gone at the first scroll; taps pass through. SC-01…06.
 - **Theme:** dark by default; light mode is now light from the top bar to the footer, including the envelope screen and the card band. Address-bar colour follows. TH-01/02/06 rewritten, TH-07 new, contrast and axe in both themes.
+
+## 2026-12-11 — Name correction, one source for every text, auditor's guide
+- **Huzaifa's grandfather is Feroz Mehmood:** «اہلیہ فیروز محمود پلاسٹک والے» / "Mrs Feroz Mehmood Plastic Wale" (was «محمد» / "Muhammad"), on the site, the card, the card pictures and the root template. The "Grandson of" lines name Dr S. M. Siddiq Chawla and were already correct.
+- **One source for every text.** The root card template, the envelope, the footer, the page titles and the two closing notes were typed separately; they now all come from `event.config.json` through bindings (notes: `display.*.notePunctuality`, `display.*.notePhotos`; names: `d.shortNames`, `d.pageTitle`, `d.cardTitle`). New test **SY-06** fails if any name, line, host, date, time, venue or note from the config is typed loose into a page.
+- **AUDIT-GUIDE.md** at the repository root: a detailed guide for a code and project auditor.
+- Releases: one push per finished batch (the owner's request).

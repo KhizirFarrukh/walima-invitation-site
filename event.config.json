@@ -32,8 +32,8 @@
       "en": { "title": "Awaiting you", "names": ["Family and friends"] }
     },
     "hoping": {
-      "ur": { "title": "متمنی شرکت", "names": ["اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ", "اہلیہ فیروز محمد پلاسٹک والے", "اہلیہ و جناب محمد فرخ چاؤلہ"] },
-      "en": { "title": "Hoping for your presence", "names": ["Mrs Dr S. M. Siddiq Chawla", "Mrs Feroz Muhammad Plastic Wale", "Mr & Mrs Muhammad Farrukh Chawla"] }
+      "ur": { "title": "متمنی شرکت", "names": ["اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ", "اہلیہ فیروز محمود پلاسٹک والے", "اہلیہ و جناب محمد فرخ چاؤلہ"] },
+      "en": { "title": "Hoping for your presence", "names": ["Mrs Dr S. M. Siddiq Chawla", "Mrs Feroz Mehmood Plastic Wale", "Mr & Mrs Muhammad Farrukh Chawla"] }
     }
   },
   "display": {
@@ -45,7 +45,9 @@
       "mealTime": "۱۰:۳۰ شب",
       "startLabel": "اجتماع",
       "mealLabel": "عشائیہ",
-      "audience": "برائے احباب و خواتین"
+      "audience": "برائے احباب و خواتین",
+      "notePunctuality": "پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے",
+      "notePhotos": "براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں"
     },
     "en": {
       "date": "17 January, 2027",
@@ -55,7 +57,9 @@
       "mealTime": "10:30 PM",
       "startLabel": "Gathering",
       "mealLabel": "Dinner",
-      "audience": "For gentlemen and ladies"
+      "audience": "For gentlemen and ladies",
+      "notePunctuality": "We kindly request your cooperation in keeping to time.",
+      "notePhotos": "Kindly refrain from photographing or filming the bride."
     }
   },
   "venue": {

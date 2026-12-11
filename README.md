@@ -1,6 +1,8 @@
 # Walima invitation — Huzaifa & Anabia
 
-A static invitation website with a printable card, for the walima on **Sunday 17 January 2027, 10:00 PM** at **Grand Palace, Shahrah-e-Faisal, Karachi**.
+> **Auditing this project?** Start with [AUDIT-GUIDE.md](AUDIT-GUIDE.md): architecture, data flow, security, tests and a verification checklist.
+
+A static invitation website with a printable card, for the Walima on **17 January, 2027 (Sunday), 10:00 PM** at **Grand Palace, Shahrah-e-Faisal, Karachi**.
 
 **Live:** https://walima-huzaifa-2027.vercel.app/ (the host tool: https://walima-huzaifa-2027.vercel.app/host.html)
 

@@ -131,6 +131,10 @@ export function derive(cfg) {
     mapRouteUrl,
     icsUrl,
     ogImage: `${siteUrl}assets/og-image.jpg`,
+    // the couple's short names together, and the page titles built from them
+    shortNames: { ur: `${groom.short.ur} و ${bride.short.ur}`, en: `${groom.short.en} & ${bride.short.en}` },
+    pageTitle: `Walima Invitation · ${groom.short.en} & ${bride.short.en}`,
+    cardTitle: `دعوت نامہ · ${groom.short.ur} و ${bride.short.ur}`,
     // the page description and the link-preview text (the date in its one English form)
     metaDescription: `Walima Invitation: ${groom.en.name} & ${bride.en.name}, ${en.dateLine}, ${venue.en.name}, ${venue.en.address}.`,
     ogDescription: `${groom.short.en} & ${bride.short.en} · ${en.dateLine} · ${venue.en.name}, ${venue.en.address.split(', ').pop()}`,
