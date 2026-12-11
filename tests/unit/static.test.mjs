@@ -36,6 +36,17 @@ test('ST-03 payload budgets: index ≤ 130 KB, card ≤ 70 KB (raw, fonts exclud
   assert.ok(kb('card.html') <= 70, `card.html is ${kb('card.html').toFixed(1)} KB`);
 });
 
+test('AS-06 the card pictures are captured at full strength (not mid fade-in)', async () => {
+  // the darkest pixels of the card are its ink (#1F1A12); a faded capture never gets below ~150
+  const card = await sharp(path.join(SITE, 'assets', 'walima-card.jpg')).stats();
+  assert.ok(Math.min(...card.channels.slice(0, 3).map((c) => c.min)) < 70, 'walima-card.jpg looks faded');
+  const preview = await sharp(path.join(SITE, 'assets', 'card-preview.webp')).stats();
+  assert.ok(Math.min(...preview.channels.slice(0, 3).map((c) => c.min)) < 80, 'card-preview.webp looks faded');
+  // the link preview: the card sits on the left; its centre must hold dark ink too
+  const og = await sharp(path.join(SITE, 'assets', 'og-image.jpg')).extract({ left: 160, top: 200, width: 260, height: 240 }).stats();
+  assert.ok(Math.min(...og.channels.slice(0, 3).map((c) => c.min)) < 80, 'og-image.jpg shows a faded card');
+});
+
 test('ST-06 privacy: noindex everywhere, robots.txt does not block it, .ics MIME on the host', () => {
   for (const page of PAGES) assert.match(read(page), /<meta name="robots" content="noindex, nofollow">/, page);
   // a Disallow would hide the noindex from crawlers, so the page could still be listed by its link

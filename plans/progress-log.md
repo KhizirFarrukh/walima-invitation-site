@@ -112,3 +112,10 @@
   - or let Gulzar use `font-display: optional` on the envelope only.
 
 **Results:** the full browser matrix (Android ×3, iPhone ×2, iPad, Chrome, Firefox, Safari, Edge) and the unit tests (46) pass. Only the timing tests named above can miss under a full parallel run.
+
+## 2026-12-11 — Text, design and card audit ([12](12-design-audit.md))
+- **Capitalisation:** Walima, Son / Grandson / Daughter / Granddaughter of, Assalam Alaikum, In Sha Allah, 10:00 PM, Dinner.
+- **Alignment and sizing fixes** across the site: phone, 320 px, desktop, Urdu, the envelope, the card page and the host tool.
+- **Spec gaps closed:** `font-synthesis: none`, a proper focus-ring contrast, a download icon, no text-transform on Urdu.
+- **The card's overlapping letters are fixed.** The type is one step smaller, with negative margins removed and tall Nastaliq lines given room. Every line keeps ≥ 0.52u of clear ink (about 1 mm in print). New test **CD-14** measures the real ink; **AS-06** stops a faded card image from shipping.
+- 609 browser tests and 47 unit tests pass.

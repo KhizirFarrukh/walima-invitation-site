@@ -93,6 +93,7 @@
   .tb-btn--primary { background: var(--gold-500); color: var(--ink-900); border-color: var(--gold-500); }
   .tb-btn--primary:hover { background: var(--gold-300); }
   .tb-btn[aria-pressed="true"] { background: var(--gold-100); color: var(--ink-900); }
+  .toolbar[dir="ltr"] .js-back svg { transform: scaleX(-1); } /* "back" points left in English, right in Urdu */
   .tb-btn svg { inline-size: 1.15em; block-size: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .tb-label { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; }
   .tb-select { min-block-size: 2.75rem; border-radius: 999px; border: 1px solid rgb(232 213 163 / .4); background: var(--emerald-800); color: var(--gold-100); padding: .2rem .8rem; }
@@ -121,9 +122,10 @@
   .card {
     --u: 1cqi;
     /* type scale, sizes on the 8-inch card:
-       xs 8.6pt · s 10.4pt · m 12.1pt · l 14.7pt · xl 18.4pt · venue 20.7pt · display 32pt */
-    --fs-xs: calc(var(--u) * 1.5); --fs-s: calc(var(--u) * 1.8); --fs-m: calc(var(--u) * 2.1);
-    --fs-l: calc(var(--u) * 2.55); --fs-xl: calc(var(--u) * 3.2); --fs-venue: calc(var(--u) * 3.6); --fs-display: calc(var(--u) * 5.6);
+       xs 8.2pt · s 9.5pt · m 11.1pt · l 13.2pt · xl 16.7pt · venue 18.4pt · display 28.8pt
+       (checked for ink clearance by tools/check-card-ink.mjs: Nastaliq and Amiri reach well beyond their line boxes) */
+    --fs-xs: calc(var(--u) * 1.42); --fs-s: calc(var(--u) * 1.65); --fs-m: calc(var(--u) * 1.92);
+    --fs-l: calc(var(--u) * 2.3); --fs-xl: calc(var(--u) * 2.9); --fs-venue: calc(var(--u) * 3.2); --fs-display: calc(var(--u) * 5);
     position: relative; inline-size: 100%; aspect-ratio: 1 / 1; overflow: hidden;
     background: var(--ivory); color: var(--ink-900);
     box-shadow: 0 1px 2px rgb(31 26 18 / .08), 0 18px 50px rgb(31 26 18 / .18);
@@ -144,18 +146,18 @@
   .vine--a { inset-block-start: calc(var(--u) * 3.2); inset-inline-start: calc(var(--u) * 3.2); }
   .vine--b { inset-block-start: calc(var(--u) * 3.2); inset-inline-end: calc(var(--u) * 3.2); transform: scaleX(-1); }
 
-  .content { position: absolute; inset: calc(var(--u) * 4.2) calc(var(--u) * 6) calc(var(--u) * 3.6); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .content { position: absolute; inset: calc(var(--u) * 4.2) calc(var(--u) * 6) calc(var(--u) * 4.1); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
   .grp { display: flex; flex-direction: column; align-items: center; inline-size: 100%; }
   [contenteditable="true"] { outline: 1px dashed rgb(201 162 74 / .6); outline-offset: 2px; border-radius: 2px; }
   [contenteditable="true"]:focus { outline: 2px solid var(--gold-500); background: rgb(243 230 196 / .35); }
 
   /* header */
   .bismi { font-family: var(--font-ur-display); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.65; }
-  .salute { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * 1.4); inline-size: 100%; font-size: var(--fs-m); line-height: 1.9; margin-block-start: calc(var(--u) * -.6); }
+  .salute { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * 1.4); inline-size: 100%; font-size: var(--fs-m); line-height: 1.9; margin-block-start: calc(var(--u) * -.3); }
   .salute__blank { flex: 0 1 calc(var(--u) * 32); min-inline-size: calc(var(--u) * 16); min-block-size: 1.3em; border-block-end: max(1px, calc(var(--u) * .14)) solid var(--ink-700); text-align: center; font-weight: 700; font-size: 1.05em; line-height: 2.2; color: var(--ink-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: flex-end; margin-block-end: .35em; }
   .salute__blank.has-name { border-block-end-style: dotted; padding-inline: .3em; }
   /* calligraphic title: small – large – small, stepping down like a hand-lettered heading */
-  .title { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * .5); color: var(--emerald-900); font-weight: 400; margin-block: calc(var(--u) * -.2) calc(var(--u) * -1.5); }
+  .title { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * .5); color: var(--emerald-900); font-weight: 400; margin-block: calc(var(--u) * .5) calc(var(--u) * -1); }
   .title span { font-family: var(--font-ur-display); }
   .title__a { font-size: var(--fs-xl); line-height: 1.5; align-self: flex-start; margin-block-start: calc(var(--u) * .3); }
   .title__b { font-size: calc(var(--fs-display) * 1.15); line-height: 1.55; }
@@ -168,41 +170,41 @@
   .person__hon { font-size: var(--fs-m); color: var(--ink-700); font-family: var(--font-ur); }
   .gold { font-family: var(--font-naskh); font-weight: 700; font-size: var(--fs-display); line-height: 1.35; color: var(--gold-ink);
     background: var(--foil); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-inline: .1em; }
-  .lineage { font-size: var(--fs-s); color: var(--ink-700); margin-block-start: calc(var(--u) * -.8); line-height: 1.75; }
-  .with { font-family: var(--font-naskh); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.45; margin-block: calc(var(--u) * .1) calc(var(--u) * -.5); }
+  .lineage { font-size: var(--fs-s); color: var(--ink-700); margin-block-start: calc(var(--u) * -.3); line-height: 1.8; }
+  .with { font-family: var(--font-naskh); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.45; margin-block: calc(var(--u) * .2) calc(var(--u) * -.2); }
 
-  .para { font-size: var(--fs-m); font-weight: 600; line-height: 1.8; max-inline-size: calc(var(--u) * 84); }
+  .para { font-size: calc(var(--u) * 1.85); font-weight: 600; line-height: 1.9; max-inline-size: calc(var(--u) * 84); }
 
   /* lower band: hosts ‖ programme */
   .lower { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.12fr); column-gap: calc(var(--u) * 1.5); align-items: center; inline-size: 100%; }
   .rule2 { align-self: stretch; inline-size: calc(var(--u) * .9); border-inline: max(1px, calc(var(--u) * .2)) solid var(--ink-900); margin-block: calc(var(--u) * 1.2); }
   .hosts { text-align: start; justify-self: stretch; }
-  .hosts__group + .hosts__group { margin-block-start: calc(var(--u) * .5); }
-  .hosts__title { font-size: var(--fs-s); font-weight: 600; color: var(--gold-text); line-height: 1.9; }
-  .hosts li { font-size: var(--fs-m); font-weight: 600; line-height: 1.85; white-space: nowrap; }
+  .hosts__group + .hosts__group { margin-block-start: calc(var(--u) * .7); }
+  .hosts__title { font-size: var(--fs-s); font-weight: 600; color: var(--gold-text); line-height: 2; margin-block-end: calc(var(--u) * .2); }
+  .hosts li { font-size: var(--fs-m); font-weight: 600; line-height: 2.4; white-space: nowrap; } /* Nastaliq lists need tall lines: چ and ٹ reach far */
   .prog { display: grid; justify-items: center; }
   .prog__head { font-family: var(--font-ur-display); font-weight: 400; font-size: var(--fs-xl); line-height: 1.65; color: var(--emerald-900); white-space: nowrap; }
-  .prog__aud { font-size: var(--fs-s); color: var(--ink-700); line-height: 1.8; margin-block-start: calc(var(--u) * -.6); }
+  .prog__aud { font-size: var(--fs-s); color: var(--ink-700); line-height: 1.8; margin-block-start: calc(var(--u) * -.3); }
   .prog__date { display: flex; align-items: flex-end; gap: calc(var(--u) * .8); font-size: var(--fs-l); font-weight: 700; line-height: 2; white-space: nowrap; }
   .sanah { position: relative; display: inline-grid; justify-items: center; font-size: .62em; line-height: 1; padding-block-end: .55em; margin-inline: .1em; }
   .sanah__y { font-weight: 700; transform: translateY(-.1em); }
   .sanah svg { position: absolute; inset-inline: -.35em; inset-block-end: .05em; inline-size: calc(100% + .7em); block-size: .75em; color: var(--ink-900); overflow: visible; }
   .times { display: grid; margin-block-start: calc(var(--u) * -.3); }
-  .times__row { display: grid; grid-template-columns: auto calc(var(--u) * 7) auto; align-items: center; column-gap: calc(var(--u) * .9); font-size: var(--fs-m); line-height: 1.95; white-space: nowrap; }
+  .times__row { display: grid; grid-template-columns: auto calc(var(--u) * 7) auto; align-items: baseline; column-gap: calc(var(--u) * .9); font-size: var(--fs-m); line-height: 1.95; white-space: nowrap; }
   .times__label { text-align: start; min-inline-size: calc(var(--u) * 6.5); }
-  .times__rule { block-size: 0; border-block-start: max(1px, calc(var(--u) * .14)) solid var(--ink-900); }
+  .times__rule { block-size: 0; border-block-end: max(1px, calc(var(--u) * .14)) solid var(--ink-900); } /* a leader on the baseline, as on the family card */
   .times__time { font-weight: 700; }
-  .venue { display: grid; justify-items: center; margin-block-start: calc(var(--u) * -.2); }
+  .venue { display: grid; justify-items: center; margin-block-start: calc(var(--u) * .5); } /* room for the tall strokes of the venue name */
   .venue__name { font-family: var(--font-ur-display); font-size: var(--fs-venue); line-height: 1.6; color: var(--ink-900); }
-  .venue__addr { font-size: var(--fs-m); font-weight: 700; line-height: 1.8; margin-block-start: calc(var(--u) * -.6); }
+  .venue__addr { font-size: var(--fs-m); font-weight: 700; line-height: 1.8; margin-block-start: calc(var(--u) * -.3); }
   /* QR: a small extra tucked into the bottom corner, outside the reading flow */
-  .qr { position: absolute; inset-inline-end: calc(var(--u) * 4.3); inset-block-end: calc(var(--u) * 3.9); display: grid; justify-items: center; margin: 0; }
+  .qr { position: absolute; inset-inline-end: calc(var(--u) * 4.3); inset-block-end: calc(var(--u) * 4.4); display: grid; justify-items: center; margin: 0; }
   .qr__code { inline-size: calc(var(--u) * 8.4); aspect-ratio: 1; }
   .qr__code svg { display: block; inline-size: 100%; block-size: 100%; }
   .qr__cap { font-size: var(--fs-xs); line-height: 1.6; color: var(--ink-500); white-space: nowrap; margin-block-start: calc(var(--u) * -.2); }
 
   .notes { display: grid; justify-items: center; padding-block-start: calc(var(--u) * .3); border-block-start: max(.5px, calc(var(--u) * .1)) solid var(--line); inline-size: 80%; }
-  .notes p { font-size: var(--fs-s); color: var(--ink-700); line-height: 1.8; }
+  .notes p { font-size: var(--fs-xs); color: var(--ink-700); line-height: 2; }
 
   /* trim marks (shown only when printing a square card on A4/Letter) */
   .trim { position: absolute; inset: -5mm; pointer-events: none; display: none; }

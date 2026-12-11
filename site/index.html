@@ -141,7 +141,7 @@
 }
 
 @layer base {
-  html { background: var(--emerald-950); scroll-behavior: smooth; scroll-padding-block-end: calc(var(--dock-h) + 1rem); }
+  html { font-synthesis: none; background: var(--emerald-950); scroll-behavior: smooth; scroll-padding-block-end: calc(var(--dock-h) + 1rem); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     min-height: 100svh; background: var(--surface); color: var(--text);
@@ -151,13 +151,16 @@
   }
   /* no one-word last lines: short centred texts balance, running text avoids orphans */
   p, li, .tile__note, .note, .person__lineage > *, .qr-caption, .localtime { text-wrap: pretty; }
-  h1, h2, h3, .section-title, .letter__text, .hero__venue, .countdown__note, .card-promo__text p, .tile__note, .note { text-wrap: balance; }
+  h1, h2, h3, .section-title, .letter__text, .hero__venue, .countdown__note, .card-promo__text p, .tile__note, .note, .option__sub { text-wrap: balance; }
   :lang(ur) { font-family: var(--font-ur); line-height: 2.05; }
   :lang(ur) :is(h1, h2, h3) { font-family: var(--font-ur-display); font-weight: 400; }
   :lang(en) :is(h1, h2, h3) { font-family: var(--font-en-display); font-weight: 600; letter-spacing: .01em; }
   h1, h2, h3 { line-height: 1.25; }
   :lang(ur) :is(h1, h2, h3) { line-height: 1.9; }
-  :focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; border-radius: 4px; }
+  /* focus ring: emerald on light surfaces (7.5:1), pale gold on the emerald ones (8.6:1) */
+  :root { --focus-ring: var(--emerald-700); }
+  :root[data-theme="dark"], .hero, .intro, .topbar, .card-promo, .footer { --focus-ring: var(--gold-200); }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
   ::selection { background: var(--gold-200); color: var(--ink-900); }
   [hidden] { display: none !important; }
   /* language switching: only the active language is shown */
@@ -264,7 +267,7 @@
   .chip__n { display: block; font-family: var(--font-en-display); font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--ivory); }
   :lang(ur) .chip__n { font-family: var(--font-ur); font-size: 1.45rem; line-height: 1.7; }
   .chip__l { display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; margin-block-start: .25rem; }
-  :lang(ur) .chip__l { font-size: .82rem; letter-spacing: 0; line-height: 1.7; margin: 0; }
+  :lang(ur) .chip__l { font-size: .82rem; letter-spacing: 0; text-transform: none; line-height: 1.7; margin: 0; }
 }
 
 @layer sections {
@@ -323,6 +326,14 @@
   .hero__date { font-size: 1.15rem; font-weight: 600; color: var(--ivory); }
   :lang(en) .hero__date { font-family: var(--font-en-display); font-size: 1.45rem; }
   .hero__venue { font-size: 1rem; color: var(--gold-200); }
+  /* the venue's name and address each stay whole ("Shahrah-e-Faisal" never splits at a hyphen) */
+  .hero__venue [data-bind] { display: inline-block; }
+  /* the smallest phones: the pointed arch is narrow near the top */
+  @media (max-width: 360px) {
+    .hero__name { font-size: 1.85rem; }
+    :lang(ur) .hero__name { font-size: 2.3rem; }
+    .hero__label [data-lang="en"] { letter-spacing: .2em; }
+  }
   :lang(en) .hero__venue { font-size: .95rem; letter-spacing: .04em; }
   .hero__countdown { margin-block-start: 1.6rem; }
   .countdown__label { margin-block-end: .6rem; color: var(--gold-200); font-size: .95rem; }
@@ -335,6 +346,8 @@
   /* ---------- letter ---------- */
   .letter { background: var(--surface); overflow: hidden; }
   .letter__vine { position: absolute; inline-size: clamp(6rem, 20vw, 10rem); aspect-ratio: 240 / 520; pointer-events: none; opacity: .75; }
+  /* on narrow phones the vines would run over the text: smaller and fainter, further out */
+  @media (max-width: 480px) { .letter__vine { inline-size: 4.5rem; opacity: .45; } .letter__vine--a { inset-inline-end: -1.75rem; } .letter__vine--b { inset-inline-start: -1.75rem; } }
   .letter__vine--a { inset-block-start: -.5rem; inset-inline-end: -1.5rem; }
   .letter__vine--b { inset-block-end: -.5rem; inset-inline-start: -1.5rem; transform: rotate(180deg); }
   [dir="ltr"] .letter__vine--a { transform: scaleX(-1); }
@@ -577,6 +590,7 @@
     <symbol id="i-card" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 8h7M8.5 11.5h7M10 15h4"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M15.5 3.6a8.6 8.6 0 1 0 4.9 13.9A7 7 0 0 1 15.5 3.6z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
     <symbol id="i-nocam" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M9 5h6l1.5 2H19a1.5 1.5 0 0 1 1.5 1.5v8.5M17.5 19.5h-12A1.5 1.5 0 0 1 4 18V8.5A1.5 1.5 0 0 1 5.5 7"/><path d="M10 10.3a3 3 0 0 0 4 4"/></symbol>
@@ -877,7 +891,7 @@
         <p><span data-lang="ur">مکمل دعوتی کارڈ دیکھیں، محفوظ کریں یا پرنٹ کریں۔ <span data-bind="d.cardQr.promoUr">کارڈ کے کونے میں مقام کا کیو آر کوڈ بھی ہے۔</span></span><span data-lang="en">View, save or print the full invitation card. <span data-bind="d.cardQr.promoEn">A small QR code in its corner opens the venue on Google Maps.</span></span></p>
         <div class="card-promo__actions">
           <a class="btn btn--gold js-card-link" href="card.html"><svg class="icon"><use href="#i-card"/></svg><span data-lang="ur">کارڈ دیکھیں اور پرنٹ کریں</span><span data-lang="en">View &amp; print the card</span></a>
-          <a class="btn btn--ghost btn--on-dark" href="assets/walima-card.jpg" download="walima-card-huzaifa-anabia.jpg"><svg class="icon"><use href="#i-down"/></svg><span data-lang="ur">کارڈ کی تصویر محفوظ کریں</span><span data-lang="en">Save card image</span></a>
+          <a class="btn btn--ghost btn--on-dark" href="assets/walima-card.jpg" download="walima-card-huzaifa-anabia.jpg"><svg class="icon"><use href="#i-download"/></svg><span data-lang="ur">کارڈ کی تصویر محفوظ کریں</span><span data-lang="en">Save card image</span></a>
         </div>
       </div>
     </div>

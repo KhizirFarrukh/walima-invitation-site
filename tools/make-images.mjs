@@ -32,8 +32,12 @@ try {
   await page.goto(`http://localhost:${PORT}/card.html`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({ content: '.card { box-shadow: none !important; }' });
-  await page.waitForTimeout(300);
-  const png = await page.locator('.card').screenshot();
+  // the card fades in once its fonts are ready: capture only when it is fully there (a faded capture
+  // once shipped pale card images)
+  await page.waitForFunction(() => document.documentElement.classList.contains('fonts-ok')
+    && getComputedStyle(document.getElementById('stage')).opacity === '1', null, { timeout: 15000 });
+  await page.waitForTimeout(200);
+  const png = await page.locator('.card').screenshot({ animations: 'disabled' });
   await sharp(png).resize(2400, 2400, { fit: 'cover' }).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(ASSETS, 'walima-card.jpg'));
   await sharp(png).resize(720, 720).webp({ quality: 82 }).toFile(path.join(ASSETS, 'card-preview.webp'));
   await ctx.close();
