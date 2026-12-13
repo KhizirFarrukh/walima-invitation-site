@@ -18,7 +18,7 @@
     background: linear-gradient(180deg, #F3E0A8 0%, #DCC082 40%, #B5892E 70%, #E8D5A3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .with { font-family: 'Gulzar', serif; font-size: 30px; color: #DCC082; line-height: 1.6; }
   .date { margin-top: 14px; font-size: 30px; color: #FFFDF8; line-height: 1.9; word-spacing: .12em; }
-  .venue { font-size: 23px; color: #E8D5A3; line-height: 1.9; word-spacing: .3em; } /* Nastaliq tucks «ڈ» against the next word: a little more space keeps «گرینڈ پیلس» two words */
+  .venue { font-size: 23px; color: #E8D5A3; line-height: 1.9; word-spacing: .3em; } /* Nastaliq tucks «ڈ» against the next word: a little more space keeps a two-word venue name visibly two words */
   .en { margin-top: 2px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; letter-spacing: .06em; color: #E8D5A3; direction: ltr; font-variant-numeric: lining-nums; }
   .card { width: 430px; height: 430px; transform: rotate(-4deg); box-shadow: 0 30px 70px rgb(0 0 0 / .45); border-radius: 2px; }
 </style>
@@ -27,13 +27,13 @@
   <div class="frame"></div>
   <div class="wrap">
     <div class="text">
-      <div class="label">بتقریب ولیمہ مسنونہ</div>
-      <div class="names">حذیفہ فرخ</div>
-      <div class="with">ہمراہ</div>
-      <div class="names">انابیہ سلمان</div>
-      <div class="date">۱۷ جنوری ۲۰۲۷ء بروز اتوار</div>
-      <div class="venue">گرینڈ پیلس، شاہراہِ فیصل، کراچی</div>
-      <div class="en">Valima · 17 January, 2027 (Sunday)</div>
+      <div class="label" data-content="hero.label">بتقریب ولیمہ مسنونہ</div>
+      <div class="names" data-content="couple.groom.name">حذیفہ فرخ</div>
+      <div class="with" data-content="letter.connector">ہمراہ</div>
+      <div class="names" data-content="couple.bride.name">انابیہ سلمان</div>
+      <div class="date" data-content="event.date_line">۱۷ جنوری ۲۰۲۷ء بروز اتوار</div>
+      <div class="venue"><span data-content="venue.name">گرینڈ پیلس</span><span data-content="ui.comma">، </span><span data-content="venue.address">شاہراہِ فیصل، کراچی</span></div>
+      <div class="en" data-content-lang="en" data-content="meta.share_picture_line">Valima · 17 January, 2027 (Sunday)</div>
     </div>
     <img class="card" src="CARD_SRC" alt="">
   </div>

@@ -4,13 +4,16 @@
 import { test, expect, openPage, revealAll } from './helpers.mjs';
 import { decodeBoth } from '../lib/qr-decode.mjs';
 
-import { loadSiteConfig } from '../../tools/lib/content.mjs';
+import { loadSiteConfig, derive } from '../../tools/lib/content.mjs';
 
-const SITE = loadSiteConfig().content.meta.site_url;
+const { content, theme } = loadSiteConfig();
+const SITE = content.meta.site_url;
+const D = derive(content, theme);
 
 async function expected(page) {
-  const d = await page.evaluate(() => window.Walima.derived);
-  return { cal: `${SITE}?cal`, map: d.map_url };
+  // worked out from the config (card.html has no window.Walima)
+  void page;
+  return { cal: `${SITE}?cal`, map: D.mapUrl };
 }
 
 async function readTile(page, kind, scale) {

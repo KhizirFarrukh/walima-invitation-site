@@ -292,7 +292,7 @@ test('SY-06 one source for every name and line: no text from site-content.json i
     if (v && typeof v === 'object') Object.values(v).forEach(take);
   };
   take(content.couple); take(content.hosts); take(content.event); take(content.venue);
-  const files = [...['index.html', 'card.html', 'host.html'].map((f) => path.join(SITE, f)), path.join(ROOT, 'Walima Invitation Card.html')];
+  const files = [...['index.html', 'card.html', 'host.html'].map((f) => path.join(SITE, f)), path.join(ROOT, 'Walima Invitation Card.html'), path.join(ROOT, 'tools', 'templates', 'og.html')];
   for (const file of files) {
     let html = readFileSync(file, 'utf8');
     // blank out everything a binding writes: bound text, bound attributes, list items

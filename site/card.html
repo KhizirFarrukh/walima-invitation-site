@@ -452,7 +452,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   </div>
 </main>
 
-<script type="application/json" id="event-data">{"ics":"walima-huzaifa-anabia.ics","cardQr":{"kind":"map","sample":false},"salutations":{"m":"محترم","f":"محترمہ","mm":"محترم و محترمہ","x":"محترم / محترمہ"},"defaultSalutation":"x","toolbarEn":{"paper_square":"Square 8 in (print shop)","paper_a4":"A4 (with trim marks)","paper_a5":"A5 (with trim marks)","paper_letter":"Letter (with trim marks)","image_hint":"The general card image (no name). For a copy with the guest’s name, use Print / PDF."}}</script>
+<script type="application/json" id="event-data">{"ics":"walima-huzaifa-anabia.ics","cardQr":{"kind":"map","sample":false},"salutations":{"m":"محترم","f":"محترمہ","mm":"محترم و محترمہ","x":"محترم / محترمہ"},"defaultSalutation":"x","toolbarEn":{"paper_square":"Square 8 in (print shop)","paper_a4":"A4 (with trim marks)","paper_a5":"A5 (with trim marks)","paper_letter":"Letter (with trim marks)","image_hint":"The general card image (no name). For a copy with the guest’s name, use Print / PDF."},"texts":{"guestTitle":"دعوت نامہ · {guest.name}","batchTitle":"Valima cards ({count})","batchReady":{"ur":"{count} کارڈ تیار · سب پرنٹ کریں","en":"{count} cards ready · Print all"}}}</script>
 <script>
 (() => {
   'use strict';
@@ -679,6 +679,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   // the salutation words (guest.salutations in site/config/site-content.json, copied into #event-data by the sync tool)
   const SALUTE = data.salutations || {};
   const DEFAULT_SAL = data.defaultSalutation || 'x';
+  const TEXTS = data.texts || {}; // from card_page in site-content.json ({count}, {guest.name} filled in here)
+  const fill = (str, values) => String(str || '').replace(/\{(count|guest\.name)\}/g, (m, k) => values[k] ?? m);
   function personalise(sheet, name, sal) {
     const g = $('.js-guest', sheet);
     g.textContent = name || '';
@@ -712,17 +714,17 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
       sheet.prepend(label);
       if (i > 0) $('#stage').append(sheet);
     });
-    document.title = `Valima cards (${batch.length})`;
+    document.title = fill(TEXTS.batchTitle, { count: batch.length });
     const n = batch.length;
-    $('.js-print-label').innerHTML = '';
-    const ur = document.createElement('span'); ur.dataset.ui = 'ur'; ur.textContent = `${n.toLocaleString('ur-PK-u-nu-arabext')} کارڈ تیار · سب پرنٹ کریں`;
-    const en = document.createElement('span'); en.dataset.ui = 'en'; en.lang = 'en'; en.textContent = `${n} cards ready · Print all`;
+    $('.js-print-label').replaceChildren();
+    const ur = document.createElement('span'); ur.dataset.ui = 'ur'; ur.textContent = fill(TEXTS.batchReady?.ur, { count: n.toLocaleString('ur-PK-u-nu-arabext') });
+    const en = document.createElement('span'); en.dataset.ui = 'en'; en.lang = 'en'; en.textContent = fill(TEXTS.batchReady?.en, { count: n });
     $('.js-print-label').append(ur, en);
   } else {
     const guest = cleanName(params.get('to'));
     personalise(template, guest, sal);
     if (guest) {
-      document.title = `دعوت نامہ · ${guest}`;
+      document.title = fill(TEXTS.guestTitle, { 'guest.name': guest });
       const back = new URLSearchParams({ to: guest, s: sal });
       $('.js-back').href = `./?${back}`;
     }

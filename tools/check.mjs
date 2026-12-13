@@ -321,7 +321,7 @@ for (const mode of ['light', 'dark']) {
 }
 
 /* ---------------- 8. the pages: every key they ask for exists ---------------- */
-const PAGES = [['index.html', path.join(SITE, 'index.html')], ['card.html', path.join(SITE, 'card.html')], ['host.html', path.join(SITE, 'host.html')], ['Walima Invitation Card.html', path.join(ROOT, 'Walima Invitation Card.html')]];
+const PAGES = [['index.html', path.join(SITE, 'index.html')], ['card.html', path.join(SITE, 'card.html')], ['host.html', path.join(SITE, 'host.html')], ['Walima Invitation Card.html', path.join(ROOT, 'Walima Invitation Card.html')], ['og.html', path.join(ROOT, 'tools', 'templates', 'og.html')]];
 const DERIVED = new Set(['ics_file', 'map_url', 'directions_url', 'apple_maps_url', 'google_calendar_url', 'outlook_url', 'office_url', 'card_qr_caption', 'default_salutation']);
 const ATTRS = ['data-content', 'data-content-href', 'data-content-title', 'data-content-aria-label', 'data-content-alt', 'data-content-src', 'data-content-meta', 'data-content-download', 'data-content-icon', 'data-list'];
 const used = new Set();
@@ -363,7 +363,7 @@ for (const [name, file] of PAGES) {
       const ref = a[at]?.value;
       if (!ref || el.name === 'a' && at === 'href' && !/^(assets\/|[a-z-]+\.(html|ics|jpg|png|webp|svg|css|js)$)/.test(ref)) continue;
       if (/^(https?:|mailto:|tel:|data:|#|\/\/|\?)/.test(ref) || ref.includes('${')) continue;
-      if (name === 'Walima Invitation Card.html') continue; // a stand-alone copy outside the site folder
+      if (name === 'Walima Invitation Card.html' || name === 'og.html') continue; // outside the site folder
       fileCheck(name, ref.split(/[?#]/)[0]);
     }
   }

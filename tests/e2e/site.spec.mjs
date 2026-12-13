@@ -187,11 +187,15 @@ test.describe('intro envelope', () => {
   });
 
   test('IN-07 envelope address: guest name in Urdu and English, long names, and no name', async ({ page }) => {
+    // the address is in the page's language (English by default)
     await page.goto('/');
+    await expect(page.locator('#env-address')).toContainText('Valima Invitation');
+    await expect(page.locator('#env-address')).toContainText('Huzaifa & Anabia');
+    await page.goto('/?lang=ur');
     await expect(page.locator('#env-address')).toContainText('دعوتِ ولیمہ');
     await expect(page.locator('#env-address')).toContainText('حذیفہ و انابیہ');
 
-    await page.goto('/?intro=1&s=f&to=' + encodeURIComponent('صائمہ باجی'));
+    await page.goto('/?intro=1&lang=ur&s=f&to=' + encodeURIComponent('صائمہ باجی'));
     await expect(page.locator('#env-address')).toContainText('محترمہ');
     await expect(page.locator('#env-address')).toContainText('صائمہ باجی');
     await expect(page.locator('.envelope__to--generic')).toBeHidden();
@@ -437,7 +441,7 @@ test.describe('personalisation', () => {
     const want = { m: 'محترم', f: 'محترمہ', mm: 'محترم و محترمہ', x: 'محترم / محترمہ', zz: 'محترم / محترمہ', '<b>': 'محترم / محترمہ' };
     for (const [s, word] of Object.entries(want)) {
       await openPage(page, `to=${encodeURIComponent('نام')}&s=${encodeURIComponent(s)}`);
-      await expect(page.locator('.salutation .js-salute-ur')).toHaveText(word);
+      await expect(page.locator('.salutation .js-salute')).toHaveText(word);
     }
   });
 

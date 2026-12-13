@@ -40,7 +40,11 @@ test.describe('invitation card', () => {
       .map((e) => [e.dataset.content, e.closest('[data-content-lang]')?.dataset.contentLang || 'ur', e.textContent.trim()]));
     const fromConfig = bound.filter(([key]) => !key.startsWith('derived.'));
     expect(fromConfig.length).toBeGreaterThan(15);
-    for (const [key, lang, shown] of fromConfig) expect(shown, key).toBe(text(CONTENT, key, lang).trim());
+    for (const [key, lang, shown] of fromConfig) {
+      // the toolbar's paper names and hint follow the toolbar language (English by default), set by the card script
+      const want = key.startsWith('card_page.toolbar.') ? [text(CONTENT, key, 'ur').trim(), text(CONTENT, key, 'en').trim()] : [text(CONTENT, key, lang).trim()];
+      expect(want, key).toContain(shown);
+    }
   });
 
   test('CD-03 index → card → back keeps the guest', async ({ page }) => {

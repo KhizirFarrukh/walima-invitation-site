@@ -17,6 +17,7 @@
 //   data-list="key" + <template>  one copy of the template per item of the list (@ = the item)
 //   data-button / data-feature / data-section   data-off when switched off in site-theme.json
 //   the calendar file (event.calendar.file_name)
+// Pages: site/index.html, card.html, host.html, the root card template and tools/templates/og.html (link-preview picture).
 // Built-in Node modules only.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -282,7 +283,9 @@ function pageData(ctx, page) {
   if (page === 'card') {
     const tb = content.card_page?.toolbar || {};
     const toolbarEn = Object.fromEntries(['paper_square', 'paper_a4', 'paper_a5', 'paper_letter', 'image_hint'].filter((k) => tb[k]).map((k) => [k, textAt(content, `card_page.toolbar.${k}`, 'en')]));
-    return { ics: d.icsPath, cardQr: { kind: d.cardQr.kind, sample: d.cardQr.sample }, salutations: sal('ur'), defaultSalutation: content.guest.default_salutation, toolbarEn };
+    // texts the card script fills in itself ({count}: number of cards; {guest.name}: the guest)
+    const texts = { guestTitle: textAt(content, 'card_page.guest_page_title', 'ur'), batchTitle: textAt(content, 'card_page.batch_title', 'ur'), batchReady: both('card_page.batch_ready') };
+    return { ics: d.icsPath, cardQr: { kind: d.cardQr.kind, sample: d.cardQr.sample }, salutations: sal('ur'), defaultSalutation: content.guest.default_salutation, toolbarEn, texts };
   }
   return {
     siteUrl: d.siteUrl,
@@ -297,7 +300,7 @@ function pageData(ctx, page) {
 }
 
 export function syncPage(ctx, html, page) {
-  const pageCtx = { ...ctx, pageLang: page === 'card' || page === 'template' ? 'ur' : page === 'host' ? 'en' : ctx.startLang };
+  const pageCtx = { ...ctx, pageLang: page === 'card' || page === 'template' || page === 'og' ? 'ur' : page === 'host' ? 'en' : ctx.startLang };
   const css = themeCss(ctx.theme);
   let out = html;
   out = syncRegion(out, '/* tokens:start', '    /* tokens:end */', css.tokens);
@@ -326,6 +329,7 @@ export const TARGETS = [
   ['card', path.join(SITE, 'card.html')],
   ['host', path.join(SITE, 'host.html')],
   ['template', path.join(ROOT, 'Walima Invitation Card.html')],
+  ['og', path.join(ROOT, 'tools', 'templates', 'og.html')], // the link-preview picture (npm run images)
 ];
 
 export function run({ check = false, quiet = false } = {}) {

@@ -4,13 +4,14 @@
   "schema_version": 1,
 
   "meta": {
-    "_help": "The web address, the browser tab title, and the words and picture shown when the link is shared on WhatsApp or found in a search. Link previews show one language, so description and share texts are single texts, written into the page by the sync tool (node tools/sync-static.mjs).",
+    "_help": "The web address, the browser tab title, and the words and picture shown when the link is shared on WhatsApp or found in a search. Link previews show one language, so description and share texts are single texts, written into the page by the sync tool (node tools/sync-static.mjs). share_picture_line is the English line on the link-preview picture (assets/og-image.jpg, made by npm run images from tools/templates/og.html).",
     "site_url": "https://walima-huzaifa-2027.vercel.app/",
     "page_title": { "en": "Valima Invitation · {couple.short_names}", "ur": "دعوتِ ولیمہ · {couple.short_names}" },
     "description": "Valima Invitation: {couple.full_names}, {event.date_line}, {venue.name}, {venue.address}.",
     "share_title": "Valima Invitation · دعوتِ ولیمہ",
     "share_description": "{couple.short_names} · {event.date_line} · {venue.name}, {venue.city}",
     "share_image": "assets/og-image.jpg",
+    "share_picture_line": "Valima · {event.date_line}",
     "share_image_alt": "The Valima invitation card in ivory, gold and emerald",
     "share_image_width": 1200,
     "share_image_height": 630,
@@ -270,8 +271,11 @@
   },
 
   "card_page": {
-    "_help": "Texts printed on the card (card.html), which is always in Urdu. The card also uses the names, family lines, hosts, date, times, place and notes above. qr_caption: the words under the card's QR code, for each kind of link (see features.card_qr in site-theme.json); qr_label is read out by screen readers.",
+    "_help": "Texts printed on the card (card.html), which is always in Urdu. The card also uses the names, family lines, hosts, date, times, place and notes above. qr_caption: the words under the card's QR code, for each kind of link (see features.card_qr in site-theme.json); qr_label is read out by screen readers. guest_page_title is the browser tab title when the card is made for one guest ({guest.name} is their name). batch_title and batch_ready are used when the family tool prints many cards at once ({count} is the number of cards).",
     "page_title": "دعوت نامہ · {couple.short_names}",
+    "guest_page_title": "دعوت نامہ · {guest.name}",
+    "batch_title": "Valima cards ({count})",
+    "batch_ready": { "en": "{count} cards ready · Print all", "ur": "{count} کارڈ تیار · سب پرنٹ کریں" },
     "venue_prefix": { "en": "", "ur": "بمقام", "optional": true },
     "qr_caption": {
       "map": { "en": "Venue location", "ur": "لوکیشن کے لیے اسکین کریں" },
