@@ -95,10 +95,10 @@ npm run verify:prod               # 5. checks the LIVE site: headers, private fi
 | `sync:check` | "everything already up to date" |
 | `test:unit` | 57 pass, 0 fail |
 | `validate` | no errors |
-| `npm test` | 817 passed, 169 skipped, 0 failed (on a busy machine, re-run the load-sensitive tests of §10.6 with `--last-failed --workers=2` before treating a failure as real) |
+| `npm test` | 844 passed, 202 skipped, 0 failed (on a busy machine, re-run the load-sensitive tests of §10.6 with `--last-failed --workers=2` before treating a failure as real) |
 | `verify:prod` | "all checks passed" |
 
-The 169 skipped runs are by design. Some tests run only in the engines they measure, for example pixel measurement
+The 202 skipped runs are by design. Some tests run only in the engines they measure, for example pixel measurement
 in Chromium. Some projects run only the `@layout` tests (§10.2). A skip is always explicit: `test.skip(…, 'reason')`
 with a reason.
 
@@ -536,7 +536,7 @@ Performance and LCP are **below target**; see §13 for the cause and the options
 |---|---|---|---|
 | JSON check | `node tools/check.mjs` | `site/config/*.json` and the pages' bindings | structure, languages, dates, links, files, theme values, contrast |
 | Unit and static | `node --test` | `tests/unit/*.test.mjs` | 57 |
-| End-to-end | Playwright | `tests/e2e/*.spec.mjs` | 986 runs across projects (817 executed, 169 skipped by design) |
+| End-to-end | Playwright | `tests/e2e/*.spec.mjs` | 1,046 runs across projects (844 executed, 202 skipped by design) |
 | Visual baselines | Playwright `toHaveScreenshot` | `tests/e2e/visual.spec.mjs` | the card; the hero and programme in English light and Urdu dark |
 | PDF probe (optional) | Python + PyMuPDF | `tests/lib/pdf_probe.py` | page sizes, embedded fonts and page renders of the print PDFs; used by the PR-* and QR-04 print tests |
 | Real devices | a person | `plans/real-device-checklist.md` | RD-01…24 |
