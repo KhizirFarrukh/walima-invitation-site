@@ -63,7 +63,9 @@ export function siteData(ctx) {
 
 export function makeContext(content, theme) {
   const d = derive(content, theme);
-  const lookupRoot = { ...content, derived: derivedLinks(d) };
+  const sal = content.guest?.salutations?.[content.guest?.default_salutation] || content.guest?.salutations?.x;
+  // derived.*: worked out, not typed (links, the calendar file, the card's QR caption, the default salutation)
+  const lookupRoot = { ...content, derived: { ...derivedLinks(d), card_qr_caption: { en: d.cardQr.en, ur: d.cardQr.ur }, default_salutation: sal } };
   const startLang = theme.features?.language?.start === 'ur' ? 'ur' : 'en';
   return { content, theme, d, lookupRoot, startLang };
 }
@@ -272,7 +274,11 @@ function pageData(ctx, page) {
   const { content, d } = ctx;
   const both = (k) => ({ ur: textAt(content, k, 'ur'), en: textAt(content, k, 'en') });
   const sal = (lang) => Object.fromEntries(Object.keys(content.guest.salutations).map((k) => [k, textAt(content, `guest.salutations.${k}`, lang)]));
-  if (page === 'card') return { ics: d.icsPath, cardQr: { kind: d.cardQr.kind, sample: d.cardQr.sample }, salutations: sal('ur'), defaultSalutation: content.guest.default_salutation };
+  if (page === 'card') {
+    const tb = content.card_page?.toolbar || {};
+    const toolbarEn = Object.fromEntries(['paper_square', 'paper_a4', 'paper_a5', 'paper_letter', 'image_hint'].filter((k) => tb[k]).map((k) => [k, textAt(content, `card_page.toolbar.${k}`, 'en')]));
+    return { ics: d.icsPath, cardQr: { kind: d.cardQr.kind, sample: d.cardQr.sample }, salutations: sal('ur'), defaultSalutation: content.guest.default_salutation, toolbarEn };
+  }
   return {
     siteUrl: d.siteUrl,
     full: both('couple.full_names'),

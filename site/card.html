@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-bind="d.cardTitle">دعوت نامہ · حذیفہ و انابیہ</title>
+<title data-content="card_page.page_title">دعوت نامہ · حذیفہ و انابیہ</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0E3B2E">
@@ -347,25 +347,25 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   </defs>
 </svg>
 
-<div class="toolbar" role="toolbar" aria-label="Card tools">
+<div class="toolbar" role="toolbar" aria-label="Card tools" data-content-aria-label="card_page.toolbar.label">
   <div class="toolbar__group">
-    <a class="tb-btn js-back" href="./"><svg><use href="#i-back"/></svg><span data-ui="ur">دعوت نامے پر واپس</span><span data-ui="en" lang="en">Back to the invitation</span></a>
+    <a class="tb-btn js-back" href="./"><svg><use href="#i-back"/></svg><span data-ui="ur" data-content="card_page.toolbar.back">دعوت نامے پر واپس</span><span data-ui="en" lang="en" data-content="card_page.toolbar.back" data-content-lang="en">Back to the invitation</span></a>
   </div>
   <div class="toolbar__group">
-    <label class="tb-label" for="paper"><span data-ui="ur">کاغذ</span><span data-ui="en" lang="en">Paper</span></label>
+    <label class="tb-label" for="paper"><span data-ui="ur" data-content="card_page.toolbar.paper">کاغذ</span><span data-ui="en" lang="en" data-content="card_page.toolbar.paper" data-content-lang="en">Paper</span></label>
     <select class="tb-select" id="paper">
-      <option value="square">مربع ۸ انچ (پرنٹنگ پریس)</option>
-      <option value="a4">A4 (کاٹنے کے نشانات کے ساتھ)</option>
-      <option value="a5">A5 (کاٹنے کے نشانات کے ساتھ)</option>
-      <option value="letter">Letter (کاٹنے کے نشانات کے ساتھ)</option>
+      <option value="square" data-content="card_page.toolbar.paper_square">مربع ۸ انچ (پرنٹنگ پریس)</option>
+      <option value="a4" data-content="card_page.toolbar.paper_a4">A4 (کاٹنے کے نشانات کے ساتھ)</option>
+      <option value="a5" data-content="card_page.toolbar.paper_a5">A5 (کاٹنے کے نشانات کے ساتھ)</option>
+      <option value="letter" data-content="card_page.toolbar.paper_letter">Letter (کاٹنے کے نشانات کے ساتھ)</option>
     </select>
-    <button type="button" class="tb-btn" id="image" title="عام کارڈ کی تصویر (بغیر نام کے)۔ نام والے کارڈ کے لیے «پرنٹ / پی ڈی ایف» استعمال کریں۔"><svg><use href="#i-image"/></svg><span data-ui="ur">تصویر</span><span data-ui="en" lang="en">Image</span></button>
-    <button type="button" class="tb-btn" id="edit-toggle" aria-pressed="false" hidden><svg><use href="#i-edit"/></svg><span data-ui="ur">ترمیم</span><span data-ui="en" lang="en">Edit</span></button>
-    <button type="button" class="tb-btn" id="save-html" hidden><svg><use href="#i-save"/></svg><span data-ui="ur">HTML محفوظ کریں</span><span data-ui="en" lang="en">Save HTML</span></button>
-    <button type="button" class="tb-btn tb-btn--primary" id="print"><svg><use href="#i-print"/></svg><span class="js-print-label"><span data-ui="ur">پرنٹ / پی ڈی ایف</span><span data-ui="en" lang="en">Print / PDF</span></span></button>
+    <button type="button" class="tb-btn" id="image" title="عام کارڈ کی تصویر (بغیر نام کے)۔ نام والے کارڈ کے لیے «پرنٹ / پی ڈی ایف» استعمال کریں۔" data-content-title="card_page.toolbar.image_hint"><svg><use href="#i-image"/></svg><span data-ui="ur" data-content="card_page.toolbar.image">تصویر</span><span data-ui="en" lang="en" data-content="card_page.toolbar.image" data-content-lang="en">Image</span></button>
+    <button type="button" class="tb-btn" id="edit-toggle" aria-pressed="false" hidden><svg><use href="#i-edit"/></svg><span data-ui="ur" data-content="card_page.toolbar.edit">ترمیم</span><span data-ui="en" lang="en" data-content="card_page.toolbar.edit" data-content-lang="en">Edit</span></button>
+    <button type="button" class="tb-btn" id="save-html" hidden><svg><use href="#i-save"/></svg><span data-ui="ur" data-content="card_page.toolbar.save_html">HTML محفوظ کریں</span><span data-ui="en" lang="en" data-content="card_page.toolbar.save_html" data-content-lang="en">Save HTML</span></button>
+    <button type="button" class="tb-btn tb-btn--primary" id="print"><svg><use href="#i-print"/></svg><span class="js-print-label"><span data-ui="ur" data-content="card_page.toolbar.print">پرنٹ / پی ڈی ایف</span><span data-ui="en" lang="en" data-content="card_page.toolbar.print" data-content-lang="en">Print / PDF</span></span></button>
   </div>
-  <p class="qr-note" id="qr-note" hidden><span data-ui="ur">کارڈ پر موجود QR کوڈ ابھی نمونہ ہے۔ گوگل میپس کا لنک یا ویب سائٹ کا پتا ملنے پر <code>event.config.json</code> میں درج کر کے <code>npm run sync</code> چلائیں۔</span><span data-ui="en" lang="en">The QR code on the card is a sample. Put the real Google Maps link or site address in <code>event.config.json</code> and run <code>npm run sync</code>.</span></p>
-  <p class="edit-hint" id="edit-hint" hidden><span data-ui="ur">کارڈ پر کسی بھی تحریر کو چھو کر تبدیل کیجیے۔ پرنٹ کرنے سے پہلے «HTML محفوظ کریں» سے اپنی نقل محفوظ کر لیں۔</span><span data-ui="en" lang="en">Tap any text on the card to change it. Save a copy with “Save HTML” before printing.</span></p>
+  <p class="qr-note" id="qr-note" hidden><span data-ui="ur" data-content="card_page.toolbar.qr_sample_note">کارڈ پر موجود QR کوڈ ابھی نمونہ ہے۔ گوگل میپس کا لنک (venue.map_url) site/config/site-content.json میں درج کر کے node tools/sync-static.mjs چلائیں۔</span><span data-ui="en" lang="en" data-content="card_page.toolbar.qr_sample_note" data-content-lang="en">The QR code on the card is a sample. Put the real Google Maps link (venue.map_url) in site/config/site-content.json and run node tools/sync-static.mjs.</span></p>
+  <p class="edit-hint" id="edit-hint" hidden><span data-ui="ur" data-content="card_page.toolbar.edit_hint">کارڈ پر کسی بھی تحریر کو چھو کر تبدیل کیجیے۔ پرنٹ کرنے سے پہلے «HTML محفوظ کریں» سے اپنی نقل محفوظ کر لیں۔</span><span data-ui="en" lang="en" data-content="card_page.toolbar.edit_hint" data-content-lang="en">Tap any text on the card to change it. Save a copy with “Save HTML” before printing.</span></p>
 </div>
 
 <main class="stage" id="stage">
@@ -382,82 +382,85 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
       <div class="content">
         <div class="grp grp--head">
-          <p class="bismi" data-edit>باسمہٖ تعالیٰ</p>
+          <p class="bismi" data-edit data-content="hero.bismillah">باسمہٖ تعالیٰ</p>
           <p class="salute">
-            <span class="js-salute" data-edit>محترم / محترمہ</span>
+            <span class="js-salute" data-edit data-content="derived.default_salutation">محترم / محترمہ</span>
             <span class="salute__blank js-guest"></span>
-            <span data-edit>السلام علیکم</span>
+            <span data-edit data-content="letter.greeting">السلام علیکم</span>
           </p>
           <h1 class="title">
             <span class="title__a">بتقریب</span>
             <span class="title__b">ولیمہ</span>
             <span class="title__c">مسنونہ</span>
           </h1>
-          <p class="lead" data-edit>الحمدللہ! میرے پیارے پوتے</p>
+          <p class="lead" data-edit data-content="letter.lead">الحمدللہ! میرے پیارے پوتے</p>
         </div>
 
         <div class="grp grp--couple">
           <div class="person">
-            <p class="person__name"><span class="person__hon" data-bind="couple.groom.ur.honorific">عزیزم</span><span class="gold" data-bind="couple.groom.ur.name">حذیفہ فرخ</span></p>
-            <p class="lineage" data-edit><span data-bind="couple.groom.ur.lineage.0">ولد شیخ محمد فرخ چاؤلہ</span> <span data-bind="couple.groom.ur.lineage.1">خلف ڈاکٹر ایس ایم صدیق چاؤلہ (مرحوم)</span></p>
+            <p class="person__name"><span class="person__hon" data-content="couple.groom.honorific">عزیزم</span><span class="gold" data-content="couple.groom.name">حذیفہ فرخ</span></p>
+            <p class="lineage" data-edit data-list="couple.groom.lineage" data-list-sep=" "><template><span data-content="@"></span></template><span data-content="couple.groom.lineage.0">ولد شیخ محمد فرخ چاؤلہ</span> <span data-content="couple.groom.lineage.1">خلف ڈاکٹر ایس ایم صدیق چاؤلہ (مرحوم)</span></p>
           </div>
-          <p class="with"><span aria-hidden="true">ہـــــــمـــــــراہ</span><span class="sr-only">ہمراہ</span></p>
+          <p class="with"><span aria-hidden="true">ہـــــــمـــــــراہ</span><span class="sr-only" data-content="letter.connector">ہمراہ</span></p>
           <div class="person">
-            <p class="person__name"><span class="person__hon" data-bind="couple.bride.ur.honorific">عزیزی</span><span class="gold" data-bind="couple.bride.ur.name">انابیہ سلمان</span></p>
-            <p class="lineage" data-edit><span data-bind="couple.bride.ur.lineage.0">بنت جناب سلمان نسیم پیٹرول والے</span> <span data-bind="couple.bride.ur.lineage.1">خلف محمد نسیم پیٹرول والے</span></p>
+            <p class="person__name"><span class="person__hon" data-content="couple.bride.honorific">عزیزی</span><span class="gold" data-content="couple.bride.name">انابیہ سلمان</span></p>
+            <p class="lineage" data-edit data-list="couple.bride.lineage" data-list-sep=" "><template><span data-content="@"></span></template><span data-content="couple.bride.lineage.0">بنت جناب سلمان نسیم پیٹرول والے</span> <span data-content="couple.bride.lineage.1">خلف محمد نسیم پیٹرول والے</span></p>
           </div>
         </div>
 
-        <p class="para" data-edit>اس تقریبِ سعید میں آپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت و افتخار ہوں گی</p>
+        <p class="para" data-edit data-content="letter.message">اس تقریبِ سعید میں آپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت و افتخار ہوں گی</p>
 
         <div class="lower">
           <div class="hosts">
             <div class="hosts__group">
-              <h2 class="hosts__title"><span data-bind="hosts.awaiting.ur.title">چشم براہ</span>:</h2>
-              <ul data-edit><li data-bind="hosts.awaiting.ur.names.0">عزیز و اقارب</li></ul>
+              <h2 class="hosts__title"><span data-content="hosts.0.title">چشم براہ</span>:</h2>
+              <ul data-edit data-list="hosts.0.names"><template><li data-content="@"></li></template><li data-content="hosts.0.names.0">عزیز و اقارب</li></ul>
             </div>
             <div class="hosts__group">
-              <h2 class="hosts__title" data-bind="hosts.hoping.ur.title">متمنی شرکت</h2>
-              <ul data-edit>
-                <li data-bind="hosts.hoping.ur.names.0">اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ</li>
-                <li data-bind="hosts.hoping.ur.names.1">اہلیہ فیروز محمود پلاسٹک والے</li>
-                <li data-bind="hosts.hoping.ur.names.2">اہلیہ و جناب شیخ محمد فرخ چاؤلہ</li>
-              </ul>
+              <h2 class="hosts__title" data-content="hosts.1.title">متمنی شرکت</h2>
+              <ul data-edit data-list="hosts.1.names" data-list-sep=" "><template>
+                <li data-content="@"></li></template>
+                <li data-content="hosts.1.names.0">اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ</li> 
+                <li data-content="hosts.1.names.1">اہلیہ فیروز محمود پلاسٹک والے</li> 
+                <li data-content="hosts.1.names.2">اہلیہ و جناب شیخ محمد فرخ چاؤلہ</li></ul>
             </div>
           </div>
           <span class="rule2" aria-hidden="true"></span>
           <div class="prog">
-            <h2 class="prog__head">پروگرام ان شاء اللہ تعالیٰ</h2>
-            <p class="prog__aud" data-bind="display.ur.audience">برائے احباب و خواتین</p>
-            <p class="prog__date"><span>۱۷ جنوری</span><span class="sanah"><span class="sanah__y">۲۰۲۷</span><svg aria-hidden="true"><use href="#sanah"/></svg><span class="sr-only">ء</span></span><span data-bind="display.ur.weekday">بروز اتوار</span></p>
-            <div class="times">
-              <p class="times__row"><span class="times__label" data-bind="display.ur.startLabel">اجتماع</span><span class="times__rule"></span><span class="times__time" data-bind="display.ur.startTime">۱۰:۰۰ بجے شب</span></p>
-              <p class="times__row"><span class="times__label" data-bind="display.ur.mealLabel">عشائیہ</span><span class="times__rule"></span><span class="times__time" data-bind="display.ur.mealTime">۱۰:۳۰ بجے شب</span></p>
-            </div>
-            <p class="venue"><span class="venue__line"><span class="venue__at">بمقام</span> <span class="venue__name" data-bind="venue.ur.name">گرینڈ پیلس</span></span><span class="venue__addr" data-bind="venue.ur.address">شاہراہِ فیصل، کراچی</span></p>
+            <h2 class="prog__head" data-content="programme.title">پروگرام ان شاء اللہ تعالیٰ</h2>
+            <p class="prog__aud" data-content="event.audience">برائے احباب و خواتین</p>
+            <p class="prog__date"><span>۱۷ جنوری</span><span class="sanah"><span class="sanah__y">۲۰۲۷</span><svg aria-hidden="true"><use href="#sanah"/></svg><span class="sr-only">ء</span></span><span data-content="event.weekday">بروز اتوار</span></p>
+            <div class="times" data-list="event.schedule"><template>
+              <p class="times__row"><span class="times__label" data-content="@.label"></span><span class="times__rule"></span><span class="times__time" data-content="@.time"></span></p></template>
+              <p class="times__row"><span class="times__label" data-content="event.schedule.0.label">اجتماع</span><span class="times__rule"></span><span class="times__time" data-content="event.schedule.0.time">۱۰:۰۰ بجے شب</span></p>
+              <p class="times__row"><span class="times__label" data-content="event.schedule.1.label">عشائیہ</span><span class="times__rule"></span><span class="times__time" data-content="event.schedule.1.time">۱۰:۳۰ بجے شب</span></p></div>
+            <p class="venue"><span class="venue__line"><span class="venue__at" data-content="card_page.venue_prefix">بمقام</span> <span class="venue__name" data-content="venue.name">گرینڈ پیلس</span></span><span class="venue__addr" data-content="venue.address">شاہراہِ فیصل، کراچی</span></p>
           </div>
         </div>
 
-        <div class="notes" data-edit>
-          <p data-bind="display.ur.notePunctuality">پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</p>
-          <p data-bind="display.ur.notePhotos">براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</p>
-        </div>
+        <div class="notes" data-edit data-list="event.notes"><template>
+          <p data-content="@.text"></p></template>
+          <p data-content="event.notes.0.text">پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</p>
+          <p data-content="event.notes.1.text">براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</p></div>
       </div>
       <figure class="qr">
         <div class="qr__code" data-qr="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-label="QR code: venue location on Google Maps" shape-rendering="crispEdges" data-qr-version="3" data-qr-ecc="M"><rect width="37" height="37" fill="#FFFDF8"/><path fill="#1F1A12" d="M4 4h7v1h-7zM14 4h1v1h-1zM18 4h2v1h-2zM21 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h4v1h-4zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM15 6h2v1h-2zM19 6h1v1h-1zM22 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h4v1h-4zM18 7h2v1h-2zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h3v1h-3zM16 8h1v1h-1zM21 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM17 9h4v1h-4zM22 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM14 11h1v1h-1zM17 11h6v1h-6zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h3v1h-3zM20 12h2v1h-2zM23 12h2v1h-2zM28 12h1v1h-1zM31 12h1v1h-1zM4 13h2v1h-2zM7 13h2v1h-2zM11 13h1v1h-1zM14 13h2v1h-2zM20 13h1v1h-1zM25 13h3v1h-3zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h2v1h-2zM8 14h1v1h-1zM10 14h2v1h-2zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h2v1h-2zM25 14h1v1h-1zM27 14h1v1h-1zM30 14h3v1h-3zM8 15h1v1h-1zM13 15h6v1h-6zM21 15h1v1h-1zM24 15h4v1h-4zM31 15h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h2v1h-2zM15 16h3v1h-3zM21 16h1v1h-1zM23 16h5v1h-5zM29 16h1v1h-1zM31 16h2v1h-2zM4 17h3v1h-3zM11 17h1v1h-1zM13 17h3v1h-3zM19 17h2v1h-2zM24 17h3v1h-3zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM10 18h2v1h-2zM13 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM21 18h1v1h-1zM26 18h1v1h-1zM28 18h2v1h-2zM31 18h2v1h-2zM6 19h1v1h-1zM8 19h1v1h-1zM12 19h2v1h-2zM16 19h2v1h-2zM19 19h4v1h-4zM24 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM7 20h6v1h-6zM14 20h1v1h-1zM17 20h2v1h-2zM21 20h7v1h-7zM29 20h1v1h-1zM31 20h2v1h-2zM7 21h1v1h-1zM9 21h1v1h-1zM13 21h3v1h-3zM17 21h2v1h-2zM20 21h3v1h-3zM24 21h1v1h-1zM26 21h1v1h-1zM29 21h2v1h-2zM32 21h1v1h-1zM4 22h1v1h-1zM8 22h3v1h-3zM14 22h1v1h-1zM17 22h1v1h-1zM21 22h2v1h-2zM26 22h3v1h-3zM31 22h2v1h-2zM5 23h2v1h-2zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h2v1h-2zM16 23h2v1h-2zM19 23h4v1h-4zM24 23h2v1h-2zM27 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM7 24h4v1h-4zM12 24h1v1h-1zM14 24h3v1h-3zM18 24h1v1h-1zM20 24h2v1h-2zM24 24h5v1h-5zM12 25h1v1h-1zM15 25h2v1h-2zM20 25h5v1h-5zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM13 26h2v1h-2zM16 26h2v1h-2zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h2v1h-2zM4 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM19 27h1v1h-1zM21 27h2v1h-2zM24 27h1v1h-1zM28 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h4v1h-4zM21 28h1v1h-1zM24 28h5v1h-5zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM14 29h1v1h-1zM17 29h1v1h-1zM19 29h3v1h-3zM23 29h2v1h-2zM27 29h2v1h-2zM30 29h3v1h-3zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h3v1h-3zM18 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM27 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h6v1h-6zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h2v1h-2zM17 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h2v1h-2zM31 32h2v1h-2z"/></svg></div>
-        <figcaption class="qr__cap" data-bind="d.cardQr.ur">لوکیشن کے لیے اسکین کریں</figcaption>
+        <figcaption class="qr__cap" data-content="derived.card_qr_caption">لوکیشن کے لیے اسکین کریں</figcaption>
       </figure>
     </article>
     <div class="trim" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i></div>
   </div>
 </main>
 
-<script type="application/json" id="event-data">{"ics":"walima-huzaifa-anabia.ics","cardQr":{"kind":"map","sample":false},"salutations":{"m":"محترم","f":"محترمہ","mm":"محترم و محترمہ","x":"محترم / محترمہ"},"defaultSalutation":"x"}</script>
+<script type="application/json" id="event-data">{"ics":"walima-huzaifa-anabia.ics","cardQr":{"kind":"map","sample":false},"salutations":{"m":"محترم","f":"محترمہ","mm":"محترم و محترمہ","x":"محترم / محترمہ"},"defaultSalutation":"x","toolbarEn":{"paper_square":"Square 8 in (print shop)","paper_a4":"A4 (with trim marks)","paper_a5":"A5 (with trim marks)","paper_letter":"Letter (with trim marks)","image_hint":"The general card image (no name). For a copy with the guest’s name, use Print / PDF."}}</script>
 <script>
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // what the sync tool copied in from site/config/*.json (salutations, toolbar words, the QR kind)
+  let data = {};
+  try { data = JSON.parse($('#event-data').textContent); } catch { /* the card still works without it */ }
   const html = document.documentElement;
   const params = new URLSearchParams(location.search);
   const store = {
@@ -472,10 +475,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html.dataset.ui = ui;
   const toolbar = $('.toolbar');
   if (ui === 'en') { toolbar.lang = 'en'; toolbar.dir = 'ltr'; }
-  const PAPER_EN = { square: 'Square 8 in (print shop)', a4: 'A4 (with trim marks)', a5: 'A5 (with trim marks)', letter: 'Letter (with trim marks)' };
+  // the English words of the paper list and the image hint (card_page.toolbar in site/config/site-content.json)
+  const TOOLBAR_EN = data.toolbarEn || {};
   if (ui === 'en') {
-    $$('#paper option').forEach((o) => { o.textContent = PAPER_EN[o.value]; });
-    $('#image').title = 'The general card image (no name). For a copy with the guest’s name, use Print / PDF.';
+    $$('#paper option').forEach((o) => { if (TOOLBAR_EN[`paper_${o.value}`]) o.textContent = TOOLBAR_EN[`paper_${o.value}`]; });
+    if (TOOLBAR_EN.image_hint) $('#image').title = TOOLBAR_EN.image_hint;
   }
 
   /* the colon in the times: its own span, drawn smaller (see .colon) */
@@ -664,8 +668,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   }
 
   /* the card's QR is a stand-in until the real map / site link is set */
-  let data = {};
-  try { data = JSON.parse($('#event-data').textContent); } catch { /* the card still works without it */ }
   if (data.cardQr?.sample) $('#qr-note').hidden = false;
 
   /* guest personalisation */
@@ -674,15 +676,17 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     const s = raw.normalize('NFC').replace(/[\u0000-\u001F\u007F-\u009F‎‏‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim();
     return [...s].slice(0, 60).join('');
   }
-  const SALUTE = { m: 'محترم', f: 'محترمہ', mm: 'محترم و محترمہ', x: 'محترم / محترمہ' };
+  // the salutation words (guest.salutations in site/config/site-content.json, copied into #event-data by the sync tool)
+  const SALUTE = data.salutations || {};
+  const DEFAULT_SAL = data.defaultSalutation || 'x';
   function personalise(sheet, name, sal) {
     const g = $('.js-guest', sheet);
     g.textContent = name || '';
     g.classList.toggle('has-name', !!name);
-    $('.js-salute', sheet).textContent = SALUTE[sal] || SALUTE.x;
+    $('.js-salute', sheet).textContent = SALUTE[sal] ?? SALUTE[DEFAULT_SAL] ?? '';
   }
   const template = $('#sheet-template');
-  const sal = (params.get('s') || 'x').toLowerCase();
+  const sal = (params.get('s') || DEFAULT_SAL).toLowerCase();
   // ?batch=1: the list handed over by host.html (name + salutation each); ?batch=a|b: names in the URL
   function readBatch() {
     const raw = params.get('batch');

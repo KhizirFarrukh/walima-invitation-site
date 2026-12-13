@@ -300,17 +300,22 @@
     const s = String(raw).normalize('NFC').replace(/[\u0000-\u001F\u007F-\u009F‎‏‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim();
     return [...s].slice(0, 60).join('');
   }
-  const SALUTE = { m: 'محترم', f: 'محترمہ', mm: 'محترم و محترمہ', x: 'محترم / محترمہ' };
-  const SALUTE_EN = { m: 'Mr', f: 'Mrs', mm: '', x: '' };
+  // the salutation words (guest.salutations in site/config/site-content.json, copied into #event-data by the sync tool)
+  const SALUTE = data.salutations?.ur || {};
+  const SALUTE_EN = data.salutations?.en || {};
+  const DEFAULT_SAL = data.defaultSalutation || 'x';
   function parseSal(raw) {
     const v = (raw || '').trim().toLowerCase();
-    if (!v) return 'x';
-    if (SALUTE[v]) return v;
+    if (!v) return DEFAULT_SAL;
+    if (SALUTE[v] != null) return v;
+    const typed = v.replace(/\s+/g, ' ');
+    const code = Object.keys(SALUTE).find((k) => SALUTE[k] && SALUTE[k].replace(/\s+/g, ' ') === typed) || Object.keys(SALUTE_EN).find((k) => SALUTE_EN[k] && SALUTE_EN[k].toLowerCase() === typed);
+    if (code) return code;
     const ur = v.replace(/\s+/g, ' ');
     if (ur === 'محترم و محترمہ' || ur === 'محترم و  محترمہ') return 'mm';
     if (ur === 'محترمہ' || v === 'mrs' || v === 'ms' || v === 'miss') return 'f';
     if (ur === 'محترم' || v === 'mr') return 'm';
-    return 'x';
+    return DEFAULT_SAL;
   }
   /** A name typed with its salutation ("محترمہ شاہدہ بیگم", "Mr Ahmed") → the bare name and that salutation. */
   const LEADING = [
@@ -356,10 +361,8 @@
   }
 
   /* ---------- message templates ---------- */
-  const DEFAULT_TPL = {
-    ur: 'السلام علیکم {salute} {name}،\n\n{names} کی تقریبِ ولیمہ میں آپ کو دعوت دی جاتی ہے۔\n{date}\n{time}\n{venue}\n\nدعوت نامہ: {link}\n\nآپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت ہوں گی۔',
-    en: 'Assalam Alaikum {salute} {name},\n\nYou are warmly invited to the Valima of {names}.\n{date}\n{time}\n{venue}\n\nYour invitation: {link}\n\nYour presence and prayers would mean a great deal to us.',
-  };
+  // host_tool.message_template in site/config/site-content.json (copied into #event-data by the sync tool)
+  const DEFAULT_TPL = { ur: data.templates?.ur || '', en: data.templates?.en || '' };
   const tplUr = $('#tpl-ur'), tplEn = $('#tpl-en');
   tplUr.value = store.get('tpl.ur', DEFAULT_TPL.ur);
   tplEn.value = store.get('tpl.en', DEFAULT_TPL.en);

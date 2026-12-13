@@ -129,7 +129,7 @@
   "hero": {
     "_help": "The top of the page, inside the arch. bismillah is shown in Urdu in both languages.",
     "bismillah": { "en": "", "ur": "باسمہٖ تعالیٰ", "optional": true },
-    "greeting": { "en": "Dear {guest.name}, Assalam Alaikum", "ur": "{guest.salutation} {guest.name}، السلام علیکم" },
+    "greeting": { "en": "Dear {guest.name}, {letter.greeting}", "ur": "{guest.salutation} {guest.name}، {letter.greeting}" },
     "label": { "en": "Valima Reception", "ur": "بتقریب ولیمہ مسنونہ" },
     "connector": { "en": "&", "ur": "ہمراہ" },
     "open_timer": { "en": "Open the large timer", "ur": "بڑا ٹائمر کھولیں" },
@@ -141,7 +141,8 @@
 
   "letter": {
     "_help": "The invitation letter. In 'salutation', a new line (\\n) starts a new part of the line.",
-    "salutation": { "en": "Respected {guest.name_line}, Assalam Alaikum", "ur": "{guest.salutation} {guest.name_line}\nالسلام علیکم" },
+    "greeting": { "en": "Assalam Alaikum", "ur": "السلام علیکم" },
+    "salutation": { "en": "Respected {guest.name_line}, {letter.greeting}", "ur": "{guest.salutation} {guest.name_line}\n{letter.greeting}" },
     "title": { "en": "The Valima Reception", "ur": "بتقریب ولیمہ مسنونہ" },
     "lead": { "en": "Alhamdulillah! My dear grandson", "ur": "الحمدللہ! میرے پیارے پوتے" },
     "connector": { "en": "with", "ur": "ہمراہ" },
@@ -270,6 +271,7 @@
 
   "card_page": {
     "_help": "Texts printed on the card (card.html), which is always in Urdu. The card also uses the names, family lines, hosts, date, times, place and notes above. qr_caption: the words under the card's QR code, for each kind of link (see features.card_qr in site-theme.json); qr_label is read out by screen readers.",
+    "page_title": "دعوت نامہ · {couple.short_names}",
     "venue_prefix": { "en": "", "ur": "بمقام", "optional": true },
     "qr_caption": {
       "map": { "en": "Venue location", "ur": "لوکیشن کے لیے اسکین کریں" },
@@ -280,6 +282,23 @@
       "map": "QR code: venue location on Google Maps",
       "site": "QR code: online invitation",
       "calendar": "QR code: add to calendar"
+    },
+    "toolbar": {
+      "_help": "The bar above the card (not printed). It follows the guest's language; the card itself stays in Urdu.",
+      "label": "Card tools",
+      "back": { "en": "Back to the invitation", "ur": "دعوت نامے پر واپس" },
+      "paper": { "en": "Paper", "ur": "کاغذ" },
+      "paper_square": { "en": "Square 8 in (print shop)", "ur": "مربع ۸ انچ (پرنٹنگ پریس)" },
+      "paper_a4": { "en": "A4 (with trim marks)", "ur": "A4 (کاٹنے کے نشانات کے ساتھ)" },
+      "paper_a5": { "en": "A5 (with trim marks)", "ur": "A5 (کاٹنے کے نشانات کے ساتھ)" },
+      "paper_letter": { "en": "Letter (with trim marks)", "ur": "Letter (کاٹنے کے نشانات کے ساتھ)" },
+      "image": { "en": "Image", "ur": "تصویر" },
+      "image_hint": { "en": "The general card image (no name). For a copy with the guest’s name, use Print / PDF.", "ur": "عام کارڈ کی تصویر (بغیر نام کے)۔ نام والے کارڈ کے لیے «پرنٹ / پی ڈی ایف» استعمال کریں۔" },
+      "edit": { "en": "Edit", "ur": "ترمیم" },
+      "save_html": { "en": "Save HTML", "ur": "HTML محفوظ کریں" },
+      "print": { "en": "Print / PDF", "ur": "پرنٹ / پی ڈی ایف" },
+      "qr_sample_note": { "en": "The QR code on the card is a sample. Put the real Google Maps link (venue.map_url) in site/config/site-content.json and run node tools/sync-static.mjs.", "ur": "کارڈ پر موجود QR کوڈ ابھی نمونہ ہے۔ گوگل میپس کا لنک (venue.map_url) site/config/site-content.json میں درج کر کے node tools/sync-static.mjs چلائیں۔" },
+      "edit_hint": { "en": "Tap any text on the card to change it. Save a copy with “Save HTML” before printing.", "ur": "کارڈ پر کسی بھی تحریر کو چھو کر تبدیل کیجیے۔ پرنٹ کرنے سے پہلے «HTML محفوظ کریں» سے اپنی نقل محفوظ کر لیں۔" }
     }
   },
 
