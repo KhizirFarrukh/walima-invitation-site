@@ -222,3 +222,25 @@
   and the page no longer fetches the card picture ahead of a tap. The card section shows the PDF button and
   "Save card image" again. To bring it back, remove `hidden` from the button.
 - SH-04 and SH-05 skip while it is hidden; CP-01 checks two buttons, or three when it is shown.
+
+## 2026-12-13 — The JSON template, the docs, blue-green releases ([18](18-json-template-blue-green.md)) — on GREEN
+- **Two config files.** Every text is in `site/config/site-content.json` (English and Urdu pairs); every look value,
+  section, button and feature switch is in `site/config/site-theme.json`. `event.config.json`, `tools/tokens.css`
+  and the page's word list are gone. The invitation page fetches both files on every visit and applies changes
+  live; the built-in copy stays if they fail. The card, the family tool and the link-preview template are bound too.
+- **Tools.** `tools/check.mjs` (built-in Node only) checks both files and every binding in the pages, including WCAG
+  AA contrast in both modes. `tools/sync-static.mjs` writes the values into the pages; `tools/sync.mjs` adds the QR
+  codes. `tools/compare-sites.mjs` compares two addresses picture by picture.
+- **Fixes found on the way:** configured contacts were never drawn (the list binding was missing); the top-bar Share
+  button lost its spoken label on small phones; `band_shadow` was checked as a shadow, not a colour; the card's batch
+  texts and tab title were typed in the script; the link-preview template had the event typed in.
+- **Docs:** README, `docs/USER-GUIDE.md`, `docs/PUBLISHING-GUIDE.md` (checked against the four hosts' docs on
+  13 December 2026), `docs/SAFE-UPDATES-BLUE-GREEN.md`, `docs/GOOD-TO-KNOW.md`, `docs/ai-prompts.json` (28 prompts),
+  `ai-agent-rules.md` with the owner's session rules, `CHANGELOG.md`, AUDIT-GUIDE updated.
+- **Budget:** 150 → 165 KB raw, 43 → 55 KB gzipped, plus 24 KB for the start-up JSON copy (measured 160.3 / 52.4 /
+  19.3 KB).
+- **Results:** `check.mjs` passes with 1 accepted warning (dark `band_accent`, 4.35:1 at the brightest spot of the
+  arch glow); `sync:check` up to date and a second sync changes nothing; unit 57/57; `validate` clean; full browser
+  matrix 844 passed, 202 skipped by design, 0 failed. Live site vs this version, full-page screenshots: invitation
+  20/20 identical (English and Urdu, light and dark, 360–1440 px), card 10/10, family tool 2/2.
+- **Release:** BLUE = `main` at `5c5d96e`, tag `blue-2026-12-13` (local). This work is on `green`, not pushed yet.

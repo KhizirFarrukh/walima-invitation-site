@@ -1,5 +1,12 @@
 # Put your website online at your-name.vercel.app
 
+> **AI agents:** read [ai-agent-rules.md](ai-agent-rules.md) first.
+>
+> **Publishing this invitation project?** [docs/PUBLISHING-GUIDE.md](docs/PUBLISHING-GUIDE.md) covers it on four
+> hosts (GitHub Pages, Vercel, Cloudflare Pages and Netlify), and
+> [docs/SAFE-UPDATES-BLUE-GREEN.md](docs/SAFE-UPDATES-BLUE-GREEN.md) covers updating it safely. This guide is the
+> general Vercel walk-through, for any website.
+
 A step-by-step guide for people who don't write code. You need a web browser and about 15–30 minutes. You don't
 install anything, type commands or pay anything.
 

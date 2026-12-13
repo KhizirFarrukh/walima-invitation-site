@@ -84,15 +84,16 @@ salutations come from the JSON; its own English-only screen labels stay in the p
 - `tools/check.mjs`: JSON syntax (file, line, column, hint), pairs filled, keys used/unknown, CSS values valid, dates,
   URLs, phone numbers, files exist (exact case), contrast WCAG AA in both modes. Exit 0/1.
 - `tools/compare-sites.mjs`: side-by-side screenshots and pixel diff of two addresses (BLUE vs GREEN).
-- `tools/lib/config.mjs` keeps the old `cfg` shape for the existing tools (images, PDFs, production check),
-  now built from the two JSON files.
+- `tools/lib/content.mjs` is the one reader of the two JSON files for every tool (sync, images, PDFs, production
+  check). (The first idea, a `tools/lib/config.mjs` that kept the old `cfg` shape, was dropped during the work.)
 
 ## 6. Docs
 
 README (front door), `ai-agent-rules.md` (+ `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md`
 pointers), `CHANGELOG.md`, `docs/USER-GUIDE.md`, `docs/PUBLISHING-GUIDE.md` (GitHub Pages, Vercel, Cloudflare Pages,
 Netlify Drop + Git, checked against current official docs), `docs/SAFE-UPDATES-BLUE-GREEN.md`, `docs/GOOD-TO-KNOW.md`,
-`docs/ai-prompts.json`. `VERCEL-SETUP-GUIDE.md` is folded into the publishing guide.
+`docs/ai-prompts.json`. `VERCEL-SETUP-GUIDE.md` stays (the owner asked for it; it is a general Vercel walk-through) with a pointer to the
+publishing guide at the top.
 
 ## 7. Tests
 

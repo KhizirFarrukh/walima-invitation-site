@@ -3,7 +3,7 @@
 **Status:** 🟢 Built, tested and **live at https://walima-huzaifa-2027.vercel.app/** (phases 0–8; every push to `main` deploys). Phase 9 is done too: English by default, the English / اردو and sun / crescent switches, and dark mode. See **[progress-log.md](progress-log.md)** for what was built and every change from this plan.
 **Plan date:** 2026-12-10
 
-> **Note:** the detailed documents below were written before the real details were known. Names and dates in them (Umar & Abeera, March 2027) are placeholders; the real ones are in `event.config.json` (Huzaifa & Anabia, 17 January 2027). Where a decision changed, the document carries an *Update* note.
+> **Note:** the detailed documents below were written before the real details were known. Names and dates in them (Umar & Abeera, March 2027) are placeholders; the real ones are in `site/config/site-content.json` (Huzaifa & Anabia, 17 January 2027; until plan 18 they were in `event.config.json`). Where a decision changed, the document carries an *Update* note.
 
 A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **invitation envelope**. It presents the Valima of **Huzaifa & Anabia** beautifully, and gives guests one-tap **Add to calendar** (with reminders 24 h before, 1 h before and at the start), one-tap **Directions** (opens the maps app), **QR codes** for both, and a redesigned, **printable Urdu invitation card**.
 
@@ -30,6 +30,7 @@ A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **
 | 15 | [Card wording and even word spacing](15-card-wording-and-spacing.md) | 2026-12-11: «بتقریب ولیمہ مسنونہ» on one baseline; «بجے» after the times, «بمقام» before the venue; QR caption «لوکیشن کے لیے اسکین کریں»; even spacing between words, measured on the ink; the bismillah centred; the colon smaller than the zero; "Valima" and "Walay" in English. **Done** |
 | 16 | [Share the card picture, share also copies, faster loading](16-share-card-and-speed.md) | 2026-12-11: a Share button beside "Save card image" sends the card picture itself (e.g. into WhatsApp); the site's Share button also copies the link; the preview loads with the page behind a tiny blurred stand-in; fonts cached for a year, pictures for an hour. **Done** |
 | 17 | [Nothing touches the arch; one hero layout](17-hero-arch-clearance.md) | 2026-12-11: no focus ring around the names after the envelope; the arch keeps its proportions and the content keeps at least 12 px from its inner line; names on one line each, buttons in one column, the same layout in both languages and whether the web fonts have arrived or not. **Done** |
+| 18 | [JSON template, docs, blue-green releases](18-json-template-blue-green.md) | 2026-12-13: every word and setting moves to `site/config/site-content.json` and `site-theme.json`, read live by the page; `tools/check.mjs`; user, publishing, safe-update and good-to-know guides; AI-agent rules and prompts; changes go to GREEN before the live site. **On GREEN, awaiting promotion** |
 
 | — | [Progress log](progress-log.md) | What was built, changes from the plan, test results, open items |
 
@@ -38,7 +39,7 @@ A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **
 ## Key decisions at a glance
 
 1. **Static-first.** Everything a guest needs (text, links, QR codes, calendar file) is baked into plain HTML files. JavaScript adds the envelope animation, countdown, language toggle, personalisation and device-smart routing. With JS off, everything still works.
-2. **One config file** (`event.config.json`) holds the event details. `npm run sync` writes them everywhere, and a test fails if anything is out of date.
+2. **Two config files** (`site/config/site-content.json` for every text, `site-theme.json` for the look and switches; one `event.config.json` until plan 18). The page reads them live; `npm run sync` writes them into the pages too, `node tools/check.mjs` checks them, and a test fails if anything is out of date.
 3. **Calendar = a standard `.ics` file with 3 reminders**, which now works with Apple, Samsung *and* Google calendars on phones. The **calendar QR points to the site's `?cal` route**, which adapts to the guest's phone and explains the next tap. A Google Calendar link is offered as an alternative.
 4. **The map QR is the Google Maps link itself.** Buttons open the Maps app on phones and a new tab on desktop. Apple Maps is offered on Apple devices.
 5. **Design:** "Ivory, Gold & Emerald", extending your card's look. Urdu-first (Nastaliq) with an English toggle. Calm, purposeful motion (14 listed animations, nothing else). Reduced-motion support.
@@ -67,3 +68,4 @@ See [10-open-questions.md](10-open-questions.md). In short: **real date/times, v
 | 7 | QA, polish & docs | ✅ Done (Chromium, WebKit, Firefox, Edge; README editing guide; screenshot baselines) |
 | 8 | Deploy & verify | ✅ Live; pushes deploy; `npm run verify:prod` passes. Real phones: [checklist](real-device-checklist.md) for you |
 | 9 | English default, language switch, dark mode | ✅ Done ([11](11-language-and-theme.md)) |
+| 10 | JSON template, docs, blue-green releases | 🟩 On GREEN, waiting for the owner to promote ([18](18-json-template-blue-green.md)) |

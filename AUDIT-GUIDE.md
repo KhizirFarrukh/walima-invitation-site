@@ -2,6 +2,8 @@
 
 **For:** a code and project auditor reviewing this repository.
 
+> **AI agents:** read [ai-agent-rules.md](ai-agent-rules.md) first.
+
 **Purpose.** This guide explains:
 - what the project is;
 - how it is built, how data flows and how it is deployed;
@@ -10,7 +12,8 @@
 
 Every statement here points to a file, a command or a test ID, so it can be verified rather than taken on trust.
 
-**State described.** The `main` branch as of 11 December 2026.
+**State described.** The `green` branch as of 13 December 2026 (plan 18: the JSON template). Until it is promoted,
+the live site (`main`, tag `blue-2026-12-13`) is the state before plan 18, with the old `event.config.json`.
 
 ---
 
@@ -20,7 +23,7 @@ Every statement here points to a file, a command or a test ID, so it can be veri
 2. [Verify it in ten minutes](#2-verify-it-in-ten-minutes)
 3. [Repository map](#3-repository-map)
 4. [Architecture](#4-architecture)
-5. [One source of truth: event.config.json and the sync tool](#5-one-source-of-truth-eventconfigjson-and-the-sync-tool)
+5. [One source of truth: the two JSON files and the sync tools](#5-one-source-of-truth-the-two-json-files-and-the-sync-tools)
 6. [The three pages, feature by feature](#6-the-three-pages-feature-by-feature)
 7. [Security and privacy](#7-security-and-privacy)
 8. [Accessibility](#8-accessibility)
@@ -63,7 +66,7 @@ A wedding-reception (Valima) invitation for **Huzaifa Farrukh & Anabia Salman**.
 
 **Non-goals.** There is no backend, no database, no accounts, no analytics and no third-party scripts. RSVP is off by
 configuration (`features.rsvp`). Guests reply by WhatsApp only if a contact is configured, and none is now
-(`contact.show: false`).
+(`features.contact.enabled: false` in `site/config/site-theme.json`, and `contacts` is empty).
 
 ---
 
@@ -74,21 +77,23 @@ configuration (`features.rsvp`). Guests reply by WhatsApp only if a contact is c
 ```bash
 npm ci
 npx playwright install            # browsers for the end-to-end suite
-npm run sync:check                # 1. every page matches event.config.json (exit 1 if stale)
-npm run test:unit                 # 2. 52 unit tests: config, sync, calendar file, budgets, dates, single source
+node tools/check.mjs              # 0. the two JSON files: structure, both languages, dates, links, files, contrast
+npm run sync:check                # 1. every page matches the JSON files (exit 1 if stale)
+npm run test:unit                 # 2. 57 unit tests: check tool, sync, calendar file, budgets, dates, single source
 npm run validate                  # 3. html-validate on the three pages
 npm test                          # 4. full browser matrix (about 5 minutes on a laptop)
 npm run verify:prod               # 5. checks the LIVE site: headers, private files absent, envelope opens
 ```
 
-`npm run check` runs steps 1 to 4 in order.
+`npm run check` runs steps 0 to 4 in order.
 
 **Expected results at the time of writing.**
 
 | Command | Expected |
 |---|---|
+| `check.mjs` | "Check passed with 1 warning(s)" (the accepted dark-mode contrast note, §9) |
 | `sync:check` | "everything already up to date" |
-| `test:unit` | 52 pass, 0 fail |
+| `test:unit` | 57 pass, 0 fail |
 | `validate` | no errors |
 | `npm test` | 817 passed, 169 skipped, 0 failed (on a busy machine, re-run the load-sensitive tests of §10.6 with `--last-failed --workers=2` before treating a failure as real) |
 | `verify:prod` | "all checks passed" |
@@ -107,53 +112,59 @@ with a reason.
 ## 3. Repository map
 
 ```
-event.config.json        THE single source of every fact (names, dates, times, venue, hosts, notes, links)
-tools/event.schema.json  JSON Schema for it (draft-07, checked with ajv)
+site/config/site-content.json   THE single source of every text and fact, as {en, ur} pairs (names, date, venue, hosts…)
+site/config/site-theme.json     every look value {value, change_request, used_for}, sections, buttons, feature switches
+site/config/schemas/            JSON Schemas (draft 2020-12) for editor hints; the real check is tools/check.mjs
 tools/
-  sync.mjs               writes config values into the pages (format-preserving), the .ics, the QR codes
-  lib/config.mjs         loads + validates config (schema + cross-field checks), derives values (links, titles…)
+  check.mjs              validates both JSON files and the pages' bindings (built-in Node only); exit 0/1
+  sync-static.mjs        writes the JSON values into the pages' marked places and the .ics (built-in Node only)
+  sync.mjs               sync-static + the QR codes drawn into the pages (uses the qrcode package)
+  lib/content.mjs        the one JSON reader: loads, expands {placeholders}, derives links/titles, theme CSS
+  lib/html-scan.mjs      a small HTML scanner used for format-preserving edits (no dependencies)
   lib/ics.mjs            RFC 5545 calendar writer (CRLF, 75-octet folding, escaping, alarms)
   lib/links.mjs          Google / Outlook / Office 365 calendar links, Google / Apple maps links
   lib/qr-svg.mjs         QR code → SVG (smallest version that fits, strongest error correction at that version)
-  tokens.css             shared design tokens, copied into each page between markers
   fonts.css              @font-face rules for the self-hosted fonts, copied into each page between markers
   fetch-fonts.mjs        downloads the woff2 subsets once (OFL fonts) and writes fonts.css
   make-images.mjs        renders the card picture, preview, link-preview image and icons from the real pages
-  templates/og.html      the 1200 × 630 link-preview layout
+  templates/og.html      the 1200 × 630 link-preview layout (bound to the JSON like the pages)
   print-pdf.mjs          print PDFs: 8 × 8 in, A4, A5, Letter with trim marks, and the root template
   check-card-fit.mjs     box-based card layout check (overflow, overlap, frame)
   check-card-ink.mjs     pixel-based card check: measured clear space between the inked letters of each line
+  compare-sites.mjs      side-by-side screenshots and pixel diff of two addresses (BLUE vs GREEN)
   serve.mjs              local static server with the PRODUCTION headers from vercel.json (tests run under the real CSP)
-  verify-prod.mjs        post-deploy check of the live site
+  verify-prod.mjs        post-deploy check of the live site (or a protected preview with --share)
   lighthouse.mjs         Lighthouse, median of 3 runs, budgets enforced for the invitation page
   shots.mjs              screenshots for visual review (not a test)
 site/                    EVERYTHING that is deployed (and nothing else, see §11)
-  index.html  card.html  host.html  walima-huzaifa-anabia.ics  robots.txt  assets/
+  index.html  card.html  host.html  config/  walima-huzaifa-anabia.ics  robots.txt  assets/
 tests/
   unit/*.test.mjs        node:test, no browser
-  e2e/*.spec.mjs         Playwright: site, card, host tool, QR, visual baselines
+  e2e/*.spec.mjs         Playwright: site, card, host tool, QR, live JSON (config.spec), visual baselines
   e2e/visual.spec.mjs-snapshots/   committed screenshot baselines
   lib/qr-decode.mjs      two independent QR decoders (jsQR and ZXing)
   lib/pdf_probe.py       inspects generated PDFs (page sizes, embedded fonts, page renders)
+docs/                    user guide, publishing guide, safe updates (blue-green), good to know, ai-prompts.json
 plans/                   the specification: brief, research, design system, architecture, copy, test strategy,
-                         work plan, change plans 11–17, progress log, real-device checklist
+                         work plan, change plans 11–18, progress log, real-device checklist
 reference/original-card-template.html   the first card template, kept for reference (not deployed)
-.github/workflows/sync.yml              runs the sync when event.config.json is edited on github.com
+.github/workflows/sync.yml              runs the sync when a JSON file is edited on github.com (any branch)
+.github/workflows/pages.yml             publishes site/ to GitHub Pages, only if Pages is turned on
+ai-agent-rules.md  CLAUDE.md  AGENTS.md  GEMINI.md  .github/copilot-instructions.md   rules for AI agents + pointers
 vercel.json  .vercelignore              hosting config: output directory, headers, upload allow-list
 ```
 
 **Runtime dependencies: none.** The pages are plain HTML, CSS and JavaScript with no framework and no bundler.
-All packages in `package.json` are dev dependencies used for the tools and tests:
+`tools/check.mjs`, `tools/sync-static.mjs` and `tools/serve.mjs` use only built-in Node modules (SY-10). All
+packages in `package.json` are dev dependencies used for the other tools and the tests:
 
 | Package | Used for |
 |---|---|
-| `@playwright/test` | browser tests |
+| `@playwright/test` | browser tests, pictures, PDFs |
 | `@axe-core/playwright` | accessibility tests |
-| `ajv` | config schema check |
 | `html-validate` | HTML validation |
 | `ical.js` | independent check of the calendar file |
 | `jsqr`, `zxing-wasm` | QR decoding in tests |
-| `parse5` | format-preserving HTML edits during sync |
 | `qrcode` | QR generation |
 | `sharp` | image work |
 
@@ -183,57 +194,75 @@ All packages in `package.json` are dev dependencies used for the tools and tests
   | `localStorage` | `walima.host.*` | host tool data only (§7) |
 
   Nothing is sent to any server: the cookies are only read by the page's own script.
-- **Runtime data.** Each page carries `<script type="application/json" id="event-data">`, written by the sync tool.
-  It holds the start time, time zone, links, names, date line and similar. Scripts read facts from this block, never
-  from literals in the code.
+- **Runtime data.** `index.html` carries `<script type="application/json" id="site-data">` (the content, the
+  theme's switches, a fingerprint of the theme values and the derived links), written by the sync tool. On load the
+  page fetches `config/site-content.json` and `config/site-theme.json` with `cache: 'no-cache'`; if they differ from the
+  built-in copy, the changes are applied in place (§5.3). `card.html` and `host.html` carry a smaller
+  `id="event-data"` block and do not fetch. Scripts read facts from these blocks, never from literals in the code.
 
 ---
 
-## 5. One source of truth: event.config.json and the sync tool
+## 5. One source of truth: the two JSON files and the sync tools
 
-**Rule.** Every name, family line, host, date, time, venue, note and link exists once, in `event.config.json`. Every
-page shows copies written by `tools/sync.mjs`.
+**Rule.** Every text a person reads (names, family lines, hosts, date, time, venue, notes, button labels, link-preview
+texts) exists once, in `site/config/site-content.json`, as an `{"en", "ur"}` pair. Every colour, size, font,
+section, button and feature switch exists once, in `site/config/site-theme.json`, as `{"value", "change_request",
+"used_for"}`. The config lives inside `site/` because only that folder is published and the page fetches it.
 
 ### 5.1 Binding types (in the HTML)
 
-| Attribute | What sync writes |
+| Attribute | What it fills (sync-static at build time, the page script at runtime) |
 |---|---|
-| `data-bind="path"` | the element's text (config path, or `d.*` for derived values) |
-| `data-bind-href` / `data-bind-content` / `data-bind-src` | that attribute |
-| `data-qr="cal\|map\|card"` | a QR code SVG |
-| `#event-data` script | the runtime data block |
-| `/* tokens:start … tokens:end */`, `/* fonts:start … fonts:end */` | the shared CSS regions |
+| `data-content="key"` | the element's text (`data-content-lang="ur"` for a fixed-Urdu element; `data-content-lines` keeps line breaks) |
+| `data-content-href|title|aria-label|alt|src|meta|download="key"` | that attribute (`meta` → `content=`) |
+| `data-content-icon="key"` | an SVG `<use>` icon |
+| `data-list="key"` + `<template>` | one copy per list item (`@` = the item; nested templates keep their own `@`) |
+| `data-button` / `data-feature` / `data-section` | `data-off` when switched off in the theme file; sections also follow `order` |
+| `data-qr="cal\|map\|card"` | a QR code SVG (`tools/sync.mjs` only) |
+| `<!-- head:start … head:end -->`, `/* tokens:… */`, `/* theme-roles:… */`, `/* fonts:… */` | the head tags and the shared CSS regions |
+| `#site-data` / `#event-data` scripts | the runtime data blocks |
 
-**Derived values (`d.*`).** Defined in `tools/lib/config.mjs` → `derive()`. They include:
-- calendar and map links, and the `.ics` text;
-- the link-preview URL, page titles and the couple's short names together;
-- the page description and the link-preview description.
+**Placeholders.** `{a.b}` inside a text expands to another key in the same language (for example
+`{event.date_line}`). `{guest.*}` is left for the page to fill with the guest's name. **Derived values** (calendar
+and map links, the `.ics`, titles, the card QR target) come from `derive()` in `tools/lib/content.mjs`, which the
+page mirrors.
 
 ### 5.2 Guarantees and how they are enforced
 
 | Guarantee | Enforced by |
 |---|---|
-| The config is valid JSON matching the schema | `loadConfig()` with ajv; SY-01 |
-| Cross-field consistency: weekday matches the date in Asia/Karachi; Urdu digits match; meal after start on the same evening; no end time; https links; valid phone numbers; one English date form "17 January, 2027 (Sunday)" | `checkConsistency()`; SY-01, SY-03a–d |
-| Pages are up to date with the config | `npm run sync:check` (exit 1 if stale); SY-01b for the `.ics` |
-| Sync edits only bound ranges: comments, scripts and styles stay byte-identical | SY-05 |
-| Running sync twice changes nothing | SY-02 |
-| No config text is typed by hand anywhere: every occurrence of a name, line, host, date, time, venue or note in the three pages and the root template is inside a binding | **SY-06** |
-| Every binding resolves | SY-04 (an unknown path throws) |
-| Every English date reads exactly "17 January, 2027 (Sunday)", including the preview template and the host messages | DT-01 |
-| The bound card texts match the config in the browser | CD-02 |
+| Both files are valid JSON (errors with line, column and a hint), `schema_version` 1, snake_case keys | `tools/check.mjs`; SY-01, SY-03a–f |
+| Every text has English and Urdu; Urdu contains Urdu letters; English contains none | `check.mjs` |
+| Event facts are consistent: ISO start with offset, valid time zone, weekday matches the date in both languages, "17 January, 2027 (Sunday)" form, Urdu digits, no end time, ISO reminder durations | `check.mjs`; SY-03 |
+| Links are safe: `https:`, `tel:`, `mailto:`, WhatsApp only (`javascript:`, `data:`, `file:`, `http:` rejected); `meta.site_url` is https and ends in `/` | `check.mjs` |
+| Every file named in the config exists, with exact case | `check.mjs` |
+| Theme values are safe (`;{}<>` rejected) and valid for their kind (colour, length, duration, font…); `var(--x)` refers to a defined value | `check.mjs` (and the page skips an invalid value with one warning: JS-03) |
+| Text and background pairs meet WCAG AA in light and dark | `check.mjs` contrast table; DS-01 in the browser |
+| Every binding key, icon, button, feature and section used by a page exists; unused keys are reported | `check.mjs` |
+| Pages are up to date with the JSON | `npm run sync:check` (exit 1 if stale); SY-01 |
+| Sync edits only marked ranges and running it twice changes nothing | SY-02, SY-05 |
+| The page's copy of the JSON equals what the tools derive; the page's theme fingerprint and value kinds match the tools' | SY-04, SY-09 |
+| No config text is typed by hand: every name, line, host, date, time, venue or note in the pages, the root template and `og.html` is inside a binding | **SY-06** |
+| English says "Valima" / "Walay"; one English date form everywhere | SY-07, DT-01 |
+| The live page picks up JSON changes, survives broken or missing JSON, ignores `_` keys, works with JavaScript off, shows no flash | JS-01…09 (`tests/e2e/config.spec.mjs`) |
+| JSON text is inserted with `textContent` / attributes only, never `innerHTML` | code review; PS-03 for guest names |
 
 ### 5.3 How a content change flows
 
-1. Edit `event.config.json`, either locally or on github.com.
-2. Run `npm run sync`. It writes the pages, the `.ics` and the QR codes; it validates first and stops with a readable
-   message on any inconsistency.
-3. If the card's text changed, run `npm run images` to re-render the card picture, preview and link preview. AS-06
-   fails if a picture was captured mid-fade.
-4. Run the tests, commit and push. Vercel deploys.
+1. Edit a JSON file, either locally or on github.com (on the `green` branch first: §11).
+2. Run `node tools/check.mjs`, then `npm run sync` (sync-static plus the QR codes). It writes the pages, the `.ics`
+   and the QR codes, and stops with a readable message on any problem.
+3. If the card's text changed, run `npm run images` to re-render the card picture, preview and link preview.
+4. Run the tests, commit, and release through GREEN (§11).
 
-**On github.com,** `.github/workflows/sync.yml` performs step 2 and commits as `github-actions[bot]`. It does **not**
-run step 3; see §13.
+**Live, without a sync.** Because the page fetches the JSON on every visit, a text, colour, section, button or list
+change shows even before step 2 has run: the script compares the fetched files with the built-in copy and applies
+the difference in place. What does **not** change live: fonts (they need their files and `@font-face` rules), the
+starting language and theme of the boot script, the link-preview tags and the `.ics`/QR codes (these need step 2),
+and the pictures (step 3).
+
+**On github.com,** `.github/workflows/sync.yml` runs `check.mjs` and step 2 on any branch and commits as
+`github-actions[bot]`. It does **not** run step 3; see §13.
 
 ---
 
@@ -343,6 +372,7 @@ The `.ics` (CA-01…06):
 | `.ics` | `Content-Type: text/calendar; charset=utf-8`, `Cache-Control: max-age=0, must-revalidate` |
 | `/assets/fonts/*` (plan 16) | `Cache-Control: public, max-age=31536000, immutable`. The font files never change. **If a font file is ever replaced, give it a new file name**, or returning guests keep the old one for a year. |
 | other `/assets/*` (plan 16) | `Cache-Control: public, max-age=3600, stale-while-revalidate=86400`: the card picture, preview, link preview and icons. After a card change, a guest who loaded the page within the last hour may see the old picture until the hour is up. |
+| `/config/*` (plan 18) | `Cache-Control: public, max-age=0, must-revalidate`: the JSON files are re-checked on every visit (and fetched with `cache: 'no-cache'`). |
 | pages | Vercel's default `max-age=0, must-revalidate`, so wording changes show at once. SY-08 checks all of these. |
 
 **On `'unsafe-inline'`.** The pages are single self-contained files with inline `<script>` and `<style>`, by design:
@@ -363,8 +393,9 @@ leaves the site's origin; the fonts are self-hosted.
 **Deployment upload.** `.vercelignore` is an **allow-list**: `/*`, then `!/site`, `!/vercel.json`. The CLI uploads only
 the site.
 
-**Checking it live.** `npm run verify:prod` requests these paths and expects 404: `/event.config.json`, `/package.json`,
-`/plans/…`, `/README.md`, `/tools/…`, `/.env.local`, `/.git/config`.
+**Checking it live.** `npm run verify:prod` requests these paths and expects 404: `/Scanned-Invitation.pdf`, `/package.json`,
+`/plans/…`, `/README.md`, `/ai-agent-rules.md`, `/docs/…`, `/prompts/…`, `/tools/…`, `/.env.local`, `/.git/config`. It also
+checks that `/config/site-content.json` and `/config/site-theme.json` are served as JSON and re-checked on every visit.
 
 ### 7.3 Guest names (the only personal data)
 
@@ -408,9 +439,10 @@ the site.
 
 ## 9. Performance and budgets
 
-**Payload budget (brief G7):** HTML + CSS + JS ≤ 150 KB uncompressed, fonts and images excluded, and the whole
-invitation page ≤ 43 KB gzipped; the card page ≤ 70 KB.
-- ST-03 enforces both. The raw count excludes the synced `@font-face` block (font declarations) and the generated
+**Payload budget (brief G7):** the invitation page's HTML + CSS + JS ≤ 165 KB uncompressed (fonts and images
+excluded, and the start-up JSON copy counted separately), the start-up JSON copy (`#site-data`) ≤ 24 KB, the whole
+invitation page ≤ 55 KB gzipped; the card page ≤ 70 KB.
+- ST-03 enforces all of them. The raw count excludes the synced `@font-face` block (font declarations) and the generated
   inline QR SVGs, which are pictures. The icon sprite is still counted.
 - **Changed in plan 14 (11 December 2026):** the raw limit was 130 KB. The big timer, the growing vines and the card
   buttons (requested after the brief) brought the page to about 140 KB, much of it comments and Urdu text (two bytes
@@ -420,6 +452,16 @@ invitation page ≤ 43 KB gzipped; the card page ≤ 70 KB.
   still within 42 KB.
 - **Changed in plan 17:** gzipped 42 → 43 KB for the width-matched fallback `@font-face` rules (about 1.6 KB raw;
   that block counts toward the gzip limit).
+- **Changed in plan 18 (13 December 2026, the JSON template):** 150 → 165 KB raw, 43 → 55 KB gzipped, plus the new
+  24 KB limit on the start-up copy. The page now carries the code that fills it from the JSON (lists, both
+  languages, switches, checking theme values: about 10 KB) and a copy of the texts in both languages, so it never
+  waits for the network and still works if the files cannot be fetched. Measured: code 160.3 KB, start-up copy
+  19.3 KB, gzipped 52.4 KB (the live 11 December page: 42.5 KB). The owner's earlier limit was raised for this
+  (ai-agent-rules.md S7).
+
+**Accepted contrast exception.** Dark mode's `band_accent` gold is 4.35:1 against the brightest spot of the arch glow
+(top centre) and 7–8.7:1 on the rest of the arch; it is the live look and is kept, with a `_contrast_note` in
+`site-theme.json`. `check.mjs` reports it as its one warning.
 
 **Slow connections (plan 16).** On 11 December 2026 the owner saw an empty card preview and a slow page on a desktop
 on a slow connection. `curl` from that machine got 6–12 KB/s from the Vercel edge, so the 209 KB Gulzar font alone
@@ -492,7 +534,8 @@ Performance and LCP are **below target**; see §13 for the cause and the options
 
 | Layer | Runner | Files | Count |
 |---|---|---|---|
-| Unit and static | `node --test` | `tests/unit/*.test.mjs` | 52 |
+| JSON check | `node tools/check.mjs` | `site/config/*.json` and the pages' bindings | structure, languages, dates, links, files, theme values, contrast |
+| Unit and static | `node --test` | `tests/unit/*.test.mjs` | 57 |
 | End-to-end | Playwright | `tests/e2e/*.spec.mjs` | 986 runs across projects (817 executed, 169 skipped by design) |
 | Visual baselines | Playwright `toHaveScreenshot` | `tests/e2e/visual.spec.mjs` | the card; the hero and programme in English light and Urdu dark |
 | PDF probe (optional) | Python + PyMuPDF | `tests/lib/pdf_probe.py` | page sizes, embedded fonts and page renders of the print PDFs; used by the PR-* and QR-04 print tests |
@@ -538,7 +581,8 @@ every test runs under the real CSP.
 | Accessibility | A11Y-01…05 |
 | Card | CD-01…19, PR-00…07, PR-root |
 | Host tool | HO-01…08 |
-| Config and sync | SY-01…08, DT-01 |
+| Config, check tool and sync | SY-01…11, DT-01 |
+| Live JSON in the browser | JS-01…09 (same files, live changes, invalid values, broken or missing JSON, `_` keys, JavaScript off, no flash, saved choices, a sub-folder) |
 | Static | ST-02, ST-03, ST-06, AS-01…06 |
 | Visual | VR-01, VR-02 |
 
@@ -593,19 +637,32 @@ failures.
 - Vercel serves `site/` as is: no install and no build.
 - `.vercelignore` limits the upload to `site/` and `vercel.json`.
 
-**Release procedure** (the owner asks for one push per finished batch of changes, not a trickle of partial deploys):
-1. Change the content in `event.config.json`, or the code in `site/`.
-2. Run `npm run sync`, and `npm run images` if the card or preview changed.
-3. Run `npm run check` (sync check, unit, validate, full e2e). Everything must pass.
-4. Commit and push once.
-5. Wait for the deploy, then run `npm run verify:prod`. Spot-check the text on the live pages; check that the live
-   images are byte-identical to the committed ones (`sha1sum`).
+**Blue-green releases (since 13 December 2026; CRITICAL in `ai-agent-rules.md` §12).** Real setup in
+[docs/SAFE-UPDATES-BLUE-GREEN.md](docs/SAFE-UPDATES-BLUE-GREEN.md).
+- **BLUE** = `main` = the live address. Never pushed to directly; every BLUE version gets an annotated
+  `blue-YYYY-MM-DD` tag (the first: `blue-2026-12-13` on `5c5d96e`).
+- **GREEN** = branch `green`, which Vercel builds as a preview at
+  `walima-huzaifa-2027-git-green-kfcmp-x-d.vercel.app`, protected by Vercel Authentication (tools reach it with a
+  share link: `--share`).
 
-**Editing without a computer.** Edit `event.config.json` on github.com. The Sync workflow commits the synced pages,
-and Vercel deploys. See §13 for its limits.
+**Release procedure** (one tested update per finished batch, not a trickle of partial deploys):
+1. Change the content in `site/config/*.json`, or the code, on `green`.
+2. Run `node tools/check.mjs`, `npm run sync`, and `npm run images` if the card or preview changed.
+3. Run `npm run check` (JSON check, sync check, unit, validate, full e2e). Everything must pass.
+4. Commit; push `green` (with the owner's OK).
+5. On the GREEN address: `node tools/verify-prod.mjs <GREEN> --share "<query>"` and
+   `node tools/compare-sites.mjs <BLUE> <GREEN> --share "<query>"` (English and Urdu, light and dark, five widths).
+6. With the owner's explicit yes for this promotion: fast-forward `main` to `green` and push `main`.
+7. Run `npm run verify:prod` on the live address; tag the new BLUE; add a release entry to `CHANGELOG.md`.
 
-**Rollback.** Vercel keeps every deployment, so an earlier one can be promoted from the Vercel dashboard. Or revert
-the commit and push.
+**Editing without a computer.** Edit a JSON file on github.com (on `green`). The Sync workflow commits the synced
+pages there, and Vercel builds the preview. See §13 for its limits.
+
+**Rollback.** Vercel's Instant Rollback to the previous production deployment (Hobby: the immediately previous one),
+or a revert commit on `main` back to the last `blue-*` tag. Never a force-push without the owner's permission.
+
+**Other hosts.** `.github/workflows/pages.yml` publishes `site/` to GitHub Pages when Pages is turned on (it
+skips otherwise). Steps for GitHub Pages, Cloudflare Pages and Netlify: [docs/PUBLISHING-GUIDE.md](docs/PUBLISHING-GUIDE.md).
 
 ---
 
@@ -653,7 +710,7 @@ These were confirmed by the owner. They are requirements, not oversights.
 | # | Item | Impact | Status or option |
 |---|---|---|---|
 | L1 | Lighthouse Performance about 71–76 and LCP 2.7 s, against targets of 90 and 2.0 s. The cause is one long re-layout when the web fonts arrive (also present before the language and theme work). | A slower first paint on slow phones; no functional issue | Options: draw the envelope's two Urdu lines as SVG outlines so the first screen needs no web font, or use `font-display: optional` for the envelope only. |
-| L2 | The GitHub Sync workflow does not regenerate images (`npm run images` needs browsers). | A text change made on github.com that affects the card would leave the card picture, preview and link preview stale until images are regenerated locally | Documented in the README; AS-06 only checks image quality, not freshness. |
+| L2 | The GitHub Sync workflow does not regenerate images (`npm run images` needs browsers). The page's own live JSON update cannot change pictures either. | A text change made on github.com that affects the card would leave the card picture, preview and link preview stale until images are regenerated locally | Documented in the README; AS-06 only checks image quality, not freshness. |
 | L3 | `host.html` is public (`noindex`), with no authentication. | Anyone with the address can use the link maker; no data is exposed, because lists live in each user's own browser | Acceptable for a static site; adding authentication would need a server. |
 | L4 | CSP allows `'unsafe-inline'` for scripts and styles. | Weaker defence-in-depth against injected markup | Mitigated: no HTML sinks for user data (PS-03), and no third-party origins. |
 | L5 | No real-device screen-reader pass yet. | Automated axe and keyboard tests only | `plans/real-device-checklist.md` RD items are for the owner. |
@@ -669,11 +726,12 @@ These were confirmed by the owner. They are requirements, not oversights.
 Each line: what to check → how → expected result.
 
 **Source of truth and consistency**
+- [ ] The JSON files are valid and consistent → `node tools/check.mjs` → "Check passed" (one accepted warning, §9).
 - [ ] Pages match the config → `npm run sync:check` → "everything already up to date".
 - [ ] Nothing is typed by hand, and the English says "Valima" / "Walay" → `npm run test:unit` (SY-06, SY-07, DT-01)
   → pass.
-- [ ] Facts are correct → read `event.config.json`. Date 2027-01-17T22:00+05:00, meal 22:30, the names and hosts as
-  in §12, no `event.end`.
+- [ ] Facts are correct → read `site/config/site-content.json`. `event.starts_at` 2027-01-17T22:00:00+05:00, dinner
+  22:30 in `event.schedule`, the names and hosts as in §12, no end time.
 - [ ] Facts are the same in every place → open `/`, `/card.html` and `/host.html` (make one message), and the `.ics`:
   - the English date is identical everywhere;
   - the host list reads "Feroz Mehmood" / «فیروز محمود» and "Sheikh Muhammad Farrukh Chawla" / «شیخ محمد فرخ چاؤلہ»;
@@ -704,8 +762,9 @@ Each line: what to check → how → expected result.
   envelope, the card and the host tool.
 
 **Process**
-- [ ] Every change has a plan → `plans/11-…` to `plans/17-…` describe the decisions, specifications and
+- [ ] Every change has a plan → `plans/11-…` to `plans/18-…` describe the decisions, specifications and
   tests.
+- [ ] Releases go through GREEN → `git tag --list "blue-*"`; `CHANGELOG.md` release entries; §11.
 - [ ] The history is traceable → `git log --oneline`; `plans/progress-log.md` records each batch with its results.
 - [ ] Generated files are committed and current → `git status` is clean after `npm run sync && npm run images`, apart
   from image re-encoding noise if the render engine version changed.
@@ -728,6 +787,8 @@ Each line: what to check → how → expected result.
 | Card wording («بتقریب», «بجے», «بمقام», the QR caption), even word spacing, the bismillah, the colon, "Valima" / "Walay" | `plans/15-card-wording-and-spacing.md` |
 | The card Share button, the site Share button also copying, the preview stand-in, caching | `plans/16-share-card-and-speed.md` |
 | The hero arch: no focus ring, nothing touching the lines, one layout whatever the language or font | `plans/17-hero-arch-clearance.md` |
-| What changed when, with test results | `plans/progress-log.md` |
+| The JSON template (two config files, live updates, check tool), the docs, blue-green releases | `plans/18-json-template-blue-green.md` |
+| What changed when, with test results | `plans/progress-log.md` and `CHANGELOG.md` |
+| Rules for AI agents, with the owner's session rules and their reasons | `ai-agent-rules.md` |
 | Real-phone checks for a person | `plans/real-device-checklist.md` |
-| Owner-facing how-to (editing, deploying) | `README.md` |
+| Owner-facing how-to (editing, publishing, safe updates) | `README.md`, `docs/USER-GUIDE.md`, `docs/PUBLISHING-GUIDE.md`, `docs/SAFE-UPDATES-BLUE-GREEN.md` |

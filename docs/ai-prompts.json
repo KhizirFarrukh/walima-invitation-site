@@ -1,0 +1,266 @@
+{
+  "_help": "Ready-made prompts for any AI coding agent (Claude Code, Cursor, Codex, Gemini CLI, Copilot agent mode and others). Copy the text in 'prompt', replace every [PLACEHOLDER] listed in 'fill_in', and paste it into your agent. Every prompt starts by making the agent read ai-agent-rules.md. AI agents: read ai-agent-rules.md before using or changing this file, and keep it in step with the docs (ai-agent-rules.md section 11).",
+  "schema_version": 1,
+  "groups": {
+    "getting_started": "First steps with the project",
+    "changing_content_and_look": "Text, colours, fonts, sections and features",
+    "fixing_and_testing": "Bugs, tests and checks",
+    "publishing": "Putting the site online and link previews",
+    "safe_updates": "The blue-green way: GREEN first, then the live site",
+    "housekeeping": "Undo, history and the rules themselves"
+  },
+  "prompts": [
+    {
+      "id": "first_time_setup",
+      "group": "getting_started",
+      "title": "First time with the project",
+      "when_to_use": "The very first thing you paste into a new AI agent session on this project.",
+      "prompt": "Read ai-agent-rules.md first and follow it for the whole session. Then read README.md, site/config/site-content.json, site/config/site-theme.json and the latest entries in CHANGELOG.md. Explain back to me in simple words, in at most 10 short points: what this project is, which files I edit to change the text and the look, and how changes reach the live site safely (BLUE and GREEN). Then start a local preview (node tools/serve.mjs) and give me the address to open. Do not change any file yet.",
+      "fill_in": [],
+      "tips": "If the agent starts editing files, stop it and paste this again. A local preview needs Node.js; if you do not have it, the agent can use python -m http.server 8000 --directory site."
+    },
+    {
+      "id": "apply_content_changes",
+      "group": "changing_content_and_look",
+      "title": "Apply my text changes",
+      "when_to_use": "After you have edited site/config/site-content.json yourself (names, date, venue, contacts, any text).",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). I edited site/config/site-content.json. Run node tools/check.mjs and explain any error in plain words, with the line to fix. When it passes, run node tools/sync-static.mjs (and node tools/sync.mjs if the date, time, venue or links changed, so the calendar file and QR codes update). If text on the printed card changed, tell me that npm run images is needed for the card picture and run it if you can. Then test the page in English and Urdu, light and dark, at a phone width and a computer width, with no console errors. Do not change my Urdu text. Report what changed on the page and anything I should check.",
+      "fill_in": [],
+      "tips": "Keep both languages filled in: every text has an \"en\" and an \"ur\" part."
+    },
+    {
+      "id": "apply_theme_changes",
+      "group": "changing_content_and_look",
+      "title": "Apply my theme requests",
+      "when_to_use": "After you wrote wishes like 'dark emerald green' into change_request fields in site/config/site-theme.json.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Find every non-empty change_request in site/config/site-theme.json. For each one: turn my words into an exact value that fits the current palette, check WCAG AA contrast (4.5:1 for normal text, 3:1 for large text and buttons) against every colour it sits on, in the right mode (light or dark). If it fails, stop and show me the problem and the nearest shade that passes, and wait for my choice. Otherwise put the final value in value, clear change_request, and log 'my words -> exact value' in CHANGELOG.md. Run node tools/check.mjs and node tools/sync-static.mjs, then test light and dark in both languages. Report every value you chose.",
+      "fill_in": [],
+      "tips": "You can also type a hex colour like #12E703 straight into value; then you only need apply_content_changes-style checks."
+    },
+    {
+      "id": "change_one_color",
+      "group": "changing_content_and_look",
+      "title": "Change one colour",
+      "when_to_use": "You want one colour changed and would rather ask than edit the JSON yourself.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). In site/config/site-theme.json, change [WHAT IT COLOURS, e.g. the gold of the buttons] in [light / dark / both] mode to [A HEX LIKE #1F6F4A, OR WORDS LIKE 'deep emerald green']. Show me which token you will change before you change it. Check contrast against everything it sits on; if it fails, show me the nearest passing shade and wait for my choice. Then apply it, run node tools/check.mjs and node tools/sync-static.mjs, test that mode in both languages, log the change in CHANGELOG.md, and tell me the final hex value.",
+      "fill_in": ["[WHAT IT COLOURS, e.g. the gold of the buttons]", "[light / dark / both]", "[A HEX LIKE #1F6F4A, OR WORDS LIKE 'deep emerald green']"],
+      "tips": "Describe where you see the colour (the title, the buttons, the background of the card band) and the agent will find the right token."
+    },
+    {
+      "id": "change_fonts",
+      "group": "changing_content_and_look",
+      "title": "Change the fonts",
+      "when_to_use": "You want a different English or Urdu typeface.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). I want to change the [ENGLISH / URDU] font to [FONT NAME OR A DESCRIPTION, e.g. 'a more modern serif']. Suggest at most three free fonts that are served from the site itself (no Google Fonts links), with a sentence each. For Urdu, keep Nastaliq readable: line height large enough that no letter is clipped, no letter spacing. After I choose: add the files under site/assets/fonts/, update the typography entries in site/config/site-theme.json and the font-face rules, keep a fallback font so nothing jumps while it loads, update the fonts' glyph samples, and check the page weight budget. Test both languages, both modes, at 360 px and 1440 px, and compare before and after screenshots.",
+      "fill_in": ["[ENGLISH / URDU]", "[FONT NAME OR A DESCRIPTION, e.g. 'a more modern serif']"],
+      "tips": "Font changes need an agent: they cannot be done by editing JSON alone, and they show up only after a page reload, not live."
+    },
+    {
+      "id": "show_hide_or_reorder_sections",
+      "group": "changing_content_and_look",
+      "title": "Show, hide or reorder sections",
+      "when_to_use": "You want to turn a part of the page on or off, or move it up or down.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). In site/config/site-theme.json under sections, I want to [SHOW / HIDE / MOVE] the [SECTION NAME] section [WHERE, e.g. 'above the venue']. Make the change with the visible and order values only, then run node tools/check.mjs and node tools/sync-static.mjs. Test both languages and both modes at a phone width and a computer width, check the menu and keyboard order still make sense, and show me before and after screenshots.",
+      "fill_in": ["[SHOW / HIDE / MOVE]", "[SECTION NAME]", "[WHERE, e.g. 'above the venue']"],
+      "tips": "You can do this yourself: set \"visible\" to true or false, or change the \"order\" numbers (lower comes first)."
+    },
+    {
+      "id": "build_feature_from_wishlist",
+      "group": "changing_content_and_look",
+      "title": "Build a feature from my wishlist",
+      "when_to_use": "You added an idea to feature_wishlist in site/config/site-theme.json.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Read feature_wishlist in site/config/site-theme.json. For [THE WISH, or 'the first item'], write a short plan in plain words first: what guests will see, which files change, the new text keys (English and Urdu, in site/config/site-content.json, never typed into the HTML), a new switch under features, and how you will test it. Wait for my OK. Then build it with plain HTML, CSS and JavaScript (no new libraries), update the schemas, tools/check.mjs, the docs and ai-prompts.json if needed, mark any Urdu you drafted for native review, run the full test matrix, remove the item from the wishlist, and log it in CHANGELOG.md.",
+      "fill_in": ["[THE WISH, or 'the first item']"],
+      "tips": "Describe the wish in a sentence or two, as a guest would see it."
+    },
+    {
+      "id": "add_new_section",
+      "group": "changing_content_and_look",
+      "title": "Add a new section",
+      "when_to_use": "You want a new part on the page (for example a dress code note, a story, a gallery).",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Add a new section called [NAME] [WHERE, e.g. 'after the schedule'] that shows [WHAT IT SHOWS]. All its text goes into site/config/site-content.json with both en and ur parts (never typed into the HTML); its on/off switch and order go into sections in site/config/site-theme.json. Use the existing look (colours, fonts, spacing tokens). If I did not give the Urdu, draft it and mark it clearly for a native speaker to check. Update the schemas, tools/check.mjs and the docs, run node tools/sync-static.mjs, and run the full test matrix. Show me screenshots in both languages and both modes.",
+      "fill_in": ["[NAME]", "[WHERE, e.g. 'after the schedule']", "[WHAT IT SHOWS]"],
+      "tips": "Give the English and Urdu text yourself if you can; drafted Urdu always needs a native check."
+    },
+    {
+      "id": "remove_feature_safely",
+      "group": "changing_content_and_look",
+      "title": "Remove a feature safely",
+      "when_to_use": "You no longer want something on the page and want it gone cleanly, not just hidden.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). I want to remove [FEATURE OR BUTTON]. First tell me if turning it off in site/config/site-theme.json (features, buttons or sections) is enough, which is safer and easy to undo. If I still want it removed: list every file, text key, theme entry, test and doc that belongs to it, wait for my OK, then remove them together, run node tools/check.mjs (no unused keys left), node tools/sync-static.mjs and the full test matrix, and log it in CHANGELOG.md.",
+      "fill_in": ["[FEATURE OR BUTTON]"],
+      "tips": "Turning a feature off keeps it ready for later; removing it is for good."
+    },
+    {
+      "id": "make_it_mine_full_rebrand",
+      "group": "changing_content_and_look",
+      "title": "Make it mine (full rebrand)",
+      "when_to_use": "You have filled both JSON files with your own wedding details and want the whole site to match.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). I filled site/config/site-content.json and site/config/site-theme.json with my own event. Run node tools/check.mjs and help me fix every error and warning. Apply every change_request (as in apply_theme_changes). Update meta (title, description, share picture text) and meta.site_url to my address. Run node tools/sync.mjs, then npm run images so the card picture, its preview and the link-preview image show my details. List any text on the page or card that still shows the old couple or event. Then run the full test matrix and show me screenshots in both languages and both modes, at phone and computer widths. Mark any Urdu you drafted for a native speaker to check.",
+      "fill_in": [],
+      "tips": "The printed card's artwork (how the title and date are split over lines) is laid out for the current names; the agent may need to adjust it for yours."
+    },
+    {
+      "id": "translate_to_urdu",
+      "group": "changing_content_and_look",
+      "title": "Draft missing Urdu",
+      "when_to_use": "Some \"ur\" fields are empty or still in English.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). In site/config/site-content.json, find every text whose ur part is empty or not in Urdu. Draft respectful, natural Urdu for each, in the same style as the Urdu already there, using Urdu digits where the rest of the page does. Do not change any Urdu that is already written. Give me a table: key, English, your Urdu draft, and mark every row 'needs native check'. Put the drafts into the file only after I say so, then run node tools/check.mjs and test the Urdu page in light and dark.",
+      "fill_in": [],
+      "tips": "Always have a native Urdu speaker read the drafts before guests see them."
+    },
+    {
+      "id": "fix_a_bug",
+      "group": "fixing_and_testing",
+      "title": "Fix a bug",
+      "when_to_use": "Something looks or works wrong.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Bug: [WHAT]. Where: [WHERE, e.g. the venue section on the main page]. Language: [LANGUAGE]. Mode: [MODE: light or dark]. Device: [DEVICE, e.g. iPhone 13, Safari]. I expected: [EXPECTED]. What happened: [WHAT HAPPENED]. Reproduce it first and tell me the cause in plain words. Fix it at the cause (not with a one-off patch), add or update a test that would have caught it, run the full test matrix and compare before and after screenshots, and log the fix in CHANGELOG.md.",
+      "fill_in": ["[WHAT]", "[WHERE, e.g. the venue section on the main page]", "[LANGUAGE]", "[MODE: light or dark]", "[DEVICE, e.g. iPhone 13, Safari]", "[EXPECTED]", "[WHAT HAPPENED]"],
+      "tips": "Attach a screenshot if your agent accepts pictures. The more exact the details, the faster the fix."
+    },
+    {
+      "id": "full_test_pass",
+      "group": "fixing_and_testing",
+      "title": "Run every test",
+      "when_to_use": "Before publishing, before promoting GREEN, or whenever you want to be sure everything works.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Run the complete test matrix from ai-agent-rules.md section 4: node tools/check.mjs, node tools/sync.mjs --check, npm run test:unit, npm run validate and npm test (English and Urdu, light and dark, widths 360 to 1440, JavaScript off, reduced motion, keyboard focus, no console errors). Re-run any timing-sensitive test that fails on its own before calling it a failure. Give me a short report: what passed, what failed and why, and what you suggest.",
+      "fill_in": [],
+      "tips": "The full browser run takes several minutes. npm run test:quick is a faster check on one phone and one computer."
+    },
+    {
+      "id": "mobile_check",
+      "group": "fixing_and_testing",
+      "title": "Check it on phones",
+      "when_to_use": "You want to be sure the site works well on small screens.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Check the invitation, the card page and the host tool at phone widths 320, 360 and 390 px on the Android and iPhone test engines (npx playwright test --project=android-tiny --project=android-small --project=android-chrome --project=iphone-se --project=iphone), in English and Urdu, light and dark. Look for text that is cut off or overflows, buttons smaller than 44 px, anything that scrolls sideways, and the names leaving the arch at the top. Give me screenshots of anything wrong and suggest fixes; do not change anything until I say so.",
+      "fill_in": [],
+      "tips": "Also try it on your own phone: npm run serve:lan prints an address you can open on the same Wi-Fi."
+    },
+    {
+      "id": "accessibility_check",
+      "group": "fixing_and_testing",
+      "title": "Check accessibility",
+      "when_to_use": "You want the site to work for everyone, including screen readers and keyboard users.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Check accessibility on all pages in both languages and both modes: run the axe tests in the browser suite, check contrast for every text and button colour (node tools/check.mjs reports it too), labels on every button in both languages, alt text, lang and dir attributes, keyboard order and visible focus, and reduced motion. Report each problem with how serious it is and a suggested fix; do not change anything until I say so.",
+      "fill_in": [],
+      "tips": ""
+    },
+    {
+      "id": "performance_check",
+      "group": "fixing_and_testing",
+      "title": "Check speed and page weight",
+      "when_to_use": "The site feels slow, or you added pictures or fonts.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Check the site's speed: page weight against the budgets in tests/unit/static.test.mjs, picture sizes and formats in site/assets/, font loading (font-display swap, file sizes, preloads), and anything loaded but not used. Run npm run lighthouse on the live site if I ask. Report the numbers and the three changes that would help most, with what each would save; do not change anything until I say so.",
+      "fill_in": [],
+      "tips": "The Urdu Nastaliq font files are large; that is a known trade-off for correct Urdu."
+    },
+    {
+      "id": "update_link_preview",
+      "group": "publishing",
+      "title": "Update the link preview",
+      "when_to_use": "You want WhatsApp and social apps to show a different title, text or picture when the link is shared.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Update the link preview: title [TITLE], description [DESCRIPTION], and share picture [PICTURE OR 'regenerate from the card']. Edit meta in site/config/site-content.json (both languages where there are two), make sure meta.site_url is the live address, run node tools/check.mjs and node tools/sync-static.mjs, and if the picture should change run npm run images (it makes site/assets/og-image.jpg from tools/templates/og.html). Check the preview tags in the page source. Then explain in plain words how to make WhatsApp and Facebook show the new preview, since they keep old previews for a while.",
+      "fill_in": ["[TITLE]", "[DESCRIPTION]", "[PICTURE OR 'regenerate from the card']"],
+      "tips": "See docs/GOOD-TO-KNOW.md: link previews are cached by the apps, not by the site."
+    },
+    {
+      "id": "prepare_for_publishing",
+      "group": "publishing",
+      "title": "Get ready to publish",
+      "when_to_use": "Before the first time you put the site online.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Get the site ready to publish: run node tools/check.mjs and the full test matrix, make sure every path in site/ is relative and every file name matches its case exactly, make sure only the site folder is published (screenshots, test baselines, artifacts, scans and photos must stay out; check .vercelignore and .gitignore), check meta.site_url and the link-preview tags, and check that no private details are in the JSON. Give me a checklist with what passed and what I still need to decide.",
+      "fill_in": [],
+      "tips": "Then use help_me_publish."
+    },
+    {
+      "id": "help_me_publish",
+      "group": "publishing",
+      "title": "Walk me through publishing",
+      "when_to_use": "You are ready to put the site online and want step-by-step help.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Walk me through docs/PUBLISHING-GUIDE.md for [HOST: GitHub Pages / Vercel / Cloudflare Pages / Netlify Drop / Netlify with GitHub] one step at a time. Give me one step, then wait until I say it is done or tell you what I see. If my screen differs from the guide, check the host's official docs and tell me what to click instead. Do not create accounts or change any settings for me. At the end, help me put the new address in meta.site_url and check the live site.",
+      "fill_in": ["[HOST: GitHub Pages / Vercel / Cloudflare Pages / Netlify Drop / Netlify with GitHub]"],
+      "tips": "Not sure which host? Ask the agent to explain section 2 of the publishing guide first."
+    },
+    {
+      "id": "connect_custom_domain",
+      "group": "publishing",
+      "title": "Connect my own web address",
+      "when_to_use": "You bought a domain (like our-wedding.com) and want the site to use it.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Walk me through connecting [DOMAIN] on [HOST], using section 11 of docs/PUBLISHING-GUIDE.md and the host's current official docs. Tell me exactly which records to add at my domain seller, one step at a time, and wait for me after each step. Do not change any DNS or host settings yourself. When it works, update meta.site_url, run node tools/sync.mjs so the QR codes and link previews use the new address, and do this change the blue-green way (GREEN first).",
+      "fill_in": ["[DOMAIN]", "[HOST]"],
+      "tips": "DNS changes can take from minutes up to a day or two to work everywhere."
+    },
+    {
+      "id": "set_up_blue_green",
+      "group": "safe_updates",
+      "title": "Set up safe updates (BLUE and GREEN)",
+      "when_to_use": "Once, before the first change after the site is live (already done for this project: see docs/SAFE-UPDATES-BLUE-GREEN.md).",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session), then docs/SAFE-UPDATES-BLUE-GREEN.md. Find out how the live site is deployed: which host, repository, branch and live address (check vercel.json, .github/workflows, git remotes and the host). Confirm my local files match the live site, and stop and tell me if they differ. Mark the live version as BLUE with an annotated git tag blue-YYYY-MM-DD. Then explain in two or three sentences how you will set up GREEN on this host, and wait for my OK. Ask me before every push or deploy, including pushing the tag. Never touch the BLUE branch, project or domain. Fill in the real setup in docs/SAFE-UPDATES-BLUE-GREEN.md.",
+      "fill_in": [],
+      "tips": ""
+    },
+    {
+      "id": "deploy_to_green",
+      "group": "safe_updates",
+      "title": "Put my changes on GREEN",
+      "when_to_use": "Your changes are ready and you want to see them online privately before guests do.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Put the latest changes on GREEN: make sure they are committed on the green branch, run node tools/check.mjs, node tools/sync.mjs --check and npm run test:unit first, then ask me before pushing green. After my OK, push it, wait for the host to finish building, and give me the GREEN link (and a share link if the preview is protected). Do not push to main.",
+      "fill_in": [],
+      "tips": "Then use test_green."
+    },
+    {
+      "id": "test_green",
+      "group": "safe_updates",
+      "title": "Test GREEN and compare it with the live site",
+      "when_to_use": "After deploy_to_green, before you decide to promote.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Test the deployed GREEN site (the link is in docs/SAFE-UPDATES-BLUE-GREEN.md, or the latest green preview on the host): run node tools/verify-prod.mjs on the GREEN link (with --share for a protected preview), check that the JSON files load from GREEN with no old cached copy, that paths work, the link-preview tags point to the live address, and there are no console errors. Compare GREEN with BLUE using node tools/compare-sites.mjs <BLUE link> <GREEN link> in both languages, both modes and five widths. Write a GREEN test report: link, what you tested, results, every difference (and whether I asked for it). Fix any problem on GREEN and test again. Do not promote.",
+      "fill_in": [],
+      "tips": "Also go through the phone checklist in docs/SAFE-UPDATES-BLUE-GREEN.md section 4 yourself."
+    },
+    {
+      "id": "promote_green_to_blue",
+      "group": "safe_updates",
+      "title": "Make GREEN the live site",
+      "when_to_use": "GREEN passed every test and you want guests to see it.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). I want to promote GREEN to the live site. First: confirm GREEN passed test_green with no open problems, and that a blue-YYYY-MM-DD tag marks the current live commit. Explain how you will promote (for this project: fast-forward main to green and push main, which Vercel publishes). Ask me one last time with the exact question 'GREEN passed all tests. Do you want me to make it the live site (BLUE)?' and wait for a clear yes. Then promote, run npm run verify:prod on the live address, check both languages, both modes and a phone width, tag the new version blue-YYYY-MM-DD (ask before pushing the tag), and add a release entry to CHANGELOG.md with the old and new BLUE tags and the test results.",
+      "fill_in": [],
+      "tips": "A yes for something else, or from an earlier day, does not count: the agent must ask again."
+    },
+    {
+      "id": "rollback_to_blue",
+      "group": "safe_updates",
+      "title": "Go back to the last good version",
+      "when_to_use": "Something is wrong on the live site after a promotion.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Something is wrong on the live site: [WHAT IS WRONG]. Switch the live site back to the last good BLUE version: use the host's instant rollback if it has one (Vercel: Deployments, previous production deployment, Instant Rollback; tell me what to click if you cannot do it), otherwise a new revert commit on main back to the last blue-* tag (never a force-push). Ask me before pushing. Then run npm run verify:prod, check both languages and modes, log the rollback in CHANGELOG.md, and explain in plain words what went wrong and how you will fix it on GREEN.",
+      "fill_in": ["[WHAT IS WRONG]"],
+      "tips": "If guests could be affected, say so: the agent should roll back first and explain after."
+    },
+    {
+      "id": "undo_last_change",
+      "group": "housekeeping",
+      "title": "Undo the last change",
+      "when_to_use": "The agent's last change was not what you wanted (and it is not live yet).",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Undo your last change. Show me which files it touched and what will go back. If it was committed, undo it with a new revert commit (no history rewriting, no force-push). Do not delete any file I made myself. Then run node tools/check.mjs and node tools/sync.mjs --check, and confirm the site is back to how it was.",
+      "fill_in": [],
+      "tips": "If the change is already live, use rollback_to_blue instead."
+    },
+    {
+      "id": "explain_what_changed",
+      "group": "housekeeping",
+      "title": "Explain what changed",
+      "when_to_use": "You want a plain-words summary of recent work.",
+      "prompt": "Read ai-agent-rules.md first (or confirm you already have in this session). Read the latest [NUMBER] entries in CHANGELOG.md (and git log if useful) and explain in plain words, in short points: what changed for guests, what changed behind the scenes, what is live (BLUE) and what is only on GREEN, and anything I still need to check or decide.",
+      "fill_in": ["[NUMBER]"],
+      "tips": ""
+    },
+    {
+      "id": "update_agent_rules",
+      "group": "housekeeping",
+      "title": "Improve the agent rules",
+      "when_to_use": "You notice agents keep making the same mistake, or a rule is unclear.",
+      "prompt": "Read ai-agent-rules.md in full. Suggest improvements: unclear wording, missing rules for mistakes that keep happening ([WHAT KEEPS GOING WRONG, if anything]), duplicates, and rules that no longer match the project. Do not weaken or remove any CRITICAL rule. Show me the suggested changes as a list with a reason for each, and wait for my OK. After I approve, edit ai-agent-rules.md and add a line to its Rule change log.",
+      "fill_in": ["[WHAT KEEPS GOING WRONG, if anything]"],
+      "tips": ""
+    }
+  ]
+}
