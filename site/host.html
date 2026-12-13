@@ -57,7 +57,7 @@
 }
 @layer tokens {
   :root {
-    /* tokens:start (shared by every page: edit tools/tokens.css, then npm run sync) */
+    /* tokens:start (made from site/config/site-theme.json by tools/sync-static.mjs: edit the JSON, not here) */
     --emerald-950: #0A2A21;
     --emerald-900: #0E3B2E;
     --emerald-800: #134A39;
@@ -205,7 +205,7 @@
 <main>
   <div class="banner" id="placeholder-banner" role="status" hidden>
     <span aria-hidden="true">⚠</span>
-    <p><strong>The site address is not final yet.</strong> Links below point to a placeholder and will not open for guests. Set <code>site.url</code> in <code>event.config.json</code>, run <code>npm run sync</code>, deploy, and then send.</p>
+    <p><strong>The site address is not final yet.</strong> Links below point to a placeholder and will not open for guests. Set <code>meta.site_url</code> in <code>site/config/site-content.json</code>, run <code>npm run sync</code>, deploy, and then send.</p>
   </div>
 
   <!-- single invite -->

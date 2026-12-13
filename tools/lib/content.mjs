@@ -123,6 +123,7 @@ export function themeKind(group, key, value = '') {
   if (key === 'cue_scrim') return 'rgb-triplet';
   if (key === 'band_dim') return 'number';
   if (key === 'seal_shadow') return 'filter';
+  if (key === 'band_shadow') return 'color';
   if (key.endsWith('_shadow') || key.startsWith('shadow_')) return 'shadow';
   if (/^(linear|radial|conic|repeating-[a-z]+)-gradient\(/.test(v) || key.startsWith('foil') || key === 'name_foil' || key.startsWith('band_hero') || key.startsWith('band_intro')) return 'image-or-color';
   return 'color';

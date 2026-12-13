@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "site-content.schema.json",
+  "title": "Valima invitation: words and event details",
+  "description": "Editor help for site/config/site-content.json. The full check (dates match their weekday, every page key exists, links are safe, and so on) is: node tools/check.mjs",
+  "type": "object",
+  "required": ["schema_version", "couple", "event", "venue", "meta"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 1, "description": "The version of this file's layout. Leave it at 1." },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "site_url": { "type": "string", "pattern": "^https://.+/$", "description": "The site's web address: https:// at the start and / at the end." },
+        "share_image": { "type": "string", "description": "The picture shown when the link is shared, relative to the site folder (exact upper and lower case)." },
+        "share_image_width": { "type": "integer" },
+        "share_image_height": { "type": "integer" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["starts_at", "time_zone"],
+      "properties": {
+        "starts_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?([+-]\\d{2}:\\d{2}|Z)$", "description": "Start date and time with the time zone, e.g. 2027-01-17T22:00:00+05:00." },
+        "time_zone": { "type": "string", "description": "A time zone name, e.g. Asia/Karachi." },
+        "date": { "$ref": "#/$defs/pair" },
+        "weekday": { "$ref": "#/$defs/pair" },
+        "calendar": {
+          "type": "object",
+          "properties": {
+            "file_name": { "type": "string", "pattern": "^[a-z0-9-]+\\.ics$" },
+            "reminders": { "type": "array", "items": { "type": "string", "pattern": "^-?P(\\d+[WD])?(T(\\d+[HMS])+)?$" } },
+            "sequence": { "type": "integer", "minimum": 0 }
+          }
+        }
+      },
+      "not": { "anyOf": [{ "required": ["ends_at"] }, { "required": ["end"] }] }
+    },
+    "venue": {
+      "type": "object",
+      "properties": {
+        "map_url": { "type": "string", "pattern": "^(https://.*)?$" },
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "$ref": "#/$defs/text" },
+          "phone": { "$ref": "#/$defs/phone" },
+          "whatsapp": { "$ref": "#/$defs/phone" }
+        },
+        "anyOf": [{ "required": ["phone"] }, { "required": ["whatsapp"] }]
+      }
+    }
+  },
+  "additionalProperties": { "$ref": "#/$defs/node" },
+  "$defs": {
+    "pair": {
+      "type": "object",
+      "description": "A text in both languages: { \"en\": \"…\", \"ur\": \"…\" }. Add \"optional\": true when one language may stay empty.",
+      "required": ["en", "ur"],
+      "properties": { "en": { "type": "string" }, "ur": { "type": "string" }, "optional": { "type": "boolean" } },
+      "additionalProperties": false
+    },
+    "text": { "anyOf": [{ "$ref": "#/$defs/pair" }, { "type": "string" }] },
+    "phone": { "type": "string", "pattern": "^\\+?[\\d\\s()-]{10,20}$" },
+    "node": {
+      "description": "A group of texts, a list, a text, a number or a switch. Keys starting with _ are notes for people.",
+      "anyOf": [
+        { "$ref": "#/$defs/pair" },
+        { "type": ["string", "number", "boolean"] },
+        { "type": "array", "items": { "$ref": "#/$defs/node" } },
+        { "type": "object", "additionalProperties": { "$ref": "#/$defs/node" } }
+      ]
+    }
+  }
+}

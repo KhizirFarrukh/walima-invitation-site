@@ -8,6 +8,7 @@
 //   <!-- head:start --> … <!-- head:end -->        title, description, link-preview tags, theme colour, robots
 //   /* tokens:start */ … /* tokens:end */           theme values shared by every page (palette, fonts, sizes…)
 //   /* theme-roles:start */ … /* theme-roles:end */ light and dark colours (index.html)
+//   /* fonts:start */ … /* fonts:end */             the self-hosted fonts (tools/fonts.css, made by tools/fetch-fonts.mjs)
 //   <script type="application/json" id="site-data">  both files and the worked-out links, for the page script
 //   <script type="application/json" id="event-data"> what card.html and host.html need
 //   data-content="key"            the element's text, in the page's starting language (data-content-lang="ur" for Urdu)
@@ -31,6 +32,10 @@ function relink(pattern, base) {
   for (const [a, b] of nested) { out += swap(pattern.slice(at, a)) + pattern.slice(a, b); at = b; }
   return out + swap(pattern.slice(at));
 }
+
+// the self-hosted @font-face rules (made by tools/fetch-fonts.mjs), copied into every page; fonts are not live
+const FONTS_FILE = path.join(ROOT, 'tools', 'fonts.css');
+const FONTS = existsSync(FONTS_FILE) ? readFileSync(FONTS_FILE, 'utf8').replace(/^\/\*[\s\S]*?\*\/\n/, '') : '';
 
 const ATTR_BINDINGS = { 'data-content-href': 'href', 'data-content-title': 'title', 'data-content-aria-label': 'aria-label', 'data-content-alt': 'alt', 'data-content-src': 'src', 'data-content-meta': 'content', 'data-content-download': 'download' };
 const BANDS = ['hero', 'card-promo', 'footer'];
@@ -297,6 +302,7 @@ export function syncPage(ctx, html, page) {
   let out = html;
   out = syncRegion(out, '/* tokens:start', '    /* tokens:end */', css.tokens);
   out = syncRegion(out, '/* theme-roles:start', '  /* theme-roles:end */', css.roles);
+  if (FONTS) out = syncRegion(out, '/* fonts:start', '/* fonts:end */', FONTS);
   if (page === 'index') {
     out = syncRegion(out, '<!-- head:start', '<!-- head:end -->', headTags(pageCtx));
     out = replaceScriptJson(out, 'site-data', siteData(ctx));

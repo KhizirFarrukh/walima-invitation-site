@@ -63,20 +63,35 @@ export async function fontsReady(page) {
   await page.evaluate(() => document.fonts.ready.then(() => true));
 }
 
-/** Serve index.html with changed runtime data (e.g. a configured contact), leaving the files alone. */
-export async function patchEventData(page, patch) {
-  await page.route((url) => /^\/(index\.html)?$/.test(url.pathname) && /^localhost|^127\./.test(url.hostname), async (route) => {
+/** Serve changed settings (e.g. a configured contact), leaving the files alone: the same change goes into
+    config/site-content.json and config/site-theme.json as fetched, and into the start-up copy inside index.html
+    (<script id="site-data">), so the page starts with it and the live check finds nothing different.
+    patch = { content(c) { … }, theme(t) { … } }: change the objects in place. */
+export async function patchConfig(page, patch) {
+  const local = (url) => /^localhost|^127\./.test(url.hostname);
+  await page.route((url) => local(url) && /^\/config\/site-(content|theme)\.json$/.test(url.pathname), async (route) => {
+    const resp = await route.fetch();
+    const json = await resp.json();
+    (route.request().url().includes('site-content') ? patch.content : patch.theme)?.(json);
+    await route.fulfill({ response: resp, body: JSON.stringify(json) });
+  });
+  await page.route((url) => local(url) && /^\/(index\.html)?$/.test(url.pathname), async (route) => {
     const resp = await route.fetch();
     const body = (await resp.text()).replace(
-      /(<script type="application\/json" id="event-data">)([\s\S]*?)(<\/script>)/,
-      (_, a, json, c) => a + JSON.stringify({ ...JSON.parse(json), ...patch }).replace(/</g, '\\u003c') + c,
+      /(<script type="application\/json" id="site-data">)([\s\S]*?)(<\/script>)/,
+      (_, a, json, c) => {
+        const data = JSON.parse(json);
+        patch.content?.(data.content);
+        patch.theme?.(data.theme);
+        return a + JSON.stringify(data).replace(/</g, '\\u003c') + c;
+      },
     );
     await route.fulfill({ response: resp, body });
   });
 }
 
-/** Read the page's runtime data block. */
-export const eventData = (page) => page.evaluate(() => JSON.parse(document.getElementById('event-data').textContent));
+/** The worked-out links the page uses (map, directions, Apple Maps, calendars). */
+export const derived = (page) => page.evaluate(() => window.Walima.derived);
 
 /** Mobile/tablet projects (touch devices). */
 export const isMobile = (info) => /android|iphone|ipad/.test(info.project.name);

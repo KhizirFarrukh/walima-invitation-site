@@ -1,21 +1,21 @@
-# Edit event.config.json on github.com (no computer needed): this copies the change into the pages,
-# the calendar file and the QR codes, and commits the result. Vercel then publishes it.
-# (Pushes made here do not start this workflow again.)
-name: Sync pages with event.config.json
+# Edit site/config/site-content.json or site-theme.json on github.com (no computer needed): this checks the
+# files, copies the change into the pages (link previews, the card, the family tool, the calendar file and the
+# QR codes) and commits the result. The host then publishes it. (Pushes made here do not start this workflow again.)
+# It runs on every branch, so a change made on the green branch (the test copy) is synced there too.
+name: Sync pages with the config files
 
 on:
   push:
-    branches: [main]
     paths:
-      - event.config.json
-      - tools/tokens.css
+      - site/config/site-content.json
+      - site/config/site-theme.json
       - tools/fonts.css
 
 permissions:
   contents: write
 
 concurrency:
-  group: sync
+  group: sync-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -27,19 +27,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # a mistake in a config file stops here, with the line and a plain hint
+      - run: node tools/check.mjs
       - run: npm ci
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-      # also checks the config (schema and consistency); a mistake stops here with a readable message
       - run: node tools/sync.mjs
       - name: Commit the synced pages
         run: |
           if git diff --quiet; then
-            echo "Pages already match event.config.json"
+            echo "Pages already match the config files"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A site "Walima Invitation Card.html"
-          git commit -m "Sync pages with event.config.json"
+          git commit -m "Sync pages with the config files"
           git push

@@ -96,7 +96,7 @@
     "band_strong": { "value": "var(--ivory)", "change_request": "", "used_for": "Strong text on those bands (the date)" },
     "band_title": { "value": "var(--gold-200)", "change_request": "", "used_for": "Titles on those bands" },
     "band_soft": { "value": "var(--gold-200)", "change_request": "", "used_for": "Soft text on those bands (the place)" },
-    "band_accent": { "value": "var(--gold-300)", "change_request": "", "used_for": "Accent words on those bands (the & between names)" },
+    "band_accent": { "value": "var(--gold-300)", "change_request": "", "used_for": "Accent words on those bands (the & between names)", "_contrast_note": "4.35:1 only against the brightest spot of the arch glow (top centre); 7:1 to 8.7:1 on the rest of the arch. Kept as it is on the live site; a brighter gold would change the look." },
     "band_frame": { "value": "var(--gold-500)", "change_request": "", "used_for": "The arch lines around the names" },
     "band_fill": { "value": "rgb(255 253 248 / .07)", "change_request": "", "used_for": "Fill of the switches and small buttons on the bands" },
     "band_fill_hover": { "value": "rgb(255 253 248 / .16)", "change_request": "", "used_for": "The same, when touched or hovered" },
@@ -231,7 +231,7 @@
 
   "features": {
     "_help": "What the site does. enabled: true or false. Changes show on the live site straight away.",
-    "dark_mode": { "enabled": true, "start": "dark", "remember": true, "change_request": "", "used_for": "The sun / moon switch. start: dark, light, or system (follows the phone). remember: keep the visitor's choice for a year" },
+    "dark_mode": { "enabled": true, "start": "dark", "remember": true, "change_request": "", "used_for": "The sun / moon switch. start: dark or light (the look a first visit opens in). remember: keep the visitor's choice for a year" },
     "language": { "enabled": true, "start": "en", "remember": true, "change_request": "", "used_for": "The English / اردو switch. start: en or ur (a link with ?lang=ur opens in Urdu). remember: keep the visitor's choice for a year" },
     "intro_envelope": { "enabled": true, "change_request": "", "used_for": "The envelope that opens on the first visit" },
     "countdown": { "enabled": true, "change_request": "", "used_for": "Days, hours and minutes left, under the place" },

@@ -1,5 +1,5 @@
 // Lighthouse release check (PF-01 / PF-02): mobile profile (simulated slow 4G, 4× CPU).
-//   node tools/lighthouse.mjs [base-url]     defaults to site.url in event.config.json
+//   node tools/lighthouse.mjs [base-url]     defaults to meta.site_url in site/config/site-content.json
 // Thresholds: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, LCP ≤ 2.0 s, CLS ≤ 0.02.
 // Each page runs 3 times (LH_RUNS) and the median run is judged. Reports go to artifacts/lighthouse/.
 import { spawnSync } from 'node:child_process';
@@ -10,8 +10,8 @@ import { chromium } from 'playwright';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'artifacts', 'lighthouse');
-const config = JSON.parse(readFileSync(path.join(ROOT, 'event.config.json'), 'utf8'));
-const base = new URL(process.argv[2] || config.site.url);
+const content = JSON.parse(readFileSync(path.join(ROOT, 'site', 'config', 'site-content.json'), 'utf8'));
+const base = new URL(process.argv[2] || content.meta.site_url);
 // speed budgets apply to the invitation (brief G7, PF-01/02); the card page is a print tool whose
 // text needs ~700 KB of Urdu fonts, so its speed is reported but not enforced
 const pages = [['index', '', true], ['card', 'card.html', false]];

@@ -5,11 +5,11 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import ICAL from 'ical.js';
 import { buildIcs, foldLine, escapeText, toUtcStamp } from '../../tools/lib/ics.mjs';
-import { loadConfig, derive, SITE } from '../../tools/lib/config.mjs';
+import { loadSiteConfig, derive, SITE } from '../../tools/lib/content.mjs';
 
-const cfg = loadConfig();
-const d = derive(cfg);
-const onDisk = readFileSync(path.join(SITE, cfg.site.icsFile), 'utf8');
+const { content, theme } = loadSiteConfig();
+const d = derive(content, theme);
+const onDisk = readFileSync(path.join(SITE, content.event.calendar.file_name), 'utf8');
 
 test('SY-01b the .ics on disk equals the generated text (sync is up to date)', () => {
   assert.equal(onDisk, d.ics);
@@ -26,12 +26,12 @@ test('CA-04a CRLF line endings only, and every physical line is at most 75 octet
 test('CA-01/CA-02 parses with ical.js; times are right in UTC and in Karachi', () => {
   const comp = new ICAL.Component(ICAL.parse(onDisk));
   const ev = new ICAL.Event(comp.getFirstSubcomponent('vevent'));
-  assert.equal(ev.startDate.toJSDate().toISOString(), new Date(cfg.event.start).toISOString());
+  assert.equal(ev.startDate.toJSDate().toISOString(), new Date(content.event.starts_at).toISOString());
   assert.equal(ev.endDate.toJSDate().toISOString(), ev.startDate.toJSDate().toISOString(), 'no end time: zero length');
   assert.equal(ev.startDate.toJSDate().toISOString(), '2027-01-17T17:00:00.000Z');
   const local = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', dateStyle: 'full', timeStyle: 'short' }).format(ev.startDate.toJSDate());
   assert.match(local, /Sunday, 17 January 2027 at 22:00/);
-  assert.equal(ev.summary, cfg.event.calendarTitle);
+  assert.equal(ev.summary, d.title);
   assert.match(ev.location, /Grand Palace/);
   assert.match(ev.description, /Huzaifa Farrukh & Anabia Salman/);
 });

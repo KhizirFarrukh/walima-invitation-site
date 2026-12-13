@@ -11,10 +11,11 @@ import { cardFit } from '../../tools/check-card-fit.mjs';
 import { cardInk } from '../../tools/check-card-ink.mjs';
 import { wordGaps } from '../../tools/check-card-spacing.mjs';
 import { decodeBoth, rgba } from '../lib/qr-decode.mjs';
+import { loadSiteConfig, text, derive } from '../../tools/lib/content.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ROOT_CARD = pathToFileURL(path.join(ROOT, 'Walima Invitation Card.html')).href;
-const CONFIG = JSON.parse(readFileSync(path.join(ROOT, 'event.config.json'), 'utf8'));
+const { content: CONTENT, theme: THEME } = loadSiteConfig();
 const PY = path.join(ROOT, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
 const LONG = 'جناب ڈاکٹر محمد عبدالرحمٰن صدیقی صاحب و اہلِ خانہ';
 
@@ -23,7 +24,6 @@ async function openCard(page, query = '') {
   await fontsReady(page);
 }
 
-const pathGet = (obj, p) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
 
 test.describe('invitation card', () => {
   test('CD-01 @layout loads without errors; square; nothing overflows, overlaps or leaves the frame', async ({ page }) => {
@@ -34,12 +34,13 @@ test.describe('invitation card', () => {
     expect(page.errors).toEqual([]);
   });
 
-  test('CD-02 every bound text matches event.config.json', async ({ page }) => {
+  test('CD-02 every bound text matches site/config/site-content.json', async ({ page }) => {
     await openCard(page);
-    const bound = await page.locator('[data-bind]').evaluateAll((els) => els.map((e) => [e.dataset.bind, e.textContent.trim()]));
-    const fromConfig = bound.filter(([key]) => !key.startsWith('d.'));
+    const bound = await page.locator('[data-content]').evaluateAll((els) => els.filter((e) => !e.closest('template'))
+      .map((e) => [e.dataset.content, e.closest('[data-content-lang]')?.dataset.contentLang || 'ur', e.textContent.trim()]));
+    const fromConfig = bound.filter(([key]) => !key.startsWith('derived.'));
     expect(fromConfig.length).toBeGreaterThan(15);
-    for (const [key, text] of fromConfig) expect(text, key).toBe(String(pathGet(CONFIG, key)).trim());
+    for (const [key, lang, shown] of fromConfig) expect(shown, key).toBe(text(CONTENT, key, lang).trim());
   });
 
   test('CD-03 index → card → back keeps the guest', async ({ page }) => {
@@ -92,7 +93,7 @@ test.describe('invitation card', () => {
     await openCard(page, '?edit');
     await expect(page.locator('#edit-toggle')).toHaveAttribute('aria-pressed', 'true');
     expect(await page.locator('[contenteditable="true"]').count()).toBeGreaterThan(10);
-    await page.locator('[data-bind="venue.ur.name"]').evaluate((e) => { e.textContent = 'نیا ہال'; });
+    await page.locator('[data-content="venue.name"]').evaluate((e) => { e.textContent = 'نیا ہال'; });
     const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('#save-html').click()]);
     expect(dl.suggestedFilename()).toBe('walima-card-edited.html');
     const file = info.outputPath('edited.html');
@@ -124,7 +125,7 @@ test.describe('invitation card', () => {
     const measure = () => page.evaluate(() => {
       const card = document.querySelector('.card').getBoundingClientRect();
       const frame = document.querySelector('.frame').getBoundingClientRect();
-      const name = document.querySelector('[data-bind="couple.groom.ur.name"]');
+      const name = document.querySelector('[data-content="couple.groom.name"]');
       return { inset: frame.left - card.left, font: parseFloat(getComputedStyle(name).fontSize), w: card.width };
     });
     const normal = await measure();
@@ -420,7 +421,7 @@ test.describe('printing', () => {
         expect(marked, 'inked pixels in the outer 5 mm').toBe(0);
       }
       // QR-04: both decoders read the printed QR at 300 and 150 dpi
-      const expected = (await page.evaluate(() => JSON.parse(document.getElementById('event-data').textContent))).links.map;
+      const expected = derive(CONTENT, THEME).cardQr.url;
       for (const dpi of ['300', '150']) {
         const { file, k } = at(dpi);
         const pad = (10 / 25.4) * 96; // 10 mm of card around the code, as a phone camera would frame it

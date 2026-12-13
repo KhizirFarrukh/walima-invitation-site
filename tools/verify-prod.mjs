@@ -1,17 +1,27 @@
 // Checks the deployed site (plan P8-3): HTTP, headers, file types, social tags, private files
 // absent, and a real open of the envelope in Chromium and WebKit with no script errors.
-// Usage: node tools/verify-prod.mjs [url]   (defaults to site.url in event.config.json)
+// Usage: node tools/verify-prod.mjs [url]   (defaults to meta.site_url in site/config/site-content.json)
+// A protected preview (GREEN): node tools/verify-prod.mjs <preview url> --share "_vercel_share=…" (a Vercel share link's query)
 import { readFileSync } from 'node:fs';
 import { chromium, webkit, devices } from '@playwright/test';
 
-const config = JSON.parse(readFileSync(new URL('../event.config.json', import.meta.url), 'utf8'));
-const base = new URL(process.argv[2] || config.site.url);
+const content = JSON.parse(readFileSync(new URL('../site/config/site-content.json', import.meta.url), 'utf8'));
+const args = process.argv.slice(2);
+const shareAt = args.indexOf('--share');
+const share = shareAt >= 0 ? args.splice(shareAt, 2)[1] : '';
+const base = new URL(args[0] || content.meta.site_url);
+let cookie = '';
 const failures = [];
 const check = (ok, label, detail = '') => {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}${detail ? `  (${detail})` : ''}`);
   if (!ok) failures.push(label);
 };
-const get = (path, init) => fetch(new URL(path, base), { redirect: 'manual', ...init });
+const get = (path, init = {}) => fetch(new URL(path, base), { redirect: 'manual', ...init, headers: { ...(init.headers || {}), ...(cookie ? { cookie } : {}) } });
+// a Vercel share link sets a cookie that opens the protected preview for the requests that follow
+if (share) {
+  const r = await fetch(new URL(`/?${share}`, base), { redirect: 'manual' });
+  cookie = (r.headers.getSetCookie?.() || []).map((c) => c.split(';')[0]).join('; ');
+}
 
 // pages and files
 const html = await get('/');
@@ -22,10 +32,20 @@ for (const [path, type] of [['/card.html', 'text/html'], ['/robots.txt', 'text/p
   const r = await get(path, { method: 'HEAD' });
   check(r.status === 200 && (r.headers.get('content-type') || '').startsWith(type), `${path} is ${type}`, `${r.status} ${r.headers.get('content-type')}`);
 }
-const icsName = config.calendar?.icsFile || (page.match(/"ics":"([^"]+)"/) || [])[1];
+const icsName = content.event.calendar.file_name;
 const ics = await get('/' + icsName);
 check(ics.status === 200 && /^text\/calendar/.test(ics.headers.get('content-type') || ''), 'calendar file is text/calendar', ics.headers.get('content-type'));
 check((await ics.text()).startsWith('BEGIN:VCALENDAR'), 'calendar file content');
+
+// the two config files: served, valid JSON, and never kept stale by a cache
+for (const name of ['site-content.json', 'site-theme.json']) {
+  const r = await get(`/config/${name}`);
+  let ok = r.status === 200 && /json/.test(r.headers.get('content-type') || '');
+  try { JSON.parse(await r.text()); } catch { ok = false; }
+  check(ok, `/config/${name} is served as JSON`, `${r.status} ${r.headers.get('content-type')}`);
+  const cc = r.headers.get('cache-control') || '';
+  check(/max-age=0|no-cache|must-revalidate/.test(cc), `/config/${name} is checked for changes on every visit`, cc);
+}
 
 // headers
 const h = html.headers;
@@ -39,12 +59,14 @@ check(!http || [301, 302, 307, 308].includes(http.status), 'plain http redirects
 
 // social preview
 const og = (p) => (page.match(new RegExp(`<meta property="og:${p}" content="([^"]+)"`)) || [])[1];
-check(og('url') === base.href, 'og:url is this address', og('url'));
-check(og('image') === new URL('assets/og-image.jpg', base).href, 'og:image is absolute on this address', og('image'));
+// previews always point at the site's own address (meta.site_url), also when a preview copy is checked
+const home = new URL(content.meta.site_url);
+check(og('url') === home.href, 'og:url is the site address', og('url'));
+check(og('image') === new URL(content.meta.share_image, home).href, 'og:image is absolute on the site address', og('image'));
 check(!page.includes('example.invalid'), 'no placeholder address left');
 
 // nothing private or source-only is served
-for (const path of ['/Scanned-Invitation.pdf', '/event.config.json', '/package.json', '/plans/progress-log.md', '/README.md', '/tools/sync.mjs', '/.env.local', '/.git/config']) {
+for (const path of ['/Scanned-Invitation.pdf', '/package.json', '/plans/progress-log.md', '/README.md', '/ai-agent-rules.md', '/docs/USER-GUIDE.md', '/prompts/walima-site-upgrade-prompt.json', '/tools/sync.mjs', '/.env.local', '/.git/config']) {
   const r = await get(path, { method: 'HEAD' });
   check(r.status === 404, `${path} not served`, r.status);
 }
@@ -58,6 +80,7 @@ for (const [name, type, device] of [['Chromium (Android)', chromium, devices['Pi
   tab.on('pageerror', (e) => errors.push(e.message));
   tab.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   try {
+    if (share) await tab.goto(new URL(`/?${share}`, base).href, { waitUntil: 'load' }); // the share link's cookie
     await tab.goto(base.href, { waitUntil: 'load' });
     await tab.locator('#seal').click();
     await tab.locator('#hero-names').waitFor({ state: 'visible', timeout: 8000 });
@@ -66,6 +89,9 @@ for (const [name, type, device] of [['Chromium (Android)', chromium, devices['Pi
     check(errors.length === 0, `${name}: no script or CSP errors`, errors.slice(0, 3).join(' | '));
     check(fonts > 0, `${name}: web fonts load`, `${fonts} faces`);
     check(await tab.locator('#hero-names').isVisible(), `${name}: envelope opens to the invitation`);
+    await tab.waitForFunction(() => window.Walima && window.Walima.liveConfig() !== 'pending', null, { timeout: 8000 }).catch(() => {});
+    const live = await tab.evaluate(() => window.Walima?.liveConfig());
+    check(live === 'same', `${name}: the page loaded both config files and they match the page`, live);
   } catch (e) {
     check(false, `${name}: visit`, e.message.split('\n')[0]);
   }

@@ -2,16 +2,17 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import sharp from 'sharp';
-import { test, expect, openPage, fontsReady, patchEventData, eventData, isMobile, revealAll, foilShortfall } from './helpers.mjs';
+import { test, expect, openPage, fontsReady, patchConfig, derived, isMobile, revealAll, foilShortfall } from './helpers.mjs';
 import { archInk } from '../lib/arch-ink.mjs';
 
 const isPhone = (page) => page.viewportSize().width < 768;
 const project = () => test.info().project.name;
 const chromiumOnly = (browserName, why) => test.skip(browserName !== 'chromium', why);
 
+// a contact and the RSVP button, as the owner would set them in the two config files
 const CONTACT = {
-  contact: { name: { ur: 'فرخ صاحب', en: 'Mr Farrukh' }, phone: '+92 300 1234567', whatsapp: '+92 300 1234567' },
-  rsvp: true,
+  content(c) { c.contacts = [{ name: { ur: 'فرخ صاحب', en: 'Mr Farrukh' }, phone: '+92 300 1234567', whatsapp: '+92 300 1234567' }]; },
+  theme(t) { t.features.contact.enabled = true; t.features.rsvp.enabled = true; },
 };
 
 /** Time from a click on `selector` to the intro closing, measured inside the page. */
@@ -330,18 +331,29 @@ test.describe('language', () => {
     await openPage(page, 'lang=ur', { lang: null });
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page).toHaveTitle(/دعوتِ ولیمہ/);
-    await expect(page.locator('.letter__lead [data-lang="ur"]')).toBeVisible();
+    await expect(page.locator('.letter__lead [data-content]')).toBeVisible();
+    await expect(page.locator('.letter__lead [data-content]')).toHaveText(/[\u0600-\u06FF]/);
   });
 
-  test('I18-02 no block of the other language is visible in either mode', async ({ page }) => {
+  test('I18-02 every text shows the chosen language (no text of the other language left behind)', async ({ page }) => {
     await openPage(page);
     await revealAll(page);
-    for (const lang of ['ur', 'en']) {
+    for (const lang of ['ur', 'en', 'ur']) {
       await page.evaluate((l) => window.Walima.setLang(l), lang);
-      const leaks = await page.evaluate((l) => [...document.querySelectorAll('[data-lang]')]
-        .filter((el) => el.dataset.lang !== l && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden')
-        .map((el) => el.outerHTML.slice(0, 80)), lang);
-      expect(leaks, lang).toEqual([]);
+      const wrong = await page.evaluate((l) => [...document.querySelectorAll('[data-content]')]
+        // the envelope letter is Urdu in both modes (data-content-lang); rich texts carry the guest's name
+        .filter((el) => !el.closest('[data-content-lang], template') && !el.querySelector('template[data-slots]') && !el.hasAttribute('data-content-lines'))
+        .map((el) => [el.dataset.content, el.textContent.trim(), window.Walima.textAt(el.dataset.content, l).trim()])
+        .filter(([, shown, want]) => shown !== want), lang);
+      expect(wrong, lang).toEqual([]);
+      if (lang === 'en') {
+        // nothing visible in Urdu script outside the Urdu-only places (the envelope letter, the language switch)
+        const urdu = await page.evaluate(() => [...document.querySelectorAll('#page *')]
+          .filter((el) => !el.children.length && el.getClientRects().length && /[\u0600-\u06FF]/.test(el.textContent)
+            && !el.closest('[data-content-lang="ur"], .switch, [aria-hidden="true"], .sr-only'))
+          .map((el) => el.outerHTML.slice(0, 80)));
+        expect(urdu).toEqual([]);
+      }
     }
   });
 
@@ -355,28 +367,28 @@ test.describe('language', () => {
     expect(urText).not.toMatch(/[0-9]/);
     await page.evaluate(() => window.Walima.setLang('en'));
     await expect(page.locator('#cd-d')).toHaveText('2');
-    await expect(page.locator('.hero__date [data-lang="en"]')).toHaveText('17 January, 2027 (Sunday)');
+    await expect(page.locator('.hero__date [data-content]')).toHaveText('17 January, 2027 (Sunday)');
   });
 
   test('I18-04 fonts by language: Nastaliq, Gulzar and Amiri in Urdu; Cormorant in English', async ({ page }) => {
     await openPage(page);
     await fontsReady(page);
     const fam = (sel) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim());
-    expect(await fam('.letter__text [data-lang="ur"]')).toBe('Noto Nastaliq Urdu');
-    expect(await fam('.hero__label [data-lang="ur"]')).toMatch(/^(Gulzar|Noto Nastaliq Urdu)$/);
+    expect(await fam('.letter__text [data-content]')).toBe('Noto Nastaliq Urdu');
+    expect(await fam('.hero__label [data-content]')).toMatch(/^(Gulzar|Noto Nastaliq Urdu)$/);
     expect(await fam('.hero__name')).toBe('Amiri');
     await page.evaluate(() => window.Walima.setLang('en'));
-    expect(await fam('#hero-names [data-lang="en"] .hero__name')).toBe('Cormorant Garamond');
+    expect(await fam('#hero-names .hero__name')).toBe('Cormorant Garamond');
     // a loaded face per family in use (WebKit's fonts.check() answers false for unicode-range subsets)
     await page.evaluate(() => window.Walima.setLang('ur'));
-    const used = [...new Set([await fam('.letter__text [data-lang="ur"]'), await fam('.hero__label [data-lang="ur"]'), await fam('.hero__name')])];
+    const used = [...new Set([await fam('.letter__text [data-content]'), await fam('.hero__label [data-content]'), await fam('.hero__name')])];
     // polled: WebKit resolves fonts.ready before the large Nastaliq file has arrived
     await expect.poll(() => page.evaluate((fs) => fs.filter((f) => ![...document.fonts].some((ff) => ff.family.replace(/["']/g, '') === f && ff.status === 'loaded')), used),
       { message: 'families in use but not loaded', timeout: 20000 }).toEqual([]);
   });
 
   test('I18-05 mixed direction: names and phone numbers are isolated', async ({ page }) => {
-    await patchEventData(page, CONTACT);
+    await patchConfig(page, CONTACT);
     await openPage(page, 'to=' + encodeURIComponent('Mr Khalid Ahmed'));
     await expect(page.locator('.hero__greeting .js-guest-name').first()).toHaveAttribute('dir', 'auto');
     const phone = page.locator('.js-contact-phone');
@@ -384,14 +396,21 @@ test.describe('language', () => {
     expect(await phone.evaluate((el) => [el.tagName, el.getAttribute('dir'), getComputedStyle(el).unicodeBidi])).toEqual(['BDI', 'ltr', 'isolate']);
   });
 
-  test('I18-06 the Urdu and English dictionaries have the same keys', async ({ page }) => {
+  test('I18-06 every text the page holds has both languages', async ({ page }) => {
     await openPage(page);
-    const diff = await page.evaluate(() => {
-      const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? keys(v, `${p}${k}.`) : [`${p}${k}`]));
-      const ur = new Set(keys(window.Walima.dict.ur)), en = new Set(keys(window.Walima.dict.en));
-      return { onlyUr: [...ur].filter((k) => !en.has(k)), onlyEn: [...en].filter((k) => !ur.has(k)) };
+    const missing = await page.evaluate(() => {
+      const out = [];
+      const walk = (v, p) => {
+        if (v && typeof v === 'object' && !Array.isArray(v) && ('en' in v || 'ur' in v)) {
+          for (const l of ['en', 'ur']) if (typeof v[l] !== 'string' || (!v[l].trim() && !v.optional)) out.push(`${p}.${l}`);
+          return;
+        }
+        if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, p ? `${p}.${k}` : k);
+      };
+      walk(window.Walima.content, '');
+      return out;
     });
-    expect(diff).toEqual({ onlyUr: [], onlyEn: [] });
+    expect(missing).toEqual([]);
   });
 });
 
@@ -511,9 +530,9 @@ test.describe('countdown', () => {
       const p = await ctx.newPage();
       await p.goto('/?intro=0&lang=en');
       await p.waitForFunction(() => !!window.Walima);
-      expect((await eventData(p)).date.en).toBe('17 January, 2027 (Sunday)');
-      await expect(p.locator('.hero__date [data-lang="en"]')).toBeVisible();
-      await expect(p.locator('.hero__date [data-lang="en"]')).toHaveText('17 January, 2027 (Sunday)');
+      expect(await p.evaluate(() => window.Walima.textAt('event.date_line', 'en'))).toBe('17 January, 2027 (Sunday)');
+      await expect(p.locator('.hero__date [data-content]')).toBeVisible();
+      await expect(p.locator('.hero__date [data-content]')).toHaveText('17 January, 2027 (Sunday)');
       const text = await p.locator('body').innerText();
       expect(text, tz).not.toMatch(/\b(18|16) Jan|Mon(day)?\b|Sat(urday)?\b|local time/i);
       await ctx.close();
@@ -667,10 +686,10 @@ test.describe('calendar', () => {
 test.describe('maps', () => {
   test('MP-01 directions go to Google with the venue coordinates; the map link is the venue link', async ({ page }) => {
     await openPage(page);
-    const data = await eventData(page);
-    expect(data.links.directions).toBe('https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295');
-    for (const a of await page.locator('.js-dir').all()) expect(await a.getAttribute('href')).toBe(data.links.directions);
-    expect(await page.locator('#tile-map .js-map').getAttribute('href')).toBe(data.links.map);
+    const links = await derived(page);
+    expect(links.directions_url).toBe('https://www.google.com/maps/dir/?api=1&destination=24.8621536%2C67.0676295');
+    for (const a of await page.locator('.js-dir').all()) expect(await a.getAttribute('href')).toBe(links.directions_url);
+    expect(await page.locator('#tile-map .js-map').getAttribute('href')).toBe(links.map_url);
   });
 
   test('MP-02 / MP-04 phones open maps in the same tab; desktops in a new tab without a referrer', async ({ page }) => {
@@ -690,7 +709,7 @@ test.describe('maps', () => {
     const appleDevice = ['iphone', 'iphone-se', 'ipad', 'desktop-safari'].includes(project());
     if (appleDevice) {
       await expect(apple).toBeVisible();
-      expect(await apple.getAttribute('href')).toBe((await eventData(page)).links.apple);
+      expect(await apple.getAttribute('href')).toBe((await derived(page)).apple_maps_url);
     } else {
       await expect(apple).toBeHidden();
     }
@@ -808,7 +827,7 @@ test.describe('share & contact', () => {
   });
 
   test('CO-01 / CO-02 a configured contact: WhatsApp, a call button on phones, RSVP with name and date', async ({ page }) => {
-    await patchEventData(page, CONTACT);
+    await patchConfig(page, CONTACT);
     await openPage(page, 'to=' + encodeURIComponent('خالد صاحب'));
     await expect(page.locator('#contact')).toBeVisible();
     await expect(page.locator('.js-contact-name')).toHaveText('فرخ صاحب');
@@ -825,7 +844,7 @@ test.describe('share & contact', () => {
   test('CO-03 no contact configured: the section is not shown at all', async ({ page }) => {
     await openPage(page);
     await expect(page.locator('#contact')).toBeHidden();
-    expect((await eventData(page)).contact).toBeNull();
+    expect(await page.evaluate(() => window.Walima.content.contacts)).toEqual([]);
   });
 });
 
@@ -833,7 +852,7 @@ test.describe('share & contact', () => {
 test.describe('layout', () => {
   test('LY-03 every control is at least 44 × 44 px on touch screens', async ({ page }) => {
     test.skip(!isMobile(test.info()), 'touch devices');
-    await patchEventData(page, CONTACT);
+    await patchConfig(page, CONTACT);
     await openPage(page);
     await revealAll(page);
     await page.locator('#qr-toggle').click().catch(() => {});
@@ -1161,16 +1180,16 @@ test.describe('scroll cue', () => {
     const cue = page.locator('#scroll-cue');
     await expect(cue).toHaveClass(/is-on/, { timeout: 3000 });
     await expect(cue).toHaveAttribute('aria-hidden', 'true');
-    await expect(page.locator('#scroll-cue [data-lang="en"]')).toBeVisible();
-    await expect(page.locator('#scroll-cue [data-lang="en"]')).toHaveText('Scroll down');
+    await expect(page.locator('#scroll-cue [data-content]')).toBeVisible();
+    await expect(page.locator('#scroll-cue [data-content]')).toHaveText('Scroll down');
     const vp = page.viewportSize();
     const box = await page.locator('.scroll-cue__inner').boundingBox();
     expect(box.y + box.height).toBeLessThanOrEqual(vp.height);
     expect(box.y + box.height).toBeGreaterThan(vp.height - 60);
     expect(Math.abs(box.x + box.width / 2 - vp.width / 2)).toBeLessThan(3);
     await page.evaluate(() => window.Walima.setLang('ur'));
-    await expect(page.locator('#scroll-cue [data-lang="ur"]')).toBeVisible();
-    await expect(page.locator('#scroll-cue [data-lang="ur"]')).toHaveText('نیچے اسکرول کریں');
+    await expect(page.locator('#scroll-cue [data-content]')).toBeVisible();
+    await expect(page.locator('#scroll-cue [data-content]')).toHaveText('نیچے اسکرول کریں');
   });
 
   test('SC-02 the first scroll removes it for good', async ({ page }) => {
@@ -1299,7 +1318,7 @@ test.describe('dark mode', () => {
     await svg.scrollIntoViewIfNeeded();
     const { decodeBoth } = await import('../lib/qr-decode.mjs');
     const read = await decodeBoth(await svg.screenshot({ animations: 'disabled' }));
-    expect(read.jsqr).toBe((await eventData(page)).links.map);
+    expect(read.jsqr).toBe((await derived(page)).map_url);
   });
 
   test('TH-06 the address-bar colour and form controls follow the theme', async ({ page }) => {
@@ -1403,7 +1422,7 @@ test.describe('accessibility', () => {
       headings: [...document.querySelectorAll('#page h1, #page h2, #page h3')].filter((h) => h.getClientRects().length)
         .map((h) => {
           const c = h.cloneNode(true);
-          c.querySelectorAll(`[data-lang]:not([data-lang="${document.documentElement.lang}"])`).forEach((e) => e.remove());
+          c.querySelectorAll('template').forEach((e) => e.remove());
           return `${h.tagName}:${c.textContent.replace(/\s+/g, ' ').trim()}`;
         }),
     }));
@@ -1462,12 +1481,12 @@ test.describe('card section', () => {
       await expect(print).toContainText('PDF');
       await expect(print).toHaveAccessibleName(l === 'en' ? /View or print the full card/ : /مکمل کارڈ دیکھیں یا پرنٹ کریں/);
       await expect(save).toHaveAttribute('download', /\.jpg$/);
-      await expect(save.locator(`[data-lang="${l}"]`)).toHaveText(l === 'en' ? 'Save card image' : 'کارڈ کی تصویر محفوظ کریں');
+      await expect(save.locator('[data-content]')).toHaveText(l === 'en' ? 'Save card image' : 'کارڈ کی تصویر محفوظ کریں');
       await expect(save).toHaveAccessibleName(l === 'en' ? 'Save card image' : 'کارڈ کی تصویر محفوظ کریں');
       const share = sec.locator('.js-share-card');
       const shareOn = await share.isVisible(); // turned off for now (12 Dec 2026)
       if (shareOn) {
-        await expect(share.locator(`[data-lang="${l}"]`).first()).toHaveText(l === 'en' ? 'Share' : 'بھیجیں');
+        await expect(share.locator('[data-content]').first()).toHaveText(l === 'en' ? 'Share' : 'بھیجیں');
         await expect(share).toHaveAccessibleName(l === 'en' ? 'Share the card picture' : 'کارڈ کی تصویر بھیجیں');
       }
       const [p, s] = [await print.boundingBox(), await save.boundingBox()];
@@ -1520,7 +1539,7 @@ test.describe('hero arch', () => {
   }
   const blockFonts = (page) => page.route('**/*.woff2', (r) => r.abort());
   // positions that must not change: the names, date, venue lines, chips and buttons
-  const heroLayout = (page) => page.evaluate(() => [...document.querySelectorAll('.hero__name, .hero__date, .hero__venue [data-bind], .chip, .hero__cta .btn')]
+  const heroLayout = (page) => page.evaluate(() => [...document.querySelectorAll('.hero__name, .hero__date, .hero__venue [data-content]:not(.hero__sep), .chip, .hero__cta .btn')]
     .filter((e) => e.getClientRects().length && !e.closest('[hidden]'))
     .map((e) => { const r = e.getBoundingClientRect(); return [e.className, Math.round(r.left), Math.round(r.top + scrollY), Math.round(r.width), Math.round(r.height)]; }));
 
@@ -1543,7 +1562,7 @@ test.describe('hero arch', () => {
       const r = await archInk(page);
       expect(r.min, `closest: ${JSON.stringify(r.worst)}`).toBeGreaterThanOrEqual(10);
       // each name on one line, buttons in one column, as with the web fonts
-      const lines = await page.evaluate((l) => [...document.querySelectorAll(`#hero-names [data-lang="${l}"] .hero__name`)].map((e) => {
+      const lines = await page.evaluate((l) => [...document.querySelectorAll('#hero-names .hero__name')].map((e) => {
         const g = document.createRange(); g.selectNodeContents(e);
         return new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size;
       }), lang);
@@ -1553,7 +1572,7 @@ test.describe('hero arch', () => {
     test(`HR-03 each name on one line; the buttons one column of equal width (${lang})`, async ({ page }) => {
       await openPage(page, '', { lang });
       await settle(page);
-      const lines = await page.evaluate((l) => [...document.querySelectorAll(`#hero-names [data-lang="${l}"] .hero__name`)].map((e) => {
+      const lines = await page.evaluate((l) => [...document.querySelectorAll('#hero-names .hero__name')].map((e) => {
         const g = document.createRange(); g.selectNodeContents(e);
         return new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size;
       }), lang);
@@ -1563,7 +1582,7 @@ test.describe('hero arch', () => {
       for (const [x, , w] of btns) { expect(Math.abs(x - btns[0][0])).toBeLessThan(1); expect(Math.abs(w - btns[0][2])).toBeLessThan(1); }
       for (let i = 1; i < btns.length; i++) expect(btns[i][1]).toBeGreaterThan(btns[i - 1][1] + 20);
       // the venue: name, then address, each on its own line
-      const venue = await page.locator(`.hero__venue [data-lang="${lang}"] [data-bind]`).evaluateAll((es) => es.map((e) => e.getClientRects().length));
+      const venue = await page.locator('.hero__venue [data-content]:not(.hero__sep)').evaluateAll((es) => es.map((e) => e.getClientRects().length));
       expect(venue).toEqual([1, 1]);
     });
   }
@@ -1698,7 +1717,8 @@ test.describe('big timer', () => {
     await page.locator('#cd-open').click();
     await expect(page.locator('#tm-s')).toHaveText('۳۰');
     await expect(page.locator('#tm-sl')).toHaveText('سیکنڈ');
-    await expect(page.locator('#timer-title [data-lang="ur"]')).toBeVisible();
+    await expect(page.locator('#timer-title [data-content]')).toBeVisible();
+    await expect(page.locator('#timer-title [data-content]')).toHaveText(/[\u0600-\u06FF]/);
     expect(await page.locator('#timer').evaluate((d) => getComputedStyle(d).direction)).toBe('rtl');
     const text = await page.locator('#timer').innerText();
     expect(text).not.toMatch(/[0-9]/);

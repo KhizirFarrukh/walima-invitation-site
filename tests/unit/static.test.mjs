@@ -7,9 +7,9 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import sharp from 'sharp';
-import { loadConfig, ROOT, SITE } from '../../tools/lib/config.mjs';
+import { loadSiteConfig, text, ROOT, SITE } from '../../tools/lib/content.mjs';
 
-const cfg = loadConfig();
+const { content } = loadSiteConfig();
 const PAGES = ['index.html', 'card.html', 'host.html'];
 const read = (f) => readFileSync(path.join(SITE, f), 'utf8');
 
@@ -26,23 +26,33 @@ test('ST-02 every internal href/src points to a file that exists', () => {
   }
 });
 
-test('ST-03 payload budgets: index ≤ 150 KB raw and ≤ 43 KB gzipped, card ≤ 70 KB (fonts and images excluded as in brief G7)', () => {
+test('ST-03 payload budgets: index code ≤ 165 KB raw, its start-up data ≤ 24 KB, all of it ≤ 55 KB gzipped; card ≤ 70 KB (fonts and images excluded as in brief G7)', () => {
   // G7 counts HTML, CSS and JS, not fonts or images. Left out: the synced @font-face block (font declarations)
   // and the generated QR codes (pictures written inline as SVG). The icon sprite still counts, to stay strict.
-  const kb = (f) => {
+  const DATA = /<script type="application\/json" id="site-data">[\s\S]*?<\/script>/;
+  const kb = (f, { withoutData = false } = {}) => {
     let s = readFileSync(path.join(SITE, f), 'utf8');
     const a = s.indexOf('/* fonts:start'), b = s.indexOf('/* fonts:end */');
     if (a >= 0 && b > a) s = s.slice(0, a) + s.slice(b);
     s = s.replace(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 \d+ \d+" role="img" aria-label="[^"]*QR[^"]*"[\s\S]*?<\/svg>/g, '');
+    if (withoutData) s = s.replace(DATA, '');
     return Buffer.byteLength(s) / 1024;
   };
   // 130 KB until plan 14: the big timer, the growing vines and the card buttons were asked for later and are
   // kept readable (comments included) rather than minified; what travels, gzipped, has its own tighter budget.
-  // 145 KB until plan 16 (the card Share button and its fallbacks, about 4 KB).
-  assert.ok(kb('index.html') <= 150, `index.html is ${kb('index.html').toFixed(1)} KB`);
-  const gz = gzipSync(readFileSync(path.join(SITE, 'index.html'))).length / 1024;
-  // 42 KB until plan 17: the width-matched fallback @font-face rules (about 1.6 KB raw) count here.
-  assert.ok(gz <= 43, `index.html is ${gz.toFixed(1)} KB gzipped (fonts included)`);
+  // 145 KB until plan 16 (the card Share button and its fallbacks, about 4 KB); 150 KB until plan 18.
+  // Plan 18 (the JSON template): the page reads its words and switches from site/config/*.json, so it carries
+  // the code that fills the page from them (lists, both languages, switches, checking theme values: about 10 KB)
+  // and a start-up copy of the texts (<script id="site-data">, both languages, so the page never waits for the
+  // network and still works if the files cannot be fetched). The old word list (dict) and event-data block went.
+  const html = readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  const code = kb('index.html', { withoutData: true });
+  assert.ok(code <= 165, `index.html code is ${code.toFixed(1)} KB`);
+  const data = Buffer.byteLength(html.match(DATA)[0]) / 1024;
+  assert.ok(data <= 24, `the start-up data is ${data.toFixed(1)} KB`);
+  const gz = gzipSync(html).length / 1024;
+  // 42 KB until plan 17 (width-matched fallback @font-face rules); 43 KB until plan 18 (see above, about 10 KB gzipped).
+  assert.ok(gz <= 55, `index.html is ${gz.toFixed(1)} KB gzipped (fonts included)`);
   assert.ok(kb('card.html') <= 70, `card.html is ${kb('card.html').toFixed(1)} KB`);
 });
 
@@ -91,11 +101,11 @@ test('AS-01…04 images: sizes and byte budgets', async () => {
   assert.match(read('assets/favicon.svg'), /^<svg[\s>]/);
 });
 
-test('AS-05 OG tags use absolute URLs from site.url and the image exists', () => {
+test('AS-05 OG tags use absolute URLs from meta.site_url and the image exists', () => {
   const html = read('index.html');
   const meta = (p) => html.match(new RegExp(`<meta property="${p}" content="([^"]+)"`))?.[1];
-  assert.equal(meta('og:url'), cfg.site.url);
-  assert.equal(meta('og:image'), `${cfg.site.url}assets/og-image.jpg`);
+  assert.equal(meta('og:url'), content.meta.site_url);
+  assert.equal(meta('og:image'), `${content.meta.site_url}${content.meta.share_image}`);
   assert.ok(existsSync(path.join(SITE, 'assets', 'og-image.jpg')));
   for (const p of ['og:title', 'og:description', 'og:image:alt']) assert.ok(meta(p), p);
   assert.doesNotMatch(html.match(/<head>[\s\S]*?<\/head>/)[0], /[?&]to=/, 'no personal parameters in the head');
@@ -160,11 +170,11 @@ for (const [name, [ua, touch]] of Object.entries(UA)) {
 }
 
 test('DT-01 every English date reads "17 January, 2027 (Sunday)": pages, link preview, host messages', () => {
-  const line = cfg.display.en.dateLine;
+  const line = text(content, 'event.date_line', 'en');
   assert.equal(line, '17 January, 2027 (Sunday)');
   const months = 'January|February|March|April|May|June|July|August|September|October|November|December';
   const any = new RegExp(`((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,?\\s+)?\\d{1,2}\\s+(?:${months}),?\\s+\\d{4}(\\s+\\(\\w+\\))?`, 'g');
-  const sources = [...PAGES.map((p) => [p, read(p)]), ['og.html', readFileSync(path.join(ROOT, 'tools', 'templates', 'og.html'), 'utf8')]];
+  const sources = [...PAGES.map((p) => [p, read(p).replace(/<script type="application\/json"[\s\S]*?<\/script>/g, '')]), ['og.html', readFileSync(path.join(ROOT, 'tools', 'templates', 'og.html'), 'utf8')]];
   let seen = 0;
   for (const [name, text] of sources) {
     for (const m of text.matchAll(any)) { seen++; assert.equal(m[0], line, `${name}: "${m[0]}"`); }
@@ -174,5 +184,5 @@ test('DT-01 every English date reads "17 January, 2027 (Sunday)": pages, link pr
   // the host messages take the date from the page data
   const data = JSON.parse(read('host.html').match(/<script type="application\/json" id="event-data">([^<]+)<\/script>/)[1]);
   assert.equal(data.date.en, line);
-  assert.equal(data.date.ur, cfg.display.ur.dateLine);
+  assert.equal(data.date.ur, text(content, 'event.date_line', 'ur'));
 });

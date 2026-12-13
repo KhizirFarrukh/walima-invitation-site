@@ -1,16 +1,16 @@
 // QR-02 / QR-03: the invitation page's QR codes decode from real screenshots, with two
 // independent decoders, at DPR 1 and 2 and at the smallest size a phone shows them.
 // (QR-04/05 — the printed card — live in card.spec.mjs; QR-06 geometry in the unit tests.)
-import { readFileSync } from 'node:fs';
 import { test, expect, openPage, revealAll } from './helpers.mjs';
 import { decodeBoth } from '../lib/qr-decode.mjs';
 
-const CONFIG = JSON.parse(readFileSync(new URL('../../event.config.json', import.meta.url), 'utf8'));
-const SITE = CONFIG.site.url;
+import { loadSiteConfig } from '../../tools/lib/content.mjs';
+
+const SITE = loadSiteConfig().content.meta.site_url;
 
 async function expected(page) {
-  const d = await page.evaluate(() => JSON.parse(document.getElementById('event-data').textContent));
-  return { cal: `${SITE}?cal`, map: d.links.map };
+  const d = await page.evaluate(() => window.Walima.derived);
+  return { cal: `${SITE}?cal`, map: d.map_url };
 }
 
 async function readTile(page, kind, scale) {

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "site-theme.schema.json",
+  "title": "Valima invitation: look and switches",
+  "description": "Editor help for site/config/site-theme.json. The full check (valid CSS values, colour contrast, every switch a page uses exists, and so on) is: node tools/check.mjs",
+  "type": "object",
+  "required": ["schema_version", "colors_light", "colors_dark", "typography", "shape_and_spacing", "decor", "motion", "sections", "buttons", "features", "feature_wishlist", "meta_settings"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "_help": { "type": "string" },
+    "schema_version": { "const": 1, "description": "The version of this file's layout. Leave it at 1." },
+    "palette": { "$ref": "#/$defs/tokens" },
+    "colors_light": { "$ref": "#/$defs/tokens" },
+    "colors_dark": { "$ref": "#/$defs/tokens" },
+    "typography": { "$ref": "#/$defs/tokens" },
+    "shape_and_spacing": { "$ref": "#/$defs/tokens" },
+    "decor": { "$ref": "#/$defs/tokens" },
+    "motion": { "$ref": "#/$defs/tokens" },
+    "meta_settings": { "$ref": "#/$defs/tokens" },
+    "sections": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "string" },
+          { "type": "object", "required": ["visible"], "properties": { "visible": { "type": "boolean" }, "order": { "type": "number" } } }
+        ]
+      }
+    },
+    "buttons": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "string" },
+          {
+            "type": "object",
+            "required": ["visible", "style"],
+            "properties": {
+              "visible": { "type": "boolean" },
+              "style": { "enum": ["gold", "ghost", "pill", "plain", "link", "dock"] },
+              "icon": { "type": "string" },
+              "label": { "type": "string", "description": "The key of the button's words in site-content.json." }
+            }
+          }
+        ]
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "string" },
+          { "type": "object", "required": ["enabled"], "properties": { "enabled": { "type": "boolean" } } }
+        ]
+      },
+      "properties": {
+        "dark_mode": { "type": "object", "properties": { "start": { "enum": ["light", "dark"] }, "remember": { "type": "boolean" } } },
+        "language": { "type": "object", "properties": { "start": { "enum": ["en", "ur"] }, "remember": { "type": "boolean" } } },
+        "card_qr": { "type": "object", "properties": { "links_to": { "enum": ["map", "site", "calendar"] }, "custom_url": { "type": "string", "pattern": "^(https://.*)?$" } } }
+      }
+    },
+    "feature_wishlist": { "type": "array", "items": { "type": "string" }, "description": "Ideas for later, in plain words. Nothing here changes the site." }
+  },
+  "$defs": {
+    "token": {
+      "type": "object",
+      "description": "One theme value: value (what the page uses), change_request (a wish for your AI agent, or \"\"), used_for (where it shows).",
+      "required": ["value", "change_request", "used_for"],
+      "properties": {
+        "value": { "type": ["string", "number"], "not": { "type": "string", "pattern": "[;{}<>]" } },
+        "change_request": { "type": "string" },
+        "used_for": { "type": "string", "minLength": 1 }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": { "anyOf": [{ "$ref": "#/$defs/token" }, { "type": "string" }] }
+    }
+  }
+}
