@@ -78,7 +78,13 @@ for (const [name, type, device] of [['Chromium (Android)', chromium, devices['Pi
   const tab = await ctx.newPage();
   const errors = [];
   tab.on('pageerror', (e) => errors.push(e.message));
-  tab.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  // Vercel adds its feedback toolbar (vercel.live) to preview deployments only; the site's own CSP blocks it.
+  // That is expected on a preview (GREEN) and never happens on the live site, so it is listed, not failed.
+  const previewToolbar = [];
+  tab.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    (share && /vercel\.live/.test(m.text()) ? previewToolbar : errors).push(m.text());
+  });
   try {
     if (share) await tab.goto(new URL(`/?${share}`, base).href, { waitUntil: 'load' }); // the share link's cookie
     await tab.goto(base.href, { waitUntil: 'load' });
@@ -87,6 +93,7 @@ for (const [name, type, device] of [['Chromium (Android)', chromium, devices['Pi
     await tab.waitForFunction(() => !document.documentElement.classList.contains('is-locked'), null, { timeout: 8000 }).catch(() => {});
     const fonts = await tab.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter((f) => f.status === 'loaded').length; });
     check(errors.length === 0, `${name}: no script or CSP errors`, errors.slice(0, 3).join(' | '));
+    if (previewToolbar.length) console.log(`note ${name}: Vercel's preview toolbar script was blocked by the site's CSP (${previewToolbar.length} message(s); preview only, not on the live site)`);
     check(fonts > 0, `${name}: web fonts load`, `${fonts} faces`);
     check(await tab.locator('#hero-names').isVisible(), `${name}: envelope opens to the invitation`);
     await tab.waitForFunction(() => window.Walima && window.Walima.liveConfig() !== 'pending', null, { timeout: 8000 }).catch(() => {});

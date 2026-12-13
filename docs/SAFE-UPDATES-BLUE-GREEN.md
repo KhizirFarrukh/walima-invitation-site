@@ -24,7 +24,7 @@ look.
 | Host | Vercel, project `walima-huzaifa-2027` |
 | BLUE branch | `main` (every push to `main` is a live deploy) |
 | BLUE address | https://walima-huzaifa-2027.vercel.app/ |
-| BLUE tag (backup mark) | `blue-2026-12-13`, on commit `5c5d96e` (the version live on 13 December 2026) **(made on this computer; pushed to GitHub only after the owner's OK)** |
+| BLUE tag (backup mark) | `blue-2026-12-13`, on commit `5c5d96e` (the version live on 13 December 2026) (on GitHub since 13 December 2026) |
 | GREEN method | the git branch `green`; Vercel builds every push to it as a **preview** |
 | GREEN address | `https://walima-huzaifa-2027-git-green-kfcmp-x-d.vercel.app` (Vercel's branch address: project, `git`, branch, team). It appears after the first push of `green`; the exact link is also on the Vercel dashboard under **Deployments**. |
 | GREEN protection | Vercel Authentication (on by default for previews): only people logged in to the Vercel team can open it. To let someone else (or a test tool) open it, make a **share link** for that deployment on the Vercel dashboard. |

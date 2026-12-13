@@ -649,7 +649,7 @@ failures.
 1. Change the content in `site/config/*.json`, or the code, on `green`.
 2. Run `node tools/check.mjs`, `npm run sync`, and `npm run images` if the card or preview changed.
 3. Run `npm run check` (JSON check, sync check, unit, validate, full e2e). Everything must pass.
-4. Commit; push `green` (with the owner's OK).
+4. Commit; push `green` (no OK needed: it only builds the private preview).
 5. On the GREEN address: `node tools/verify-prod.mjs <GREEN> --share "<query>"` and
    `node tools/compare-sites.mjs <BLUE> <GREEN> --share "<query>"` (English and Urdu, light and dark, five widths).
 6. With the owner's explicit yes for this promotion: fast-forward `main` to `green` and push `main`.

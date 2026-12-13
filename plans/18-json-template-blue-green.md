@@ -10,7 +10,7 @@ look and behave exactly as it does now.**
 |---|---|
 | BLUE | Vercel project `walima-huzaifa-2027` (team `kfcmp-x-d`), production branch `main`, commit `5c5d96e`, https://walima-huzaifa-2027.vercel.app/ |
 | BLUE check | every file in `site/` downloaded from the live address is byte-identical to `main` (42 files) |
-| BLUE tag | `blue-2026-12-13` (annotated, local; pushed only with the owner's OK) |
+| BLUE tag | `blue-2026-12-13` (annotated; pushed 13 December 2026) |
 | GREEN | git branch `green`. Vercel builds every non-production branch as a preview with its own address (`walima-huzaifa-2027-git-green-kfcmp-x-d.vercel.app`). The project has Vercel Authentication on ("all except custom domains"), so previews need a Vercel login: guests and search engines can't open GREEN. No setting changes needed. |
 | Baseline | `tools/compare-sites.mjs` screenshots BLUE and a local copy: en/ur × light/dark × 360/390/768/1024/1440, full page. Before any change: 20 of 20 identical. Screenshots in `.baseline/` (git-ignored). |
 
@@ -106,5 +106,5 @@ publishing guide at the top.
 
 ## 8. Release
 
-GREEN only. Push the `green` branch (and the BLUE tag) after the owner's OK; test the preview; report; promotion to
+GREEN only. Push the `green` branch and the BLUE tag (no OK needed, owner 13 December 2026); test the preview; report; promotion to
 `main` only after the owner's explicit yes.

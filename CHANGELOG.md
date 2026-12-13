@@ -31,8 +31,11 @@ GREEN to the live BLUE site) also record the previous and new `blue-YYYY-MM-DD` 
 - Tested on this computer: `check.mjs` passes (1 accepted warning, above); a second sync changes nothing; unit tests
   57/57; HTML validation clean; browser suite 844 passed, 202 skipped by design, 0 failed (Chrome, Firefox, Safari
   engine, Edge, Android and iPhone sizes). Full-page screenshots of the live site vs the new version: invitation
-  20/20 identical (both languages, both themes, five widths), card 10/10, family tool 2/2. Not yet tested on the
-  deployed GREEN preview.
+  20/20 identical (both languages, both themes, five widths), card 10/10, family tool 2/2.
+- Tested on the deployed GREEN preview (13 December 2026): `verify-prod` all checks passed (headers, content types,
+  `/config/*.json` served as JSON and re-checked on every visit, private files 404, envelope opens and both config
+  files load in Android Chrome and iPhone Safari engines); live site vs GREEN screenshots identical: invitation
+  20/20, card 10/10, family tool 2/2, no console errors.
 - BLUE tag: `blue-2026-12-13` (the live version before this change).
 
 ## Before 2026-12-13 (live site history, short)

@@ -135,7 +135,8 @@ tested. The real setup (host, branches, addresses, tags) is in
 [docs/SAFE-UPDATES-BLUE-GREEN.md](docs/SAFE-UPDATES-BLUE-GREEN.md).
 
 1. Every change, even a one-word text fix, goes to GREEN first (branch `green`).
-2. Ask the owner before pushing `green` or any tag.
+2. Push `green` and `blue-*` tags to GitHub without asking (they only build a private preview) ⚑. Anything that
+   changes the live site (a push or merge to `main`, a promotion, a rollback) needs the owner's yes.
 3. Run the full test matrix on the deployed GREEN address and compare it side by side with BLUE.
 4. Promote only after the owner's explicit yes **for that promotion** (an earlier yes does not count).
 5. Before promoting, make sure a `blue-YYYY-MM-DD` tag marks the current BLUE commit.
@@ -162,7 +163,7 @@ Where one differs from a general rule above, **the owner's rule wins** (marked �
 | S3 | CRITICAL | In English the event is "Valima" (never "Walima") and "Walay" (never "Wale"). File names, the web address and code names keep "walima". | Owner's wording (plan 15); the SY-07 test enforces it. |
 | S4 | CRITICAL | The invitation card is static and Urdu: it never changes with the site's language or dark mode (card page, mini card, PDFs, images). Its letter-spacing artwork (the stretched «ہـــــــمـــــــراہ», the split title, the split date) is deliberate. ⚑ | Owner decision 11 December 2026. |
 | S5 | REQUIRED | Plan first: write the plan in `plans/`, then carry out all its phases without stopping between them. Make design decisions yourself; stop only for decisions that are the owner's (facts, family or religious text, hosting). Test after every change. | The owner reviews the approach once, then wants the work finished without check-ins. |
-| S6 | CRITICAL | A push to `main` is a live deploy. Commit locally as often as useful, but changes reach `main` only by promotion from GREEN with the owner's yes (section 12) ⚑. Push `green` only with the owner's OK, once per finished batch, after the full tests pass. After every deploy, run `npm run verify:prod`. | Guests may be looking at the live site; the owner wants one tested update, not a trickle. |
+| S6 | CRITICAL | A push to `main` is a live deploy. Commit locally as often as useful, but changes reach `main` only by promotion from GREEN with the owner's yes (section 12) ⚑. Push `green` and tags freely (owner decision 13 December 2026: "You can push to github without asking, its the live on production you need to ask my permission"), once per finished batch, after the full tests pass. After every deploy, run `npm run verify:prod`. | Guests may be looking at the live site; the owner wants one tested update, not a trickle. |
 | S7 | REQUIRED | The page-weight budget (ST-03) is a real limit: measure before and after; raise it only with the reason written in the test and the owner told. | Guests open the invitation on mobile data. |
 | S8 | REQUIRED | A media-query rule must come after the base rule it overrides (same specificity); after CSS changes, check every width in both modes. | Earlier bugs: an override placed before its base rule silently did nothing at some widths. |
 | S9 | REQUIRED | Safari can only be tested through the WebKit projects of the test runner on this Windows machine; say so in reports, and leave real-iPhone checks to `plans/real-device-checklist.md`. | There is no real Safari here; WebKit in Playwright is close but not identical. |
@@ -180,3 +181,4 @@ Where one differs from a general rule above, **the owner's rule wins** (marked �
 | Date | Change | By |
 |---|---|---|
 | 2026-12-13 | First version: general rules, blue-green releases, and rules S1–S17 from the owner's sessions. | Project owner (upgrade brief, `prompts/walima-site-upgrade-prompt.json`) |
+| 2026-12-13 | Section 12 step 2 and S6 relaxed: pushing `green` and tags to GitHub needs no OK; only changes to the live site (main, promotion, rollback) do. | Project owner (session, 13 December 2026) |

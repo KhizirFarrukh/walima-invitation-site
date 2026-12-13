@@ -243,4 +243,7 @@
   arch glow); `sync:check` up to date and a second sync changes nothing; unit 57/57; `validate` clean; full browser
   matrix 844 passed, 202 skipped by design, 0 failed. Live site vs this version, full-page screenshots: invitation
   20/20 identical (English and Urdu, light and dark, 360–1440 px), card 10/10, family tool 2/2.
-- **Release:** BLUE = `main` at `5c5d96e`, tag `blue-2026-12-13` (local). This work is on `green`, not pushed yet.
+- **Release:** BLUE = `main` at `5c5d96e`, tag `blue-2026-12-13` (pushed). This work is on `green`, pushed; Vercel
+  preview `walima-huzaifa-2027-git-green-kfcmp-x-d.vercel.app` (READY). On GREEN: `verify-prod` all checks passed
+  (Vercel's preview toolbar script blocked by the CSP, preview only, now a note not a failure); BLUE vs GREEN
+  screenshots identical: invitation 20/20, card 10/10, family tool 2/2. Waiting for the owner to promote.
