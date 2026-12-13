@@ -1,0 +1,293 @@
+{
+  "$schema": "./schemas/site-content.schema.json",
+  "_help": "All the words and event details on the site. Each text has an English (en) and an Urdu (ur) version. A word in curly brackets, like {couple.short_names}, is filled in from that place in this file, so you type each name and date only once. Keys that start with _ are notes for you: the site ignores them.",
+  "schema_version": 1,
+
+  "meta": {
+    "_help": "The web address, the browser tab title, and the words and picture shown when the link is shared on WhatsApp or found in a search. Link previews show one language, so description and share texts are single texts, written into the page by the sync tool (node tools/sync-static.mjs).",
+    "site_url": "https://walima-huzaifa-2027.vercel.app/",
+    "page_title": { "en": "Valima Invitation · {couple.short_names}", "ur": "دعوتِ ولیمہ · {couple.short_names}" },
+    "description": "Valima Invitation: {couple.full_names}, {event.date_line}, {venue.name}, {venue.address}.",
+    "share_title": "Valima Invitation · دعوتِ ولیمہ",
+    "share_description": "{couple.short_names} · {event.date_line} · {venue.name}, {venue.city}",
+    "share_image": "assets/og-image.jpg",
+    "share_image_alt": "The Valima invitation card in ivory, gold and emerald",
+    "share_image_width": 1200,
+    "share_image_height": 630,
+    "locale": "en_GB",
+    "locale_alternate": "ur_PK"
+  },
+
+  "couple": {
+    "_help": "The groom and the bride. 'honorific' is the word before the name (Urdu only: English shows the name alone). 'lineage' is the list of family lines under each name: add or remove lines as you like.",
+    "groom": {
+      "honorific": { "en": "", "ur": "عزیزم", "optional": true },
+      "name": { "en": "Huzaifa Farrukh", "ur": "حذیفہ فرخ" },
+      "short_name": { "en": "Huzaifa", "ur": "حذیفہ" },
+      "lineage": [
+        { "en": "Son of Sheikh Muhammad Farrukh Chawla", "ur": "ولد شیخ محمد فرخ چاؤلہ" },
+        { "en": "Grandson of Dr S. M. Siddiq Chawla (late)", "ur": "خلف ڈاکٹر ایس ایم صدیق چاؤلہ (مرحوم)" }
+      ]
+    },
+    "bride": {
+      "honorific": { "en": "", "ur": "عزیزی", "optional": true },
+      "name": { "en": "Anabia Salman", "ur": "انابیہ سلمان" },
+      "short_name": { "en": "Anabia", "ur": "انابیہ" },
+      "lineage": [
+        { "en": "Daughter of Mr Salman Naseem Petrol Walay", "ur": "بنت جناب سلمان نسیم پیٹرول والے" },
+        { "en": "Granddaughter of Muhammad Naseem Petrol Walay", "ur": "خلف محمد نسیم پیٹرول والے" }
+      ]
+    },
+    "connector": { "en": "&", "ur": "و" },
+    "short_names": { "en": "{couple.groom.short_name} {couple.connector} {couple.bride.short_name}", "ur": "{couple.groom.short_name} {couple.connector} {couple.bride.short_name}" },
+    "full_names": { "en": "{couple.groom.name} {couple.connector} {couple.bride.name}", "ur": "{couple.groom.name} {couple.connector} {couple.bride.name}" }
+  },
+
+  "event": {
+    "_help": "starts_at is the exact start, used by the countdown and the calendar file: year-month-day, T, hour:minute:second, then the time zone (+05:00 is Pakistan). date, weekday and the schedule times are how the date and times read on the page: write them yourself in each language. The check tool makes sure the written date matches starts_at. notes: the short lines under the programme; icon is one of clock, no-camera, cal, pin, card, phone, chat, mail.",
+    "starts_at": "2027-01-17T22:00:00+05:00",
+    "time_zone": "Asia/Karachi",
+    "date": { "en": "17 January, 2027", "ur": "۱۷ جنوری ۲۰۲۷ء" },
+    "weekday": { "en": "Sunday", "ur": "بروز اتوار" },
+    "date_line": { "en": "{event.date} ({event.weekday})", "ur": "{event.date} {event.weekday}" },
+    "audience": { "en": "For gentlemen and ladies", "ur": "برائے احباب و خواتین" },
+    "schedule": [
+      { "label": { "en": "Gathering", "ur": "اجتماع" }, "time": { "en": "10:00 PM", "ur": "۱۰:۰۰ بجے شب" } },
+      { "label": { "en": "Dinner", "ur": "عشائیہ" }, "time": { "en": "10:30 PM", "ur": "۱۰:۳۰ بجے شب" } }
+    ],
+    "schedule_text": { "en": "{event.schedule.0.label} {event.schedule.0.time}, {event.schedule.1.label} {event.schedule.1.time}", "ur": "{event.schedule.0.label} {event.schedule.0.time}، {event.schedule.1.label} {event.schedule.1.time}" },
+    "notes": [
+      { "icon": "clock", "text": { "en": "We kindly request your cooperation in keeping to time.", "ur": "پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے" } },
+      { "icon": "no-camera", "text": { "en": "Kindly refrain from photographing or filming the bride.", "ur": "براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں" } }
+    ],
+    "calendar": {
+      "_help": "The calendar entry guests add (a .ics file, plus Google and Outlook links). There is no end time on purpose. reminders: P1D = 1 day before, PT1H = 1 hour before, PT0S = at the start. Raise 'sequence' by 1 whenever the date, time or place changes, so phones update an entry already added.",
+      "title": "Valima: {couple.short_names}",
+      "description": "Valima of {couple.full_names}.\n{event.schedule_text}.\n{venue.name}, {venue.address}.\nMap: {venue.map_url}\nInvitation: {meta.site_url}",
+      "file_name": "walima-huzaifa-anabia.ics",
+      "uid": "walima-huzaifa-anabia-20270117@walima-invitation",
+      "reminders": ["-P1D", "-PT1H", "PT0S"],
+      "sequence": 1
+    }
+  },
+
+  "venue": {
+    "_help": "map_url is the Google Maps share link (opened by the buttons and the card's QR code). latitude and longitude give the directions and Apple Maps links. full_address goes into the calendar entry.",
+    "name": { "en": "Grand Palace", "ur": "گرینڈ پیلس" },
+    "city": { "en": "Karachi", "ur": "کراچی" },
+    "address": { "en": "Shahrah-e-Faisal, {venue.city}", "ur": "شاہراہِ فیصل، {venue.city}" },
+    "full_address": "Grand Palace, 42-1/C Main Shahrah-e-Faisal, Block 6 PECHS, Karachi, Pakistan",
+    "map_url": "https://maps.app.goo.gl/no3qevQeuReFauoh6",
+    "map_search": "Grand Palace, Shahrah-e-Faisal, Block 6 PECHS, Karachi",
+    "qr_search": "Grand Palace PECHS Karachi",
+    "latitude": 24.8621536,
+    "longitude": 67.0676295
+  },
+
+  "guest": {
+    "_help": "A personal link (made with host.html) carries the guest's name and a salutation code: m, f, mm or x. These are the words for each code. English uses no word for mm and x.",
+    "salutations": {
+      "m": { "en": "Mr", "ur": "محترم" },
+      "f": { "en": "Mrs", "ur": "محترمہ" },
+      "mm": { "en": "", "ur": "محترم و محترمہ", "optional": true },
+      "x": { "en": "", "ur": "محترم / محترمہ", "optional": true }
+    },
+    "default_salutation": "x"
+  },
+
+  "intro": {
+    "_help": "The envelope that opens first. letter_heading and seal_monogram are drawn in Urdu in both languages.",
+    "skip": { "en": "Skip", "ur": "آگے بڑھیں" },
+    "title": { "en": "An invitation for you", "ur": "آپ کے نام ایک دعوت نامہ" },
+    "envelope_label": { "en": "Valima Invitation", "ur": "دعوتِ ولیمہ" },
+    "guest_prefix": { "en": "For", "ur": "{guest.salutation}" },
+    "seal_label": { "en": "Open the invitation", "ur": "دعوت نامہ کھولیں" },
+    "letter_heading": "{hero.label}",
+    "seal_monogram": { "en": "", "ur": "ح ا", "optional": true },
+    "hint": { "en": "Tap the seal to open your invitation", "ur": "دعوت نامہ کھولنے کے لیے مہر کو چھوئیں" }
+  },
+
+  "banner": {
+    "_help": "Shown only inside apps such as Facebook or Instagram, where calendar files and maps do not open.",
+    "message": { "en": "For the calendar and map, open this page in your browser", "ur": "کیلنڈر اور نقشے کے لیے یہ صفحہ اپنے براؤزر میں کھولیں" },
+    "copy_link": { "en": "Copy link", "ur": "لنک کاپی کریں" },
+    "dismiss": { "en": "Dismiss", "ur": "بند کریں" }
+  },
+
+  "ui": {
+    "_help": "Small words on the top bar and the switches. language_names: each language's own name on the switch (the same in both languages). comma: the comma between the venue's name and address.",
+    "skip_link": { "en": "Skip to invitation", "ur": "دعوت نامے پر جائیں" },
+    "share": { "en": "Share", "ur": "بھیجیں" },
+    "language_label": { "en": "Language", "ur": "زبان" },
+    "theme_label": { "en": "Theme", "ur": "رنگ" },
+    "light": { "en": "Light", "ur": "روشن" },
+    "dark": { "en": "Dark", "ur": "تاریک" },
+    "language_names": { "en": "English", "ur": "اردو" },
+    "comma": { "en": ", ", "ur": "، " }
+  },
+
+  "hero": {
+    "_help": "The top of the page, inside the arch. bismillah is shown in Urdu in both languages.",
+    "bismillah": { "en": "", "ur": "باسمہٖ تعالیٰ", "optional": true },
+    "greeting": { "en": "Dear {guest.name}, Assalam Alaikum", "ur": "{guest.salutation} {guest.name}، السلام علیکم" },
+    "label": { "en": "Valima Reception", "ur": "بتقریب ولیمہ مسنونہ" },
+    "connector": { "en": "&", "ur": "ہمراہ" },
+    "open_timer": { "en": "Open the large timer", "ur": "بڑا ٹائمر کھولیں" },
+    "directions": { "en": "Get directions", "ur": "راستہ معلوم کریں" },
+    "add_to_calendar": { "en": "Add to calendar", "ur": "کیلنڈر میں شامل کریں" },
+    "see_location": { "en": "See location", "ur": "مقام دیکھیں" },
+    "scroll_cue": { "en": "Scroll down", "ur": "نیچے اسکرول کریں" }
+  },
+
+  "letter": {
+    "_help": "The invitation letter. In 'salutation', a new line (\\n) starts a new part of the line.",
+    "salutation": { "en": "Respected {guest.name_line}, Assalam Alaikum", "ur": "{guest.salutation} {guest.name_line}\nالسلام علیکم" },
+    "title": { "en": "The Valima Reception", "ur": "بتقریب ولیمہ مسنونہ" },
+    "lead": { "en": "Alhamdulillah! My dear grandson", "ur": "الحمدللہ! میرے پیارے پوتے" },
+    "connector": { "en": "with", "ur": "ہمراہ" },
+    "message": { "en": "Your presence and prayers at this blessed occasion will be a source of joy and honour for us.", "ur": "اس تقریبِ سعید میں آپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت و افتخار ہوں گی" }
+  },
+
+  "hosts": [
+    {
+      "title": { "en": "Awaiting you", "ur": "چشم براہ" },
+      "names": [
+        { "en": "Family and friends", "ur": "عزیز و اقارب" }
+      ]
+    },
+    {
+      "title": { "en": "Hoping for your presence", "ur": "متمنی شرکت" },
+      "names": [
+        { "en": "Mrs Dr S. M. Siddiq Chawla", "ur": "اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ" },
+        { "en": "Mrs Feroz Mehmood Plastic Walay", "ur": "اہلیہ فیروز محمود پلاسٹک والے" },
+        { "en": "Mr & Mrs Sheikh Muhammad Farrukh Chawla", "ur": "اہلیہ و جناب شیخ محمد فرخ چاؤلہ" }
+      ]
+    }
+  ],
+
+  "contacts": [],
+  "contact_texts": {
+    "_help": "Contacts appear under the hosts when the contact feature is on in site-theme.json and this list has someone. Each contact: { \"name\": { \"en\": \"\", \"ur\": \"\" }, \"phone\": \"+92 3xx xxxxxxx\", \"whatsapp\": \"+92 3xx xxxxxxx\" }. The RSVP button (feature 'rsvp') sends the first contact a WhatsApp message.",
+    "title": { "en": "Contact:", "ur": "برائے رابطہ:" },
+    "whatsapp": { "en": "WhatsApp", "ur": "واٹس ایپ" },
+    "call": { "en": "Call", "ur": "کال کریں" },
+    "rsvp": { "en": "Confirm attendance", "ur": "شرکت کی تصدیق کریں" },
+    "rsvp_message": { "en": "Assalam Alaikum! In Sha Allah we will attend the Valima on {event.date_line}.", "ur": "السلام علیکم! ان شاء اللہ ہم {event.date_line} کو ولیمہ کی تقریب میں شرکت کریں گے۔" }
+  },
+
+  "programme": {
+    "_help": "The programme section: date, times, place, the calendar and map tiles, and the notes. 'eyebrow' is the small word above the title (English only).",
+    "eyebrow": { "en": "Programme", "ur": "", "optional": true },
+    "title": { "en": "In Sha Allah", "ur": "پروگرام ان شاء اللہ تعالیٰ" },
+    "reminder_heading": { "en": "Reminder", "ur": "یاد دہانی" },
+    "scan_caption": { "en": "Scan with your phone camera", "ur": "کیمرے سے اسکین کریں" },
+    "tap_to_add": { "en": "Tap here to add", "ur": "شامل کرنے کے لیے یہاں دبائیں" },
+    "reminders_note": { "en": "Reminders 1 day before, 1 hour before and at the start", "ur": "یاد دہانی: ایک دن پہلے، ایک گھنٹہ پہلے اور عین وقت پر" },
+    "ios_hint": { "en": "On the next screen, tap “Add All”", "ur": "اگلی اسکرین پر «Add All» دبائیں" },
+    "location_heading": { "en": "Location", "ur": "مقام" },
+    "open_in_maps": { "en": "Open in Maps", "ur": "نقشے میں کھولیں" },
+    "directions": { "en": "Directions", "ur": "راستہ معلوم کریں" },
+    "apple_maps": { "en": "Apple Maps", "ur": "ایپل میپس" },
+    "show_qr": { "en": "Show QR codes (for another phone)", "ur": "کیو آر کوڈ دکھائیں (دوسرے فون کے لیے)" },
+    "hide_qr": { "en": "Hide QR codes", "ur": "کیو آر کوڈ چھپائیں" },
+    "calendar_qr_label": "Calendar QR code",
+    "map_qr_label": "Map QR code"
+  },
+
+  "card": {
+    "_help": "The card section of the invitation page. download_name is the file name when a guest saves the card picture.",
+    "heading": { "en": "Invitation card", "ur": "دعوتی کارڈ" },
+    "view_or_print": { "en": "View or print the full card", "ur": "مکمل کارڈ دیکھیں یا پرنٹ کریں" },
+    "print_badge": "PDF",
+    "save_image": { "en": "Save card image", "ur": "کارڈ کی تصویر محفوظ کریں" },
+    "share_picture": { "en": "Share the card picture", "ur": "کارڈ کی تصویر بھیجیں" },
+    "download_name": "walima-card-huzaifa-anabia.jpg"
+  },
+
+  "footer": {
+    "share": { "en": "Share invitation", "ur": "دعوت نامہ بھیجیں" },
+    "replay": { "en": "Open the envelope again", "ur": "لفافہ دوبارہ کھولیں" }
+  },
+
+  "dock": {
+    "_help": "The small bar at the bottom of phones while you scroll.",
+    "label": "Quick actions",
+    "calendar": { "en": "Calendar", "ur": "کیلنڈر" },
+    "directions": { "en": "Directions", "ur": "راستہ" },
+    "card": { "en": "Card", "ur": "کارڈ" }
+  },
+
+  "timer": {
+    "_help": "The countdown under the date, and the large timer that opens when it is tapped.",
+    "title": { "en": "Time until the Valima", "ur": "تقریب میں باقی وقت" },
+    "close": { "en": "Tap anywhere to close", "ur": "بند کرنے کے لیے کہیں بھی ٹیپ کریں" },
+    "tomorrow": { "en": "Tomorrow night, In Sha Allah", "ur": "کل رات، ان شاء اللہ" },
+    "today": { "en": "Tonight, In Sha Allah", "ur": "آج رات، ان شاء اللہ" },
+    "live": { "en": "The Valima is under way. Welcome!", "ur": "تقریب جاری ہے۔ خوش آمدید!" },
+    "past": { "en": "The Valima has concluded. Thank you for your presence and prayers.", "ur": "تقریب اختتام پذیر ہوئی۔ آپ کی شرکت اور دعاؤں کا شکریہ۔" },
+    "day": { "en": "day", "ur": "دن" },
+    "days": { "en": "days", "ur": "دن" },
+    "hour": { "en": "hour", "ur": "گھنٹہ" },
+    "hours": { "en": "hours", "ur": "گھنٹے" },
+    "minute": { "en": "minute", "ur": "منٹ" },
+    "minutes": { "en": "minutes", "ur": "منٹ" },
+    "second": { "en": "second", "ur": "سیکنڈ" },
+    "seconds": { "en": "seconds", "ur": "سیکنڈ" }
+  },
+
+  "calendar_sheet": {
+    "_help": "The 'Add to calendar' window. 'help' is the tip shown for each kind of phone or computer.",
+    "close_label": "Close",
+    "phone_calendar": { "en": "Phone calendar", "ur": "فون کا کیلنڈر" },
+    "phone_calendar_note": { "en": "Apple, Samsung, Google · with all three reminders", "ur": "ایپل، سام سنگ، گوگل · تینوں یاد دہانیوں کے ساتھ" },
+    "other_file": { "en": "Other (.ics file)", "ur": "دیگر (ics فائل)" },
+    "other_file_note": { "en": "For your calendar app · with all three reminders", "ur": "کیلنڈر ایپ کے لیے فائل · تینوں یاد دہانیوں کے ساتھ" },
+    "google": { "en": "Google Calendar", "ur": "گوگل کیلنڈر" },
+    "google_note": { "en": "Your usual reminder applies", "ur": "آپ کی معمول کی یاد دہانی لاگو ہوگی" },
+    "outlook": "Outlook.com",
+    "outlook_note": { "en": "Personal Outlook account", "ur": "ذاتی آؤٹ لک اکاؤنٹ" },
+    "office": "Outlook (Microsoft 365)",
+    "office_note": { "en": "Work or school account", "ur": "دفتری اکاؤنٹ" },
+    "help": {
+      "ios_safari": { "en": "Choose Phone calendar, then tap “Add All” on the next screen. All three reminders are included.", "ur": "فون کا کیلنڈر منتخب کریں، پھر اگلی اسکرین پر «Add All» دبائیں۔ تینوں یاد دہانیاں شامل ہو جائیں گی۔" },
+      "ios_other": { "en": "On iPhone, adding to Calendar works best in Safari. Copy the link and open it in Safari, or use Google Calendar.", "ur": "آئی فون پر کیلنڈر میں شامل کرنے کا بہترین طریقہ سفاری ہے۔ لنک کاپی کر کے سفاری میں کھولیں، یا گوگل کیلنڈر استعمال کریں۔" },
+      "android": { "en": "Tap Phone calendar. When the file opens, pick your calendar (Google or Samsung) and save. If it only downloads, open it from the notification.", "ur": "«فون کا کیلنڈر» دبائیں۔ فائل کھلنے پر اپنا کیلنڈر (گوگل یا سام سنگ) منتخب کر کے محفوظ کریں۔ اگر فائل صرف ڈاؤن لوڈ ہو تو نوٹیفکیشن سے کھولیں۔" },
+      "in_app": { "en": "This app can’t open calendar files. Copy the link and open it in Chrome or Safari, or use Google Calendar.", "ur": "یہ ایپ کیلنڈر فائل نہیں کھول سکتی۔ لنک کاپی کر کے کروم یا سفاری میں کھولیں، یا گوگل کیلنڈر استعمال کریں۔" },
+      "mac_safari": { "en": "Choose Phone calendar: the event is added to Calendar with all three reminders.", "ur": "«فون کا کیلنڈر» منتخب کریں؛ تقریب آپ کے کیلنڈر ایپ میں تینوں یاد دہانیوں کے ساتھ شامل ہو جائے گی۔" },
+      "desktop": { "en": "Phone calendar downloads a file. Open it to add the event, with its reminders, to your calendar app.", "ur": "«فون کا کیلنڈر» سے فائل ڈاؤن لوڈ ہوگی؛ اسے کھولیں تو تقریب آپ کے کیلنڈر میں یاد دہانیوں کے ساتھ شامل ہو جائے گی۔" }
+    }
+  },
+
+  "messages": {
+    "_help": "Short messages that pop up, and the text sent with the Share button.",
+    "copied": { "en": "Link copied", "ur": "لنک کاپی ہو گیا" },
+    "copy_failed": { "en": "Could not copy the link", "ur": "لنک کاپی نہیں ہو سکا" },
+    "card_copied": { "en": "Card image copied, paste it into a chat", "ur": "کارڈ کی تصویر کاپی ہو گئی، چیٹ میں پیسٹ کریں" },
+    "card_saved": { "en": "Card image saved", "ur": "کارڈ کی تصویر محفوظ ہو گئی" },
+    "share_again": { "en": "Card ready, tap Share again", "ur": "کارڈ تیار ہے، دوبارہ بھیجیں دبائیں" },
+    "share_text": { "en": "Valima Invitation: {couple.full_names}\n{event.date_line}\n{venue.name}, {venue.address}", "ur": "دعوتِ ولیمہ: {couple.full_names}\n{event.date_line}\n{venue.name}، {venue.address}" }
+  },
+
+  "card_page": {
+    "_help": "Texts printed on the card (card.html), which is always in Urdu. The card also uses the names, family lines, hosts, date, times, place and notes above. qr_caption: the words under the card's QR code, for each kind of link (see features.card_qr in site-theme.json); qr_label is read out by screen readers.",
+    "venue_prefix": { "en": "", "ur": "بمقام", "optional": true },
+    "qr_caption": {
+      "map": { "en": "Venue location", "ur": "لوکیشن کے لیے اسکین کریں" },
+      "site": { "en": "Online invitation", "ur": "آن لائن دعوت نامہ" },
+      "calendar": { "en": "Calendar reminder", "ur": "کیلنڈر یاد دہانی" }
+    },
+    "qr_label": {
+      "map": "QR code: venue location on Google Maps",
+      "site": "QR code: online invitation",
+      "calendar": "QR code: add to calendar"
+    }
+  },
+
+  "host_tool": {
+    "_help": "The WhatsApp message the family sends with each personal link (host.html). Words in curly brackets are filled in for each guest: {salute} salutation, {name} guest name, {names} the couple, {date}, {time}, {venue}, {link} the personal link. The family can also change the message in host.html itself; that copy is kept in their own browser.",
+    "message_template": {
+      "en": "Assalam Alaikum {salute} {name},\n\nYou are warmly invited to the Valima of {names}.\n{date}\n{time}\n{venue}\n\nYour invitation: {link}\n\nYour presence and prayers would mean a great deal to us.",
+      "ur": "السلام علیکم {salute} {name}،\n\n{names} کی تقریبِ ولیمہ میں آپ کو دعوت دی جاتی ہے۔\n{date}\n{time}\n{venue}\n\nدعوت نامہ: {link}\n\nآپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت ہوں گی۔"
+    }
+  }
+}

@@ -28,3 +28,6 @@ desktop.ini
 
 .vercel
 .env*
+
+# blue-green side-by-side screenshots (tools/compare-sites.mjs)
+.baseline/
