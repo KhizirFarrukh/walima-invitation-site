@@ -17,12 +17,9 @@ export const INK_BLOCKS = [
   ['bride', '.grp--couple > .person:last-child .person__name'],
   ['bride lineage', '.grp--couple > .person:last-child .lineage'],
   ['paragraph', '.para'],
-  ['hosts title 1', '.hosts__group:nth-child(1) .hosts__title'],
-  ['hosts name 1', '.hosts__group:nth-child(1) li'],
-  ['hosts title 2', '.hosts__group:nth-child(2) .hosts__title'],
-  ['hosts name 2', '.hosts__group:nth-child(2) li:nth-child(1)'],
-  ['hosts name 3', '.hosts__group:nth-child(2) li:nth-child(2)'],
-  ['hosts name 4', '.hosts__group:nth-child(2) li:nth-child(3)'],
+  // every host name on its own (the lists may grow; missing ones are skipped)
+  ...[1, 2].flatMap((g) => [[`hosts title ${g}`, `.hosts__group:nth-child(${g}) .hosts__title`],
+    ...Array.from({ length: 8 }, (_, i) => [`hosts ${g} name ${i + 1}`, `.hosts__group:nth-child(${g}) li:nth-of-type(${i + 1})`])]),
   ['double rule', '.rule2'],
   ['programme title', '.prog__head'],
   ['audience', '.prog__aud'],
@@ -31,8 +28,7 @@ export const INK_BLOCKS = [
   ['time 2', '.times__row:nth-child(2)'],
   ['venue', '.venue__name'],
   ['address', '.venue__addr'],
-  ['note 1', '.notes p:nth-child(1)'],
-  ['note 2', '.notes p:nth-child(2)'],
+  ...Array.from({ length: 4 }, (_, i) => [`note ${i + 1}`, `.notes p:nth-of-type(${i + 1})`]),
   ['qr', '.qr'],
 ];
 

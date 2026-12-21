@@ -110,7 +110,7 @@ instead of failing). Add one only with the owner's agreement.
 - **REQUIRED.** Relative paths only (the site must work in a sub-folder, as on GitHub Pages). Do not move or
   rename files without need. Keep code readable, with comments where they help.
 - **CRITICAL.** Never commit or publish the private files: `Scanned-Invitation.pdf`, `WhatsApp Image *.jpeg`,
-  `design-reference-ONLY-*`, `reference/finalized-draft-*`. `.vercelignore` is an allow-list (only `site/` and
+  `design-reference-ONLY-*`, `reference/finalized-draft-*`, `invitation_card.jpeg`. `.vercelignore` is an allow-list (only `site/` and
   `vercel.json` go online); keep it that way.
 
 ## 10. Accessibility and performance
@@ -182,3 +182,4 @@ Where one differs from a general rule above, **the owner's rule wins** (marked â
 |---|---|---|
 | 2026-12-13 | First version: general rules, blue-green releases, and rules S1â€“S17 from the owner's sessions. | Project owner (upgrade brief, `prompts/walima-site-upgrade-prompt.json`) |
 | 2026-12-13 | Section 12 step 2 and S6 relaxed: pushing `green` and tags to GitHub needs no OK; only changes to the live site (main, promotion, rollback) do. | Project owner (session, 13 December 2026) |
+| 2026-12-21 | `invitation_card.jpeg` (photo of the final printed card) added to the private files; it is the source for the card's wording. | Project owner (session, 21 December 2026) |

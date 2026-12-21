@@ -26,7 +26,7 @@
       "name": { "en": "Huzaifa Farrukh", "ur": "حذیفہ فرخ" },
       "short_name": { "en": "Huzaifa", "ur": "حذیفہ" },
       "lineage": [
-        { "en": "Son of Sheikh Muhammad Farrukh Chawla", "ur": "ولد شیخ محمد فرخ چاؤلہ" },
+        { "en": "Son of Sheikh Muhammad Farrukh Chawla", "ur": "فرزند شیخ محمد فرخ چاؤلہ" },
         { "en": "Grandson of Dr S. M. Siddiq Chawla (late)", "ur": "خلف ڈاکٹر ایس ایم صدیق چاؤلہ (مرحوم)" }
       ]
     },
@@ -58,8 +58,7 @@
     ],
     "schedule_text": { "en": "{event.schedule.0.label} {event.schedule.0.time}, {event.schedule.1.label} {event.schedule.1.time}", "ur": "{event.schedule.0.label} {event.schedule.0.time}، {event.schedule.1.label} {event.schedule.1.time}" },
     "notes": [
-      { "icon": "clock", "text": { "en": "We kindly request your cooperation in keeping to time.", "ur": "پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے" } },
-      { "icon": "no-camera", "text": { "en": "Kindly refrain from photographing or filming the bride.", "ur": "براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں" } }
+      { "icon": "no-camera", "text": { "en": "We request that you do not take photos of the bride, including on mobile phones.", "ur": "ہماری درخواست ہے دلہن کی تصاویر و موبائل فوٹوگرافی نہ کریں" } }
     ],
     "calendar": {
       "_help": "The calendar entry guests add (a .ics file, plus Google and Outlook links). There is no end time on purpose. reminders: P1D = 1 day before, PT1H = 1 hour before, PT0S = at the start. Raise 'sequence' by 1 whenever the date, time or place changes, so phones update an entry already added.",
@@ -147,14 +146,17 @@
     "title": { "en": "The Valima Reception", "ur": "بتقریب ولیمہ مسنونہ" },
     "lead": { "en": "Alhamdulillah! My dear grandson", "ur": "الحمدللہ! میرے پیارے پوتے" },
     "connector": { "en": "with", "ur": "ہمراہ" },
-    "message": { "en": "Your presence and prayers at this blessed occasion will be a source of joy and honour for us.", "ur": "اس تقریبِ سعید میں آپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت و افتخار ہوں گی" }
+    "message": { "en": "Your presence and prayers at this blessed occasion will be a source of joy and honour for us.", "ur": "اس تقریبِ سعید میں آپ کی شرکت اور دعائیں ہمارے لئے باعثِ مسرت و افتخار ہوں گی" }
   },
 
   "hosts": [
     {
       "title": { "en": "Awaiting you", "ur": "چشم براہ" },
       "names": [
-        { "en": "Family and friends", "ur": "عزیز و اقارب" }
+        { "en": "Mr & Mrs Shaheer-ul-Haq Chawla", "ur": "اہلیہ و شہیر الحق چاؤلہ" },
+        { "en": "Altaf Feroz and brothers", "ur": "الطاف فیروز و برادران" },
+        { "en": "Mr & Mrs Ata-ur-Rehman Baari", "ur": "اہلیہ و عطاء الرحمٰن باڑی" },
+        { "en": "Khizir Farrukh and brothers", "ur": "خضر فرخ و برادران" }
       ]
     },
     {
@@ -162,7 +164,7 @@
       "names": [
         { "en": "Mrs Dr S. M. Siddiq Chawla", "ur": "اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ" },
         { "en": "Mrs Feroz Mehmood Plastic Walay", "ur": "اہلیہ فیروز محمود پلاسٹک والے" },
-        { "en": "Mr & Mrs Sheikh Muhammad Farrukh Chawla", "ur": "اہلیہ و جناب شیخ محمد فرخ چاؤلہ" }
+        { "en": "Mr & Mrs Sheikh Muhammad Farrukh Chawla", "ur": "اہلیہ و شیخ محمد فرخ چاؤلہ" }
       ]
     }
   ],
@@ -276,7 +278,7 @@
     "guest_page_title": "دعوت نامہ · {guest.name}",
     "batch_title": "Valima cards ({count})",
     "batch_ready": { "en": "{count} cards ready · Print all", "ur": "{count} کارڈ تیار · سب پرنٹ کریں" },
-    "venue_prefix": { "en": "", "ur": "بمقام", "optional": true },
+    "venue_prefix": { "en": "", "ur": "بمقام:", "optional": true },
     "qr_caption": {
       "map": { "en": "Venue location", "ur": "لوکیشن کے لیے اسکین کریں" },
       "site": { "en": "Online invitation", "ur": "آن لائن دعوت نامہ" },
@@ -310,7 +312,7 @@
     "_help": "The WhatsApp message the family sends with each personal link (host.html). Words in curly brackets are filled in for each guest: {salute} salutation, {name} guest name, {names} the couple, {date}, {time}, {venue}, {link} the personal link. The family can also change the message in host.html itself; that copy is kept in their own browser.",
     "message_template": {
       "en": "Assalam Alaikum {salute} {name},\n\nYou are warmly invited to the Valima of {names}.\n{date}\n{time}\n{venue}\n\nYour invitation: {link}\n\nYour presence and prayers would mean a great deal to us.",
-      "ur": "السلام علیکم {salute} {name}،\n\n{names} کی تقریبِ ولیمہ میں آپ کو دعوت دی جاتی ہے۔\n{date}\n{time}\n{venue}\n\nدعوت نامہ: {link}\n\nآپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت ہوں گی۔"
+      "ur": "السلام علیکم {salute} {name}،\n\n{names} کی تقریبِ ولیمہ میں آپ کو دعوت دی جاتی ہے۔\n{date}\n{time}\n{venue}\n\nدعوت نامہ: {link}\n\nآپ کی شرکت اور دعائیں ہمارے لئے باعثِ مسرت ہوں گی۔"
     }
   }
 }

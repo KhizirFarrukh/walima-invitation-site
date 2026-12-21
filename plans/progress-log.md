@@ -247,3 +247,13 @@
   preview `walima-huzaifa-2027-git-green-kfcmp-x-d.vercel.app` (READY). On GREEN: `verify-prod` all checks passed
   (Vercel's preview toolbar script blocked by the CSP, preview only, now a note not a failure); BLUE vs GREEN
   screenshots identical: invitation 20/20, card 10/10, family tool 2/2. Waiting for the owner to promote.
+
+## 2026-12-21 — The final printed card — on GREEN
+- Source: `invitation_card.jpeg` (photo of the printed card; git-ignored). Texts changed in
+  `site/config/site-content.json`: four «چشم براہ» names, «اہلیہ و شیخ…» without «جناب», «فرزند», «لئے», «بمقام:», one
+  note (the bride-photo note in the printed wording; the punctuality note removed).
+- Card: host lists side by side (card and root card), so the seven names fit the square card; CD-14 ink checks pass.
+  The ink and spacing tools now find each `li`/`p` with `nth-of-type` (the `<template>` child had shifted them).
+- To confirm with the owner: English spellings of the four new names, and the reading «باڑی».
+- Results: check passes; unit 57/57; validate clean; e2e 841 passed / 202 skipped, 3 visual baselines updated
+  (card, programme en-light and ur-dark) and passing.

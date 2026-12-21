@@ -389,6 +389,7 @@ leaves the site's origin; the fonts are self-hosted.
 - `WhatsApp Image *.jpeg`
 - `design-reference-ONLY-*`, another family's card, used only as a style reference
 - `reference/finalized-draft-*`
+- `invitation_card.jpeg`, the photo of the final printed card
 
 **Deployment upload.** `.vercelignore` is an **allow-list**: `/*`, then `!/site`, `!/vercel.json`. The CLI uploads only
 the site.
@@ -676,13 +677,16 @@ These were confirmed by the owner. They are requirements, not oversights.
   - Huzaifa's grandfather in the host list is **Feroz Mehmood**: «اہلیہ فیروز محمود پلاسٹک والے» / "Mrs Feroz Mehmood
     Plastic Walay" ("Walay", not "Wale", since plan 15), corrected from "محمد / Muhammad" on 11 December 2026.
   - His paternal grandfather in the family line is Dr S. M. Siddiq Chawla (late).
-  - His father is **Sheikh Muhammad Farrukh Chawla**: the hosts line reads «اہلیہ و جناب شیخ محمد فرخ چاؤلہ» / "Mr &
-    Mrs Sheikh Muhammad Farrukh Chawla" (with «شیخ» / "Sheikh" since 11 December 2026), matching the lineage line
-    «ولد شیخ محمد فرخ چاؤلہ» / "Son of Sheikh Muhammad Farrukh Chawla".
+  - His father is **Sheikh Muhammad Farrukh Chawla**: the hosts line reads «اہلیہ و شیخ محمد فرخ چاؤلہ» / "Mr &
+    Mrs Sheikh Muhammad Farrukh Chawla", and the lineage line «فرزند شیخ محمد فرخ چاؤلہ» / "Son of Sheikh Muhammad
+    Farrukh Chawla" (both as on the final printed card, 21 December 2026).
+  - «چشم براہ» lists four names, as on the printed card: «اہلیہ و شہیر الحق چاؤلہ», «الطاف فیروز و برادران»,
+    «اہلیہ و عطاء الرحمٰن باڑی», «خضر فرخ و برادران». The English spellings of these four, and the reading «باڑی»,
+    wait for the owner's confirmation.
 - **Wording (plan 15):**
   - the title is «بتقریب ولیمہ مسنونہ»;
   - the times read «۱۰:۰۰ بجے شب», «۱۰:۳۰ بجے شب»;
-  - the venue on the card reads «بمقام گرینڈ پیلس»;
+  - the venue on the card reads «بمقام: گرینڈ پیلس»;
   - the card's QR caption is «لوکیشن کے لیے اسکین کریں»;
   - in English, **"Valima"** wherever a person reads it. The web address, file names (`walima-card.jpg`,
     `walima-huzaifa-anabia.ics`), the calendar UID and code names keep "walima", so links and QR codes already
@@ -694,8 +698,9 @@ These were confirmed by the owner. They are requirements, not oversights.
   - no converted local times;
   - the English date is always "17 January, 2027 (Sunday)";
   - the Urdu is «۱۷ جنوری ۲۰۲۷ء بروز اتوار», as on the printed card.
-- **Photography note concerns the bride:** "Kindly refrain from photographing or filming the bride." / «براہِ مہربانی
-  دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں».
+- **One note, about the bride**, worded as on the printed card: «ہماری درخواست ہے دلہن کی تصاویر و موبائل فوٹوگرافی نہ کریں» /
+  "We request that you do not take photos of the bride, including on mobile phones." The punctuality note is not on
+  the printed card and was removed on 21 December 2026.
 - **The card:**
   - square 1:1;
   - static: never changes with language or theme;

@@ -4,6 +4,29 @@ Plain list of changes, newest first. **AI agents: read [ai-agent-rules.md](ai-ag
 entry here after every change** (date, what changed in plain words, how it was tested). Releases (promotions from
 GREEN to the live BLUE site) also record the previous and new `blue-YYYY-MM-DD` tags.
 
+## 2026-12-21: The card and the site follow the final printed card (on GREEN, not live yet)
+
+The owner supplied a photo of the final printed card (`invitation_card.jpeg`, kept on this computer only). Changes:
+- «چشم براہ» / "Awaiting you" now lists the four names printed on the card instead of «عزیز و اقارب»:
+  «اہلیہ و شہیر الحق چاؤلہ» (Mr & Mrs Shaheer-ul-Haq Chawla), «الطاف فیروز و برادران» (Altaf Feroz and brothers),
+  «اہلیہ و عطاء الرحمٰن باڑی» (Mr & Mrs Ata-ur-Rehman Baari), «خضر فرخ و برادران» (Khizir Farrukh and brothers).
+  **The English spellings are drafts, and «باڑی» is read from the photo: both wait for the owner's check.**
+- «متمنی شرکت»: «اہلیہ و شیخ محمد فرخ چاؤلہ» (no «جناب»), as printed.
+- The groom's family line starts «فرزند» (was «ولد»); the paragraph has «ہمارے لئے» (was «لیے»); the card's venue
+  line reads «بمقام: گرینڈ پیلس».
+- One note only, as printed: «ہماری درخواست ہے دلہن کی تصاویر و موبائل فوٹوگرافی نہ کریں» / "We request that you do not
+  take photos of the bride, including on mobile phones." (English drafted). The punctuality note is gone (it is not
+  on the printed card).
+- Card layout: the two host lists stand side by side, as on the printed card (`site/card.html` and the root
+  `Walima Invitation Card.html`). The card picture, the preview, the link-preview picture and the PDFs are redrawn.
+- The card checks (`tools/check-card-ink.mjs`, `check-card-spacing.mjs`) now measure every host name and note on its
+  own; before, the list's `<template>` made them skip some names.
+- Tested on this computer: `check.mjs` passes (1 accepted warning); sync up to date; unit 57/57; validate clean;
+  browser suite 841 passed, 202 skipped by design, 3 failed only on the saved screenshots of the card and the
+  programme (expected), which were updated and pass. Live site vs this version: identical above the couple's
+  family lines in every language, theme and width; the differences are the intended ones (lineage, paragraph,
+  hosts, note, card picture).
+
 ## 2026-12-13: The site reads its words and looks from two JSON files (on GREEN, not live yet)
 
 - All words and event details are in `site/config/site-content.json` (English and Urdu pairs). All colours,

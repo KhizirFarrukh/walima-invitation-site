@@ -16,6 +16,8 @@ Scanned-Invitation.pdf
 WhatsApp Image *.jpeg
 design-reference-ONLY-*
 reference/finalized-draft-*
+#   - the photo of the final printed card (the source for the card's wording since 21 December 2026)
+invitation_card.jpeg
 
 # editor / OS / misc
 .claude/settings.local.json

@@ -80,11 +80,11 @@
   .para { font-size: calc(var(--u) * 1.75); font-weight: 600; line-height: 2.1; }
 
   /* میزبان ‖ پروگرام ‖ QR */
-  .lower { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr); align-items: center; column-gap: calc(var(--u) * 2); width: 100%; padding-block: calc(var(--u) * .6) calc(var(--u) * .9); border-top: max(1px, calc(var(--u) * .12)) solid var(--rule); border-bottom: max(1px, calc(var(--u) * .12)) solid var(--rule); }
+  .lower { display: grid; grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr); align-items: center; column-gap: calc(var(--u) * 2); width: 100%; padding-block: calc(var(--u) * .6) calc(var(--u) * .9); border-top: max(1px, calc(var(--u) * .12)) solid var(--rule); border-bottom: max(1px, calc(var(--u) * .12)) solid var(--rule); }
   .vrule { align-self: stretch; width: max(1px, calc(var(--u) * .12)); margin-block: calc(var(--u) * 1.4); background: var(--rule); }
 
-  .hosts { text-align: start; justify-self: center; }
-  .hosts__group + .hosts__group { margin-top: calc(var(--u) * .6); }
+  /* the two host lists side by side, as on the printed card */
+  .hosts { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start; column-gap: calc(var(--u) * 2); text-align: start; justify-self: stretch; }
   .hosts__title { font-size: calc(var(--u) * 1.7); font-weight: 700; line-height: 2; }
   .hosts__name { font-size: calc(var(--u) * 1.5); line-height: 2; white-space: nowrap; }
 
@@ -235,7 +235,7 @@
     <div class="couple">
       <div class="person">
         <div class="person__line"><span class="person__hon" data-content="couple.groom.honorific">عزیزم</span> <span class="person__name" data-content="couple.groom.name">حذیفہ فرخ</span></div>
-        <div class="person__lineage" data-content="couple.groom.lineage.0">ولد شیخ محمد فرخ چاؤلہ</div>
+        <div class="person__lineage" data-content="couple.groom.lineage.0">فرزند شیخ محمد فرخ چاؤلہ</div>
         <div class="person__lineage" data-content="couple.groom.lineage.1">خلف ڈاکٹر ایس ایم صدیق چاؤلہ (مرحوم)</div>
       </div>
       <div class="with"><span>ہمراہ</span></div>
@@ -247,20 +247,23 @@
     </div>
 
     <!-- دعوت -->
-    <div class="para" data-content="letter.message">اس تقریبِ سعید میں آپ کی شرکت اور دعائیں ہمارے لیے باعثِ مسرت و افتخار ہوں گی</div>
+    <div class="para" data-content="letter.message">اس تقریبِ سعید میں آپ کی شرکت اور دعائیں ہمارے لئے باعثِ مسرت و افتخار ہوں گی</div>
 
     <!-- میزبان ‖ پروگرام -->
     <div class="lower">
       <div class="hosts">
         <div class="hosts__group">
           <div class="hosts__title" data-content="hosts.0.title">چشم براہ</div>
-          <div class="hosts__name" data-content="hosts.0.names.0">عزیز و اقارب</div>
+          <div class="hosts__name" data-content="hosts.0.names.0">اہلیہ و شہیر الحق چاؤلہ</div>
+          <div class="hosts__name" data-content="hosts.0.names.1">الطاف فیروز و برادران</div>
+          <div class="hosts__name" data-content="hosts.0.names.2">اہلیہ و عطاء الرحمٰن باڑی</div>
+          <div class="hosts__name" data-content="hosts.0.names.3">خضر فرخ و برادران</div>
         </div>
         <div class="hosts__group">
           <div class="hosts__title" data-content="hosts.1.title">متمنی شرکت</div>
           <div class="hosts__name" data-content="hosts.1.names.0">اہلیہ ڈاکٹر ایس ایم صدیق چاؤلہ</div>
           <div class="hosts__name" data-content="hosts.1.names.1">اہلیہ فیروز محمود پلاسٹک والے</div>
-          <div class="hosts__name" data-content="hosts.1.names.2">اہلیہ و جناب شیخ محمد فرخ چاؤلہ</div>
+          <div class="hosts__name" data-content="hosts.1.names.2">اہلیہ و شیخ محمد فرخ چاؤلہ</div>
         </div>
       </div>
 
@@ -275,7 +278,7 @@
           <div class="times__row"><span class="times__label" data-content="event.schedule.1.label">عشائیہ</span><span class="leader"></span><span class="times__time" data-content="event.schedule.1.time">۱۰:۳۰ بجے شب</span></div>
         </div>
         <div class="venue">
-          <span class="venue__line"><span class="venue__at" data-content="card_page.venue_prefix">بمقام</span> <span class="venue__name" data-content="venue.name">گرینڈ پیلس</span></span>
+          <span class="venue__line"><span class="venue__at" data-content="card_page.venue_prefix">بمقام:</span> <span class="venue__name" data-content="venue.name">گرینڈ پیلس</span></span>
           <span class="venue__addr" data-content="venue.address">شاہراہِ فیصل، کراچی</span>
         </div>
       </div>
@@ -285,8 +288,7 @@
     <!-- اختتامی گزارشات -->
     <div class="group">
       <svg class="orn"><use href="#orn"/></svg>
-      <div class="notes" data-content="event.notes.0.text">پابندیٔ وقت کے لیے آپ سے تعاون کی درخواست ہے</div>
-      <div class="notes" data-content="event.notes.1.text">براہِ مہربانی دلہن کی تصاویر اور ویڈیوز بنانے سے اجتناب فرمائیں</div>
+      <div class="notes" data-content="event.notes.0.text">ہماری درخواست ہے دلہن کی تصاویر و موبائل فوٹوگرافی نہ کریں</div>
     </div>
 
   </div>
