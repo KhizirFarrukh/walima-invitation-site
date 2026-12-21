@@ -4,7 +4,15 @@ Plain list of changes, newest first. **AI agents: read [ai-agent-rules.md](ai-ag
 entry here after every change** (date, what changed in plain words, how it was tested). Releases (promotions from
 GREEN to the live BLUE site) also record the previous and new `blue-YYYY-MM-DD` tags.
 
-## 2026-12-21: The card and the site follow the final printed card (on GREEN, not live yet)
+## 2026-12-21: Release: GREEN promoted to the live site
+
+With the owner's yes, `main` was fast-forwarded from `5c5d96e` to `559be85` (the JSON template and blue-green batch
+and the final printed card batch below). Previous BLUE: `blue-2026-12-13`. New BLUE: `blue-2026-12-21`.
+- `npm run verify:prod` on https://walima-huzaifa-2027.vercel.app/: all 39 checks pass (headers, private files 404,
+  config files served fresh, envelope opens in Chromium and WebKit with no errors).
+- Every published file downloaded from the live address is byte-identical to `main`.
+
+## 2026-12-21: The card and the site follow the final printed card (live since the release above)
 
 The owner supplied a photo of the final printed card (`invitation_card.jpeg`, kept on this computer only). Changes:
 - «چشم براہ» / "Awaiting you" now lists the four names printed on the card instead of «عزیز و اقارب»:

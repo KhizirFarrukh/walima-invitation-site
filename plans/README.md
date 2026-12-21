@@ -30,8 +30,8 @@ A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **
 | 15 | [Card wording and even word spacing](15-card-wording-and-spacing.md) | 2026-12-11: «بتقریب ولیمہ مسنونہ» on one baseline; «بجے» after the times, «بمقام» before the venue; QR caption «لوکیشن کے لیے اسکین کریں»; even spacing between words, measured on the ink; the bismillah centred; the colon smaller than the zero; "Valima" and "Walay" in English. **Done** |
 | 16 | [Share the card picture, share also copies, faster loading](16-share-card-and-speed.md) | 2026-12-11: a Share button beside "Save card image" sends the card picture itself (e.g. into WhatsApp); the site's Share button also copies the link; the preview loads with the page behind a tiny blurred stand-in; fonts cached for a year, pictures for an hour. **Done** |
 | 17 | [Nothing touches the arch; one hero layout](17-hero-arch-clearance.md) | 2026-12-11: no focus ring around the names after the envelope; the arch keeps its proportions and the content keeps at least 12 px from its inner line; names on one line each, buttons in one column, the same layout in both languages and whether the web fonts have arrived or not. **Done** |
-| 18 | [JSON template, docs, blue-green releases](18-json-template-blue-green.md) | 2026-12-13: every word and setting moves to `site/config/site-content.json` and `site-theme.json`, read live by the page; `tools/check.mjs`; user, publishing, safe-update and good-to-know guides; AI-agent rules and prompts; changes go to GREEN before the live site. **On GREEN, awaiting promotion** |
-| 19 | [Final printed card](19-final-printed-card.md) | 2026-12-21: names, wording and the one note follow the printed card; the card becomes portrait 4:5 (8 × 10 in) with the host lists side by side and the date, times and venue at the bottom. **On GREEN, awaiting promotion** |
+| 18 | [JSON template, docs, blue-green releases](18-json-template-blue-green.md) | 2026-12-13: every word and setting moves to `site/config/site-content.json` and `site-theme.json`, read live by the page; `tools/check.mjs`; user, publishing, safe-update and good-to-know guides; AI-agent rules and prompts; changes go to GREEN before the live site. **Live (2026-12-21)** |
+| 19 | [Final printed card](19-final-printed-card.md) | 2026-12-21: names, wording and the one note follow the printed card; the card becomes portrait 4:5 (8 × 10 in) with the host lists side by side and the date, times and venue at the bottom. **Live (2026-12-21)** |
 
 | — | [Progress log](progress-log.md) | What was built, changes from the plan, test results, open items |
 
@@ -69,5 +69,5 @@ See [10-open-questions.md](10-open-questions.md). In short: **real date/times, v
 | 7 | QA, polish & docs | ✅ Done (Chromium, WebKit, Firefox, Edge; README editing guide; screenshot baselines) |
 | 8 | Deploy & verify | ✅ Live; pushes deploy; `npm run verify:prod` passes. Real phones: [checklist](real-device-checklist.md) for you |
 | 9 | English default, language switch, dark mode | ✅ Done ([11](11-language-and-theme.md)) |
-| 10 | JSON template, docs, blue-green releases | 🟩 On GREEN, waiting for the owner to promote ([18](18-json-template-blue-green.md)) |
-| 11 | Final printed card | 🟩 On GREEN, waiting for the owner to promote ([19](19-final-printed-card.md)) |
+| 10 | JSON template, docs, blue-green releases | ✅ Live 2026-12-21, tag `blue-2026-12-21` ([18](18-json-template-blue-green.md)) |
+| 11 | Final printed card | ✅ Live 2026-12-21, tag `blue-2026-12-21` ([19](19-final-printed-card.md)) |

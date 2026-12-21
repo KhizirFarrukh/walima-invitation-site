@@ -271,3 +271,5 @@
   GREEN vs local identical (index 20/20, card 10/10, host 2/2). Found and fixed: verify-prod's share-link visit was
   cut off by the next navigation (WebKit logged it as an error). Noted: many runs in a row trip Vercel's bot
   challenge on the preview (403, clears in about 10 minutes); BLUE fails the config checks until the template is live.
+- Released 21 December 2026: `main` fast-forwarded to `559be85` with the owner's yes; live verify-prod 39/39; live files
+  byte-identical to `main`; new BLUE tag `blue-2026-12-21` (previous `blue-2026-12-13`).

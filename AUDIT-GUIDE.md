@@ -12,8 +12,8 @@
 
 Every statement here points to a file, a command or a test ID, so it can be verified rather than taken on trust.
 
-**State described.** The `green` branch as of 13 December 2026 (plan 18: the JSON template). Until it is promoted,
-the live site (`main`, tag `blue-2026-12-13`) is the state before plan 18, with the old `event.config.json`.
+**State described.** The live site as of 21 December 2026 (`main` = `green`, tag `blue-2026-12-21`): the JSON
+template (plan 18) and the final printed card (plan 19). The version before them is tagged `blue-2026-12-13`.
 
 ---
 
@@ -656,7 +656,8 @@ failures.
    Many quick runs in a row can trip Vercel's firewall: the preview then answers 403 with "Vercel Security Checkpoint"
    (`X-Vercel-Mitigated: challenge`). Wait about ten minutes and run once more; it is not a fault of the site. Until
    the JSON-template batch is live, `verify:prod` on BLUE reports the two `/config/*.json` checks and the browser
-   visits as failed (BLUE has no config files yet); everything else passes.
+   visits as failed (BLUE has no config files yet); everything else passes. (That applied to `blue-2026-12-13`;
+   since `blue-2026-12-21` the live site has the config files and passes every check.)
 6. With the owner's explicit yes for this promotion: fast-forward `main` to `green` and push `main`.
 7. Run `npm run verify:prod` on the live address; tag the new BLUE; add a release entry to `CHANGELOG.md`.
 
