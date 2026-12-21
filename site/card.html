@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl" data-paper="square">
+<html lang="ur" dir="rtl" data-paper="card">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,7 +48,7 @@
 @font-face { font-family: 'CG Fallback Times'; font-weight: 600 800; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'); size-adjust: 88%; }
 /* fonts:end */
 </style>
-<style id="page-size">@page { size: 203.2mm 203.2mm; margin: 0; }</style>
+<style id="page-size">@page { size: 203.2mm 254mm; margin: 0; }</style>
 <style>
 @layer reset, tokens, base, toolbar, card, print;
 
@@ -171,27 +171,23 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 @layer card {
-  /* Square artboard (1:1, like a classic Pakistani invitation card).
+  /* Portrait artboard (4:5, 8 × 10 in, the shape of the printed card; it was square before).
      1u = 1% of the card width: 2.03 mm on the 8-inch print size. */
   .sheet { position: relative; inline-size: min(100%, 203.2mm); container-type: inline-size; }
-  /* type scale, sizes on the 8-inch card (the text inside .content is drawn at 0.9 of these, see .content):
-     xs 8.2pt · s 9.5pt · m 11.1pt · l 13.2pt · xl 16.7pt · venue 18.4pt · display 28.8pt
-     (checked for ink clearance by tools/check-card-ink.mjs: Nastaliq and Amiri reach well beyond their line boxes).
-     Declared on .card and again on .content, so each uses its own --u. */
-  .card, .card .content {
+  .card {
+    --u: 1cqi;
+    /* type scale, sizes on the 8-inch-wide card:
+       xs 8.2pt · s 9.5pt · m 11.1pt · l 13.2pt · xl 16.7pt · venue 18.4pt · display 28.8pt
+       (checked for ink clearance by tools/check-card-ink.mjs: Nastaliq and Amiri reach well beyond their line boxes) */
     --fs-xs: calc(var(--u) * 1.42); --fs-s: calc(var(--u) * 1.65); --fs-m: calc(var(--u) * 1.92);
     --fs-l: calc(var(--u) * 2.3); --fs-xl: calc(var(--u) * 2.9); --fs-venue: calc(var(--u) * 3.2); --fs-display: calc(var(--u) * 5);
-  }
-  .card {
-    --u0: 1cqi; /* 1% of the card width */
-    --u: var(--u0);
-    position: relative; inline-size: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+    position: relative; inline-size: 100%; aspect-ratio: 4 / 5; overflow: hidden;
     background: var(--ivory); color: var(--ink-900);
     box-shadow: 0 1px 2px rgb(31 26 18 / .08), 0 18px 50px rgb(31 26 18 / .18);
     font-family: var(--font-ur); font-size: var(--fs-m); line-height: 2;
     direction: rtl; text-align: center;
   }
-  .no-cq .card { --u0: calc(var(--card-w, 768px) / 100); }
+  .no-cq .card { --u: calc(var(--card-w, 768px) / 100); }
 
   /* frame: gold rule + inner hairline, rosettes at the corners, vines in the top corners */
   .frame { position: absolute; inset: calc(var(--u) * 2); border: calc(var(--u) * .38) solid var(--gold-500); pointer-events: none; }
@@ -205,36 +201,34 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .vine--a { inset-block-start: calc(var(--u) * 3.2); inset-inline-start: calc(var(--u) * 3.2); }
   .vine--b { inset-block-start: calc(var(--u) * 3.2); inset-inline-end: calc(var(--u) * 3.2); transform: scaleX(-1); }
 
-  /* the text block: everything inside is drawn at 0.9 scale (--u), so the printed card's layout (hosts, then the
-     programme at the bottom) fits the square; the box itself is measured in card units (--u0) */
-  .content { --u: calc(var(--u0) * .9); position: absolute; inset: calc(var(--u0) * 4.5) calc(var(--u0) * 6) calc(var(--u0) * 4.1); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .content { position: absolute; inset: calc(var(--u) * 4.5) calc(var(--u) * 6) calc(var(--u) * 4.1); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
   .grp { display: flex; flex-direction: column; align-items: center; inline-size: 100%; }
   [contenteditable="true"] { outline: 1px dashed rgb(201 162 74 / .6); outline-offset: 2px; border-radius: 2px; }
   [contenteditable="true"]:focus { outline: 2px solid var(--gold-500); background: rgb(243 230 196 / .35); }
 
   /* header */
-  .bismi { font-family: var(--font-ur-display); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.65; margin-block-start: calc(var(--u) * -.9); } /* ink centred between the frame and the greeting (CD-17) */
-  .salute { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * 1.4); inline-size: 100%; font-size: var(--fs-m); line-height: 1.9; margin-block-start: calc(var(--u) * .5); }
+  .bismi { font-family: var(--font-ur-display); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.65; margin-block-start: calc(var(--u) * -.65); } /* ink centred between the frame and the greeting (CD-17) */
+  .salute { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * 1.4); inline-size: 100%; font-size: var(--fs-m); line-height: 1.9; margin-block-start: calc(var(--u) * .4); }
   .salute__blank { flex: 0 1 calc(var(--u) * 32); min-inline-size: calc(var(--u) * 16); min-block-size: 1.3em; border-block-end: max(1px, calc(var(--u) * .14)) solid var(--ink-700); text-align: center; font-weight: 700; font-size: 1.05em; line-height: 2.2; color: var(--ink-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: flex-end; margin-block-end: .35em; }
   .salute__blank.has-name { border-block-end-style: dotted; padding-inline: .3em; }
   /* calligraphic title: «بتقریب ولیمہ مسنونہ» on one baseline, «ولیمہ» the large word */
   .title { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * .5); color: var(--emerald-900); font-weight: 400; margin-block: calc(var(--u) * .7) calc(var(--u) * -1); }
   .title span { font-family: var(--font-ur-display); }
   .title__a, .title__c { font-size: var(--fs-xl); line-height: 1.5; }
-  .title__b { font-size: calc(var(--fs-display) * 1.05); line-height: 1.55; }
+  .title__b { font-size: calc(var(--fs-display) * 1.15); line-height: 1.55; }
   .lead { font-size: var(--fs-l); color: var(--gold-text); font-weight: 600; line-height: 1.75; }
 
   /* couple */
   .person { display: grid; justify-items: center; }
   .person__name { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * 1.2); }
   .person__hon { font-size: var(--fs-m); color: var(--ink-700); font-family: var(--font-ur); }
-  .gold { font-family: var(--font-naskh); font-weight: 700; font-size: calc(var(--u) * 4.6); line-height: 1.35; color: var(--gold-ink);
+  .gold { font-family: var(--font-naskh); font-weight: 700; font-size: var(--fs-display); line-height: 1.35; color: var(--gold-ink);
     background: var(--foil); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-inline: .1em;
     /* gradient text is painted only inside the box: stretch the box over the tall letters and deep tails («خ», «ی»)
        with padding, and give the room back with negative margins so the layout does not move */
     padding-block: .3em .55em; margin-block: -.3em -.55em; }
-  .lineage { font-size: var(--fs-s); color: var(--ink-700); margin-block-start: calc(var(--u) * .45); line-height: 1.8; }
-  .with { font-family: var(--font-naskh); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.45; margin-block: calc(var(--u) * .6) calc(var(--u) * -.2); }
+  .lineage { font-size: var(--fs-s); color: var(--ink-700); margin-block-start: calc(var(--u) * .7); line-height: 1.8; }
+  .with { font-family: var(--font-naskh); font-size: var(--fs-l); color: var(--ink-700); line-height: 1.45; margin-block: calc(var(--u) * .2) calc(var(--u) * -.2); }
 
   .para { font-size: calc(var(--u) * 1.85); font-weight: 600; line-height: 1.9; max-inline-size: calc(var(--u) * 84); }
 
@@ -243,25 +237,25 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .lower { display: grid; justify-items: center; inline-size: 100%; }
   .hosts { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start; column-gap: calc(var(--u) * 2); text-align: start; justify-self: stretch; padding-inline: calc(var(--u) * 4); }
   .hosts__title { font-size: var(--fs-s); font-weight: 600; color: var(--gold-text); line-height: 2; margin-block-end: calc(var(--u) * .2); }
-  .hosts li { font-size: calc(var(--u) * 1.75); font-weight: 600; line-height: 2.55; white-space: nowrap; } /* Nastaliq lists need tall lines: چ and ٹ reach far */
-  .prog { display: grid; justify-items: center; }
-  .prog__head { font-family: var(--font-ur-display); font-weight: 400; font-size: calc(var(--u) * 2.5); line-height: 1.6; color: var(--emerald-900); white-space: nowrap; }
+  .hosts li { font-size: var(--fs-m); font-weight: 600; line-height: 2.55; white-space: nowrap; } /* Nastaliq lists need tall lines: چ and ٹ reach far */
+  .prog { display: grid; justify-items: center; margin-block-start: calc(var(--u) * 2.5); } /* clear space under the host lists */
+  .prog__head { font-family: var(--font-ur-display); font-weight: 400; font-size: var(--fs-xl); line-height: 1.65; color: var(--emerald-900); white-space: nowrap; }
   .prog__aud { font-size: var(--fs-s); color: var(--ink-700); line-height: 1.8; margin-block-start: calc(var(--u) * -.3); }
-  .prog__date { display: flex; align-items: flex-end; gap: calc(var(--u) * .8); font-size: var(--fs-l); font-weight: 700; line-height: 1.8; white-space: nowrap; }
+  .prog__date { display: flex; align-items: flex-end; gap: calc(var(--u) * .8); font-size: var(--fs-l); font-weight: 700; line-height: 2; white-space: nowrap; }
   .sanah { position: relative; display: inline-grid; justify-items: center; font-size: .62em; line-height: 1; padding-block-end: .55em; margin-inline: .1em; }
   .sanah__y { font-weight: 700; transform: translateY(-.1em); }
   .sanah svg { position: absolute; inset-inline: -.35em; inset-block-end: .05em; inline-size: calc(100% + .7em); block-size: .75em; color: var(--ink-900); overflow: visible; }
   .times { display: grid; margin-block-start: calc(var(--u) * -.3); }
-  .times__row { display: grid; grid-template-columns: auto calc(var(--u) * 7) auto; align-items: baseline; column-gap: calc(var(--u) * .9); font-size: var(--fs-m); line-height: 1.8; white-space: nowrap; }
+  .times__row { display: grid; grid-template-columns: auto calc(var(--u) * 7) auto; align-items: baseline; column-gap: calc(var(--u) * .9); font-size: var(--fs-m); line-height: 1.95; white-space: nowrap; }
   .times__label { text-align: start; min-inline-size: calc(var(--u) * 6.5); }
   .times__rule { block-size: 0; border-block-end: max(1px, calc(var(--u) * .14)) solid var(--ink-900); } /* a leader on the baseline, as on the family card */
   .times__time { font-weight: 700; }
   /* the Urdu zero «۰» is a dot: the colon is drawn smaller and lighter, so its two dots never read as zeros */
   .colon { font-size: .62em; font-weight: 400; position: relative; inset-block-start: -.2em; margin-inline: .1em; } /* inline: it must stay inside the number's left-to-right run */
-  .venue { display: grid; justify-items: center; margin-block-start: calc(var(--u) * .8); } /* room for the tall strokes of the venue name */
+  .venue { display: grid; justify-items: center; margin-block-start: calc(var(--u) * 1.5); } /* room for the tall strokes of the venue name */
   .venue__line { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * .6); }
   .venue__at { font-size: var(--fs-m); font-weight: 600; color: var(--ink-700); line-height: 1.6; }
-  .venue__name { font-family: var(--font-ur-display); font-size: calc(var(--u) * 2.8); line-height: 1.6; color: var(--ink-900); }
+  .venue__name { font-family: var(--font-ur-display); font-size: var(--fs-venue); line-height: 1.6; color: var(--ink-900); }
   .venue__addr { font-size: var(--fs-m); font-weight: 700; line-height: 1.8; margin-block-start: calc(var(--u) * -.3); }
   /* QR: a small extra tucked into the bottom corner, outside the reading flow */
   .qr { position: absolute; inset-inline-end: calc(var(--u) * 4.3); inset-block-end: calc(var(--u) * 4.4); display: grid; justify-items: center; margin: 0; }
@@ -272,7 +266,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .notes { display: grid; justify-items: center; padding-block-start: calc(var(--u) * .3); border-block-start: max(.5px, calc(var(--u) * .1)) solid var(--line); inline-size: 80%; }
   .notes p { font-size: var(--fs-xs); color: var(--ink-700); line-height: 2.2; }
 
-  /* trim marks (shown only when printing a square card on A4/Letter) */
+  /* trim marks (shown only when printing the card on A4, A5 or Letter) */
   .trim { position: absolute; inset: -5mm; pointer-events: none; display: none; }
   .trim i { position: absolute; inline-size: 5mm; block-size: 5mm; }
   .trim i::before, .trim i::after { content: ""; position: absolute; background: #000; }
@@ -293,14 +287,15 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     html, body { background: #fff !important; margin: 0; min-block-size: 0 !important; }
     .toolbar, .card-label, .screen-only { display: none !important; }
     .stage { display: flow-root; padding: 0; }
-    /* square page: the card keeps a 5 mm paper margin, so home printers never clip the frame */
+    /* 8 × 10 in page: the card keeps a 5 mm paper margin, so home printers never clip the frame */
     .sheet { inline-size: 203mm; padding: 5.2mm; box-sizing: border-box; margin: 0 auto; break-after: page; page-break-after: always; }
     .sheet:last-child { break-after: auto; page-break-after: auto; }
     html[data-paper="a4"] .sheet, html[data-paper="a5"] .sheet, html[data-paper="letter"] .sheet { padding: 0; }
     html[data-paper="a4"] .sheet, html[data-paper="letter"] .sheet { inline-size: 190mm; }
-    html[data-paper="a5"] .sheet { inline-size: 128mm; margin-block-start: 41mm; }
-    html[data-paper="a4"] .sheet { margin-block-start: 53.5mm; }
-    html[data-paper="letter"] .sheet { margin-block-start: 44.7mm; }
+    /* centred on the page: (page height − card height) / 2, the card being 5/4 of its width tall */
+    html[data-paper="a5"] .sheet { inline-size: 128mm; margin-block-start: 25mm; }
+    html[data-paper="a4"] .sheet { margin-block-start: 29.75mm; }
+    html[data-paper="letter"] .sheet { margin-block-start: 20.95mm; }
     html[data-paper="a4"] .trim, html[data-paper="a5"] .trim, html[data-paper="letter"] .trim { display: block; }
     .stage { opacity: 1 !important; }
     .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
@@ -359,7 +354,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   <div class="toolbar__group">
     <label class="tb-label" for="paper"><span data-ui="ur" data-content="card_page.toolbar.paper">کاغذ</span><span data-ui="en" lang="en" data-content="card_page.toolbar.paper" data-content-lang="en">Paper</span></label>
     <select class="tb-select" id="paper">
-      <option value="square" data-content="card_page.toolbar.paper_square">مربع ۸ انچ (پرنٹنگ پریس)</option>
+      <option value="card" data-content="card_page.toolbar.paper_card">۸ × ۱۰ انچ (پرنٹنگ پریس)</option>
       <option value="a4" data-content="card_page.toolbar.paper_a4">A4 (کاٹنے کے نشانات کے ساتھ)</option>
       <option value="a5" data-content="card_page.toolbar.paper_a5">A5 (کاٹنے کے نشانات کے ساتھ)</option>
       <option value="letter" data-content="card_page.toolbar.paper_letter">Letter (کاٹنے کے نشانات کے ساتھ)</option>
@@ -455,7 +450,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   </div>
 </main>
 
-<script type="application/json" id="event-data">{"ics":"walima-huzaifa-anabia.ics","cardQr":{"kind":"map","sample":false},"salutations":{"m":"محترم","f":"محترمہ","mm":"محترم و محترمہ","x":"محترم / محترمہ"},"defaultSalutation":"x","toolbarEn":{"paper_square":"Square 8 in (print shop)","paper_a4":"A4 (with trim marks)","paper_a5":"A5 (with trim marks)","paper_letter":"Letter (with trim marks)","image_hint":"The general card image (no name). For a copy with the guest’s name, use Print / PDF."},"texts":{"guestTitle":"دعوت نامہ · {guest.name}","batchTitle":"Valima cards ({count})","batchReady":{"ur":"{count} کارڈ تیار · سب پرنٹ کریں","en":"{count} cards ready · Print all"}}}</script>
+<script type="application/json" id="event-data">{"ics":"walima-huzaifa-anabia.ics","cardQr":{"kind":"map","sample":false},"salutations":{"m":"محترم","f":"محترمہ","mm":"محترم و محترمہ","x":"محترم / محترمہ"},"defaultSalutation":"x","toolbarEn":{"paper_card":"8 × 10 in (print shop)","paper_a4":"A4 (with trim marks)","paper_a5":"A5 (with trim marks)","paper_letter":"Letter (with trim marks)","image_hint":"The general card image (no name). For a copy with the guest’s name, use Print / PDF."},"texts":{"guestTitle":"دعوت نامہ · {guest.name}","batchTitle":"Valima cards ({count})","batchReady":{"ur":"{count} کارڈ تیار · سب پرنٹ کریں","en":"{count} cards ready · Print all"}}}</script>
 <script>
 (() => {
   'use strict';
@@ -743,16 +738,17 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   });
 
   /* paper size */
-  const PAGE = { square: '203.2mm 203.2mm', a4: 'A4 portrait', a5: 'A5 portrait', letter: 'letter portrait' };
+  const PAGE = { card: '203.2mm 254mm', a4: 'A4 portrait', a5: 'A5 portrait', letter: 'letter portrait' };
   const paper = $('#paper');
   function setPaper(p) {
-    if (!PAGE[p]) p = 'square';
+    if (p === 'square') p = 'card'; // the name before the card became 8 × 10 in (saved choices, old links)
+    if (!PAGE[p]) p = 'card';
     html.dataset.paper = p;
     paper.value = p;
     $('#page-size').textContent = `@page { size: ${PAGE[p]}; margin: 0; }`;
   }
   paper.addEventListener('change', () => { setPaper(paper.value); store.set('walima.paper', html.dataset.paper); });
-  setPaper((params.get('paper') || store.get('walima.paper') || 'square').toLowerCase());
+  setPaper((params.get('paper') || store.get('walima.paper') || 'card').toLowerCase());
 
   /* the general card image: share it on phones, download it elsewhere */
   const imageUrl = 'assets/walima-card.jpg';

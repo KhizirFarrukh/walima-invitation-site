@@ -87,13 +87,13 @@ test('AS-01…04 images: sizes and byte budgets', async () => {
   const og = await img('og-image.jpg');
   assert.deepEqual([og.width, og.height, og.format], [1200, 630, 'jpeg']);
   assert.ok(og.kb <= 250, `og-image ${og.kb} KB`);
-  // the card is square (plan update 2026-12-10), so its images are square too
+  // the card is 4:5 (8 × 10 in, the printed card's shape since 21 December 2026), and so are its images
   const prev = await img('card-preview.webp');
   assert.equal(prev.format, 'webp');
-  assert.equal(prev.width, prev.height);
+  assert.equal(prev.width * 5, prev.height * 4);
   assert.ok(prev.width >= 600 && prev.kb <= 80, `card-preview ${prev.width}px ${prev.kb} KB`);
   const card = await img('walima-card.jpg');
-  assert.equal(card.width, card.height);
+  assert.equal(card.width * 5, card.height * 4);
   assert.ok(card.width >= 2000, 'print-quality width (≥ 2000 px, 250 dpi at 8 in)');
   assert.ok(card.kb <= 700, `walima-card ${card.kb} KB`);
   const icon = await img('apple-touch-icon.png');

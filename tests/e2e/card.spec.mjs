@@ -1,4 +1,4 @@
-// CD-*: the square invitation card (site/card.html) and the root template card.
+// CD-*: the invitation card (site/card.html, 4:5) and the root template card (square).
 // PR-* and QR-04/05: the printed card, checked in the PDF itself (page size, fonts, gold frame,
 // blank safety margin, QR decoding from page renders).
 import { spawnSync } from 'node:child_process';
@@ -26,11 +26,11 @@ async function openCard(page, query = '') {
 
 
 test.describe('invitation card', () => {
-  test('CD-01 @layout loads without errors; square; nothing overflows, overlaps or leaves the frame', async ({ page }) => {
+  test('CD-01 @layout loads without errors; 4:5; nothing overflows, overlaps or leaves the frame', async ({ page }) => {
     await openCard(page);
     expect(await cardFit(page)).toEqual([]);
     const box = await page.locator('.card').boundingBox();
-    expect(Math.abs(box.width - box.height)).toBeLessThan(2); // square (the plan's A-series ratio was replaced by the square card)
+    expect(Math.abs(box.width * 1.25 - box.height)).toBeLessThan(2); // 4:5, 8 × 10 in (the shape of the printed card, 21 December 2026)
     expect(page.errors).toEqual([]);
   });
 
@@ -77,8 +77,8 @@ test.describe('invitation card', () => {
 
   test('CD-06 paper selector swaps the page size and is remembered; the URL wins', async ({ page }) => {
     await openCard(page);
-    expect(await page.locator('#paper option').evaluateAll((o) => o.map((x) => x.value))).toEqual(['square', 'a4', 'a5', 'letter']);
-    await expect(page.locator('html')).toHaveAttribute('data-paper', 'square');
+    expect(await page.locator('#paper option').evaluateAll((o) => o.map((x) => x.value))).toEqual(['card', 'a4', 'a5', 'letter']);
+    await expect(page.locator('html')).toHaveAttribute('data-paper', 'card');
     await page.locator('#paper').selectOption('a5');
     await expect(page.locator('html')).toHaveAttribute('data-paper', 'a5');
     expect(await page.locator('#page-size').textContent()).toContain('A5 portrait');
@@ -337,7 +337,7 @@ test.describe('root template card', () => {
 /* ================================================================ printing (Chromium PDFs) */
 // page size in pt, and the same page in CSS px (so the layout can be measured as printed)
 const PAPERS = {
-  square: { pt: [576, 576], id: 'PR-00' },
+  card: { pt: [576, 720], id: 'PR-00' },
   a4: { pt: [595, 842], id: 'PR-01' },
   a5: { pt: [420, 595], id: 'PR-02' },
   letter: { pt: [612, 792], id: 'PR-03' },

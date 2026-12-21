@@ -1,5 +1,5 @@
 // Builds the image assets from the real pages (run after `npm run sync`):
-//   site/assets/walima-card.jpg     full card image (2400 px) to save / forward on WhatsApp
+//   site/assets/walima-card.jpg     full card image (2400 × 3000 px, the card is 4:5) to save / forward on WhatsApp
 //   site/assets/card-preview.webp   preview shown on the invitation page (and its tiny stand-in in index.html)
 //   site/assets/og-image.jpg        1200x630 link preview (WhatsApp, iMessage…), kept under 250 KB
 //   site/assets/apple-touch-icon.png, favicon.svg
@@ -28,7 +28,7 @@ await new Promise((r) => setTimeout(r, 600));
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'msedge' }));
 try {
   // 1. card image
-  const ctx = await browser.newContext({ viewport: { width: 800, height: 900 }, deviceScaleFactor: 3 });
+  const ctx = await browser.newContext({ viewport: { width: 800, height: 1100 }, deviceScaleFactor: 3 });
   const page = await ctx.newPage();
   await page.goto(`http://localhost:${PORT}/card.html`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
@@ -39,15 +39,15 @@ try {
     && getComputedStyle(document.getElementById('stage')).opacity === '1', null, { timeout: 15000 });
   await page.waitForTimeout(200);
   const png = await page.locator('.card').screenshot({ animations: 'disabled' });
-  await sharp(png).resize(2400, 2400, { fit: 'cover' }).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(ASSETS, 'walima-card.jpg'));
-  await sharp(png).resize(720, 720).webp({ quality: 82 }).toFile(path.join(ASSETS, 'card-preview.webp'));
+  await sharp(png).resize(2400, 3000, { fit: 'cover' }).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(ASSETS, 'walima-card.jpg'));
+  await sharp(png).resize(720, 900).webp({ quality: 82 }).toFile(path.join(ASSETS, 'card-preview.webp'));
   // the blurred stand-in the preview frame shows until the picture arrives (plan 16)
   const indexPath = path.join(ROOT, 'site', 'index.html');
   writeFileSync(indexPath, writeLqip(readFileSync(indexPath, 'utf8'), await lqip(path.join(ASSETS, 'card-preview.webp'))));
   await ctx.close();
 
   // 2. Open Graph image
-  const cardData = `data:image/png;base64,${(await sharp(png).resize(860, 860).png().toBuffer()).toString('base64')}`;
+  const cardData = `data:image/png;base64,${(await sharp(png).resize(800, 1000).png().toBuffer()).toString('base64')}`;
   // the template names Google Fonts for previewing it on its own; here it uses the site's self-hosted copies of the
   // same fonts, served from the local server (no network needed)
   const og = readFileSync(path.join(ROOT, 'tools', 'templates', 'og.html'), 'utf8').replace('CARD_SRC', cardData)

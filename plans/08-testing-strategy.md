@@ -318,7 +318,7 @@ Tags: **[Q]** included in the `@quick` inner-loop run.
 | RD-15 | Instagram/Facebook (optional) | Open the link there | Banner shows; "Copy link" works |
 | RD-16 | Android + iPhone | Share button | Share sheet → WhatsApp works |
 | RD-17 | Android + iPhone | WhatsApp/Call/RSVP buttons | Right apps, prefilled text |
-| RD-18 | Desktop Chrome/Edge | Print card on paper (square 8 × 8 in, or A4 with trim marks) | Colours, border, fonts correct; 1 page; corner QR scans to the venue on Google Maps |
+| RD-18 | Desktop Chrome/Edge | Print card on paper (8 × 10 in, or A4 with trim marks) | Colours, border, fonts correct; 1 page; corner QR scans to the venue on Google Maps |
 | RD-19 | iPhone | Card → Print → Save PDF | Looks right |
 
 **Results template** (filled in `plans/progress-log.md`):

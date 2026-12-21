@@ -11,7 +11,7 @@
 | Area | Result |
 |---|---|
 | Invitation page (`site/index.html`) | Envelope intro (wax seal, flap, letter), hero with arch and gold Amiri names, full letter, programme, countdown with upcoming / tomorrow / today / live / past states, local-time hint abroad, calendar sheet with platform routing, maps buttons, QR tiles (collapsed on phones), card promo, share, dock on phones, Urdu/English. |
-| Card (`site/card.html`) | **Square** card in the reference's style (stacked calligraphic title, gold names, kashida ہمراہ, sanah year, ruled times, ‖ rules, two-column hosts). Prints 8 × 8 in, or on A4/Letter with trim marks; personalised and batch modes; edit mode. |
+| Card (`site/card.html`) | **Portrait 4:5** card (square until 2026-12-21) in the reference's style (stacked calligraphic title, gold names, kashida ہمراہ, sanah year, ruled times, ‖ rules, two-column hosts). Prints 8 × 10 in, or on A4/A5/Letter with trim marks; personalised and batch modes; edit mode. |
 | Root template card | `Walima Invitation Card.html` keeps your template's look, reworked into a wide square: couple side by side, hosts ‖ programme, corner QR. Prints on one 8 × 8 in page. |
 | Host tool (`site/host.html`) | Single and bulk invites, salutation detection, WhatsApp links (Pakistani numbers converted), editable templates, sent ticks, CSV export (BOM, formula-safe), print all cards, placeholder-URL warning. |
 | Tooling | `sync` (config → pages, `.ics`, QR), `images`, `pdf`, `shots`, dev server with production headers. |
@@ -260,3 +260,6 @@
 - Follow-up (owner, 21 December 2026): "Atta Ur Rehman Barry" in English; the lone note spans the full width on the
   site; the card's programme moved to the bottom, under the side-by-side host lists, as on the printed card (text
   inside the card at 0.9 scale via `--u` on `.content`, box in card units `--u0`). Root card restacked the same way.
+- Second follow-up (owner, 21 December 2026): more space above and below the host lists; the owner allowed a taller
+  card. `card.html` is now 4:5 (8 × 10 in, paper value `card`, `square` kept as an alias) with the original text
+  sizes; the 0.9 text scale is gone. Images 2400 × 3000 / 720 × 900, og tile 400 × 500, LQIP 24 × 30.

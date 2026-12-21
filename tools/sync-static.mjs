@@ -282,7 +282,7 @@ function pageData(ctx, page) {
   const sal = (lang) => Object.fromEntries(Object.keys(content.guest.salutations).map((k) => [k, textAt(content, `guest.salutations.${k}`, lang)]));
   if (page === 'card') {
     const tb = content.card_page?.toolbar || {};
-    const toolbarEn = Object.fromEntries(['paper_square', 'paper_a4', 'paper_a5', 'paper_letter', 'image_hint'].filter((k) => tb[k]).map((k) => [k, textAt(content, `card_page.toolbar.${k}`, 'en')]));
+    const toolbarEn = Object.fromEntries(['paper_card', 'paper_a4', 'paper_a5', 'paper_letter', 'image_hint'].filter((k) => tb[k]).map((k) => [k, textAt(content, `card_page.toolbar.${k}`, 'en')]));
     // texts the card script fills in itself ({count}: number of cards; {guest.name}: the guest)
     const texts = { guestTitle: textAt(content, 'card_page.guest_page_title', 'ur'), batchTitle: textAt(content, 'card_page.batch_title', 'ur'), batchReady: both('card_page.batch_ready') };
     return { ics: d.icsPath, cardQr: { kind: d.cardQr.kind, sample: d.cardQr.sample }, salutations: sal('ur'), defaultSalutation: content.guest.default_salutation, toolbarEn, texts };

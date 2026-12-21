@@ -31,6 +31,7 @@ A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **
 | 16 | [Share the card picture, share also copies, faster loading](16-share-card-and-speed.md) | 2026-12-11: a Share button beside "Save card image" sends the card picture itself (e.g. into WhatsApp); the site's Share button also copies the link; the preview loads with the page behind a tiny blurred stand-in; fonts cached for a year, pictures for an hour. **Done** |
 | 17 | [Nothing touches the arch; one hero layout](17-hero-arch-clearance.md) | 2026-12-11: no focus ring around the names after the envelope; the arch keeps its proportions and the content keeps at least 12 px from its inner line; names on one line each, buttons in one column, the same layout in both languages and whether the web fonts have arrived or not. **Done** |
 | 18 | [JSON template, docs, blue-green releases](18-json-template-blue-green.md) | 2026-12-13: every word and setting moves to `site/config/site-content.json` and `site-theme.json`, read live by the page; `tools/check.mjs`; user, publishing, safe-update and good-to-know guides; AI-agent rules and prompts; changes go to GREEN before the live site. **On GREEN, awaiting promotion** |
+| 19 | [Final printed card](19-final-printed-card.md) | 2026-12-21: names, wording and the one note follow the printed card; the card becomes portrait 4:5 (8 × 10 in) with the host lists side by side and the date, times and venue at the bottom. **On GREEN, awaiting promotion** |
 
 | — | [Progress log](progress-log.md) | What was built, changes from the plan, test results, open items |
 
@@ -43,7 +44,7 @@ A mobile-first, static website (HTML with embedded CSS/JS) that opens with an **
 3. **Calendar = a standard `.ics` file with 3 reminders**, which now works with Apple, Samsung *and* Google calendars on phones. The **calendar QR points to the site's `?cal` route**, which adapts to the guest's phone and explains the next tap. A Google Calendar link is offered as an alternative.
 4. **The map QR is the Google Maps link itself.** Buttons open the Maps app on phones and a new tab on desktop. Apple Maps is offered on Apple devices.
 5. **Design:** "Ivory, Gold & Emerald", extending your card's look. Urdu-first (Nastaliq) with an English toggle. Calm, purposeful motion (14 listed animations, nothing else). Reduced-motion support.
-6. **Card:** a **square (1:1)** card in the design reference's style, printing 8 × 8 in (or on A4/Letter with trim marks), with **one small corner QR** to the venue and the guest's name filled in. *(Updated: originally an A4 artboard with two QR codes.)*
+6. **Card:** a **portrait 4:5** card (square until 2026-12-21) in the design reference's style, printing 8 × 10 in (or on A4/Letter with trim marks), with **one small corner QR** to the venue and the guest's name filled in. *(Updated: originally an A4 artboard with two QR codes.)*
 7. **Extras:** personalised links + host tool for WhatsApp sending and batch printing, countdown with day-of/after states, local-time hint for overseas guests, share button, WhatsApp/Call contact, WhatsApp link preview image.
 8. **Testing:** automated on Chromium/WebKit/Firefox/Edge across phone, tablet and desktop sizes (calendar file validation, routing per device, two QR decoders, PDF page checks, accessibility), plus a precise real-device checklist for your phones.
 
@@ -69,3 +70,4 @@ See [10-open-questions.md](10-open-questions.md). In short: **real date/times, v
 | 8 | Deploy & verify | ✅ Live; pushes deploy; `npm run verify:prod` passes. Real phones: [checklist](real-device-checklist.md) for you |
 | 9 | English default, language switch, dark mode | ✅ Done ([11](11-language-and-theme.md)) |
 | 10 | JSON template, docs, blue-green releases | 🟩 On GREEN, waiting for the owner to promote ([18](18-json-template-blue-green.md)) |
+| 11 | Final printed card | 🟩 On GREEN, waiting for the owner to promote ([19](19-final-printed-card.md)) |

@@ -56,7 +56,7 @@ A wedding-reception (Valima) invitation for **Huzaifa Farrukh & Anabia Salman**.
 | Deliverable | File | Audience |
 |---|---|---|
 | The invitation site | `site/index.html` | Guests, opened from a WhatsApp link. English by default, Urdu on a switch. Dark theme by default, light on a switch. |
-| The printable card | `site/card.html` | A square Urdu card for the printing press or a home printer. It can be personalised with a guest's name. |
+| The printable card | `site/card.html` | An Urdu card (4:5, 8 × 10 in, laid out like the printed card) for the printing press or a home printer. It can be personalised with a guest's name. |
 | The host tool | `site/host.html` | The family, to make personal links and WhatsApp messages and to print one card per guest. |
 | A standalone card template | `Walima Invitation Card.html` (repository root) | A self-contained file of the card for local use. It is **not deployed**. |
 | Calendar file | `site/walima-huzaifa-anabia.ics` | Generated. Three reminders. |
@@ -128,7 +128,7 @@ tools/
   fetch-fonts.mjs        downloads the woff2 subsets once (OFL fonts) and writes fonts.css
   make-images.mjs        renders the card picture, preview, link-preview image and icons from the real pages
   templates/og.html      the 1200 × 630 link-preview layout (bound to the JSON like the pages)
-  print-pdf.mjs          print PDFs: 8 × 8 in, A4, A5, Letter with trim marks, and the root template
+  print-pdf.mjs          print PDFs: 8 × 10 in, A4, A5, Letter with trim marks, and the root template (8 × 8 in)
   check-card-fit.mjs     box-based card layout check (overflow, overlap, frame)
   check-card-ink.mjs     pixel-based card check: measured clear space between the inked letters of each line
   compare-sites.mjs      side-by-side screenshots and pixel diff of two addresses (BLUE vs GREEN)
@@ -291,10 +291,10 @@ and the pictures (step 3).
 
 ### 6.2 `site/card.html`: the printable card
 
-- **Static by decision.** The same square Urdu card in every site language and theme (LG-10, VR-01).
+- **Static by decision.** The same Urdu card in every site language and theme (LG-10, VR-01).
 - **Layout.** All sizes are in card units: `--u` = 1% of the card width. The card is identical at any screen width
   and in print.
-- **Paper.** A selector offers 8 × 8 in (press) or A4 / A5 / Letter with trim marks. The choice is remembered, and
+- **Paper.** A selector offers 8 × 10 in (print shop, the default; value `card`, `square` still accepted) or A4 / A5 / Letter with trim marks. The choice is remembered, and
   `?paper=` wins (CD-06). Print waits for the Urdu fonts to load (CD-12).
 - **Personalisation.** `?to=` writes the guest's name on the greeting line; a long name is shrunk to fit (CD-04, CD-05).
 - **Batch printing.** `?batch=` prints one page per guest; it is created by the host tool (CD-08, PR-07).
@@ -702,7 +702,8 @@ These were confirmed by the owner. They are requirements, not oversights.
   "We request that you do not take photos of the bride, including on mobile phones." The punctuality note is not on
   the printed card and was removed on 21 December 2026.
 - **The card:**
-  - square 1:1;
+  - 4:5 (8 × 10 in), laid out like the final printed card: the host lists side by side, then the programme at the
+    bottom (square until 21 December 2026; the root template card stays square);
   - static: never changes with language or theme;
   - its QR code is a small corner accessory, never a focal element.
 - **QR codes:** the smallest version that fits (1, 2, else 3), with the strongest error correction at that version.
@@ -761,8 +762,8 @@ Each line: what to check → how → expected result.
 - [ ] HTML validity → `npm run validate` → no errors.
 - [ ] Accessibility → A11Y-01…05 and TH-03 pass; DS-01 contrast passes in both themes.
 - [ ] Card print quality → `npm run pdf`, then
-  `.venv/Scripts/python tests/lib/pdf_probe.py artifacts/print/walima-card-square.pdf artifacts/pdf-probe` → JSON with
-  one page of 576 × 576 pt (8 × 8 in) and the Urdu fonts listed as embedded.
+  `.venv/Scripts/python tests/lib/pdf_probe.py artifacts/print/walima-card-card.pdf artifacts/pdf-probe` → JSON with
+  one page of 576 × 720 pt (8 × 10 in) and the Urdu fonts listed as embedded.
 - [ ] Visual review → `npm run shots` → `artifacts/shots/*.png`. These include the light and dark pages, the
   envelope, the card and the host tool.
 

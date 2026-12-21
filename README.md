@@ -4,7 +4,7 @@
 > CLI and GitHub Copilot are pointed there by `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` and
 > `.github/copilot-instructions.md`.)
 
-A wedding invitation website in **English and Urdu**, with a printable square card and a private tool for sending
+A wedding invitation website in **English and Urdu**, with a printable Urdu card and a private tool for sending
 personal links. It is a **reusable template**: every word, date, colour and on/off switch lives in two JSON files,
 so you can make it yours without touching the HTML.
 
@@ -69,7 +69,7 @@ Keys starting with `_` (like `_help`) are notes for you; the site ignores them. 
 | Page | What it is |
 |---|---|
 | `site/index.html` | The invitation guests open: an envelope intro, the full text in **English or Urdu** (switch at the top; English first), light or dark theme, a countdown (tap for a big timer), **Add to calendar** (a `.ics` file with reminders), **Directions**, QR codes, a preview of the card with **Save card image** and **PDF**, and **Share**. |
-| `site/card.html` | The printable **square Urdu card**: 8 × 8 in for the press, or A4 / A5 / Letter with trim marks. It can carry the guest's name. It does not change with the site's language or theme. |
+| `site/card.html` | The printable **Urdu card** (4:5, laid out like the printed card): 8 × 10 in for the press, or A4 / A5 / Letter with trim marks. It can carry the guest's name. It does not change with the site's language or theme. |
 | `site/host.html` | A **private** tool for the family: personal links, WhatsApp messages, bulk lists with "sent" ticks, CSV export, printing all cards. Not linked from the invitation. |
 | `site/config/` | The two JSON files and their schemas. |
 | `site/walima-huzaifa-anabia.ics` | The calendar file behind **Add to calendar** (generated). |

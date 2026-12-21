@@ -28,7 +28,7 @@ Mark each row ✅ (works), ❌ (wrong: add a note and a screenshot) or — (not 
 | RD-15 | Instagram / Facebook (optional) | Open the link inside the app | A banner suggests opening in the browser; "Copy link" works | | |
 | RD-16 | Android + iPhone | **Share** button | Toast "Link copied"; the share sheet opens; WhatsApp works; pasting in a chat gives the link | | |
 | RD-17 | Android + iPhone | Card → **Image** | Share sheet with the card picture (or it downloads) | | |
-| RD-18 | Computer · Chrome / Edge | Card → **Print / PDF**, paper square (8 × 8 in) or A4 | One page, colours and gold frame right, fonts right; the QR scans | | |
+| RD-18 | Computer · Chrome / Edge | Card → **Print / PDF**, paper 8 × 10 in or A4 | One page, colours and gold frame right, fonts right; the QR scans | | |
 | RD-19 | iPhone | Card → Print → save as PDF | Looks right | | |
 | RD-20 | Any phone | Tap **اردو** at the top, then **English** | Whole page switches at once, no reload, no freeze; the place you were reading stays on screen | | |
 | RD-21 | Any phone | Choose اردو, close the tab, open the link again | Opens in Urdu straight away (no flash of English) | | |

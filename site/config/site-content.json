@@ -294,7 +294,7 @@
       "label": "Card tools",
       "back": { "en": "Back to the invitation", "ur": "دعوت نامے پر واپس" },
       "paper": { "en": "Paper", "ur": "کاغذ" },
-      "paper_square": { "en": "Square 8 in (print shop)", "ur": "مربع ۸ انچ (پرنٹنگ پریس)" },
+      "paper_card": { "en": "8 × 10 in (print shop)", "ur": "۸ × ۱۰ انچ (پرنٹنگ پریس)" },
       "paper_a4": { "en": "A4 (with trim marks)", "ur": "A4 (کاٹنے کے نشانات کے ساتھ)" },
       "paper_a5": { "en": "A5 (with trim marks)", "ur": "A5 (کاٹنے کے نشانات کے ساتھ)" },
       "paper_letter": { "en": "Letter (with trim marks)", "ur": "Letter (کاٹنے کے نشانات کے ساتھ)" },

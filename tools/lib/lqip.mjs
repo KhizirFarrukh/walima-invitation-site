@@ -4,7 +4,7 @@
 import sharp from 'sharp';
 
 export async function lqip(previewPath) {
-  const buf = await sharp(previewPath).resize(24, 24).webp({ quality: 60 }).toBuffer();
+  const buf = await sharp(previewPath).resize(24, 30).webp({ quality: 60 }).toBuffer();
   return `data:image/webp;base64,${buf.toString('base64')}`;
 }
 

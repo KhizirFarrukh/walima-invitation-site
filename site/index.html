@@ -656,11 +656,11 @@
   .card-promo .section-title { color: var(--band-strong); }
   .card-promo .eyebrow { color: var(--band-accent); }
   .card-promo__grid { display: grid; gap: 2.5rem; justify-items: center; }
-  .mini-card { position: relative; display: block; inline-size: min(100%, 22rem); aspect-ratio: 1; margin-inline: auto; background: var(--ivory) center / cover no-repeat; box-shadow: var(--shadow-3); transform: rotate(-3deg); transition: transform var(--dur-4) var(--ease-out); }
+  .mini-card { position: relative; display: block; inline-size: min(100%, 22rem); aspect-ratio: 4 / 5; margin-inline: auto; background: var(--ivory) center / cover no-repeat; box-shadow: var(--shadow-3); transform: rotate(-3deg); transition: transform var(--dur-4) var(--ease-out); }
   .mini-card:hover { transform: rotate(-1deg) translateY(-4px); }
   .mini-card img { inline-size: 100%; block-size: 100%; object-fit: cover; }
   /* until the picture arrives the frame shows a tiny blurred copy of the card (written by npm run images) */
-  /* lqip:start */ .mini-card { background-image: url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQBACdASoYABgAPrVQokwnJKMiKAqo4BaJZ2HgWSaLDcPgwS0tHo4MvcDV68AA/vQH1VwNSXubv5Nt0strKJmAwuhhcGW8cpjDIF7+AJlEBz5dg5MSH7Kz3OzPINgBAAA=); } /* lqip:end */
+  /* lqip:start */ .mini-card { background-image: url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoYAB4APrVQoUwnJKMiKAqo4BaJZ2QzW22LEaMNpPD3EsYAAP70DiURH1XPmP7Aq3YsnkMqNROvbe65/8ZYmFRI19Znbf1oZVTHrpdNtxXbTtImPKVbStg21d6qKGSfCfmWXB6QgAA=); } /* lqip:end */
   .card-promo__actions { display: flex; align-items: stretch; justify-content: center; gap: .75rem; }
   .btn--print, .btn--share-card { flex-direction: column; gap: .1rem; inline-size: 4rem; min-block-size: 3.6rem; padding: .35rem; border-radius: var(--radius-l); }
   .btn--print .icon, .btn--share-card .icon { inline-size: 1.6rem; block-size: 1.6rem; translate: none !important; }
@@ -1155,7 +1155,7 @@
   <section class="section card-promo" id="card" data-section="card" aria-labelledby="card-title">
     <div class="wrap wrap--wide card-promo__grid">
       <a class="mini-card reveal js-card-link" href="card.html" tabindex="-1" aria-hidden="true">
-        <img src="assets/card-preview.webp" width="720" height="720" alt="" loading="eager" fetchpriority="low" decoding="async">
+        <img src="assets/card-preview.webp" width="720" height="900" alt="" loading="eager" fetchpriority="low" decoding="async">
       </a>
       <h2 class="sr-only" id="card-title"><span data-content="card.heading">Invitation card</span></h2>
       <div class="card-promo__actions reveal" style="--delay: 60ms">

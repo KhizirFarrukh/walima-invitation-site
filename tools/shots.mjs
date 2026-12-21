@@ -18,7 +18,7 @@ mkdirSync(OUT, { recursive: true });
 const phone = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const desktop = { width: 1366, height: 900, deviceScaleFactor: 1 };
 const SHOTS = [
-  { name: 'card-square', url: 'card.html', vp: { width: 1000, height: 1100, deviceScaleFactor: 1.5 }, selector: '.card' },
+  { name: 'card', url: 'card.html', vp: { width: 1000, height: 1350, deviceScaleFactor: 1.5 }, selector: '.card' },
   { name: 'card-guest', url: 'card.html?to=جناب%20خالد%20محمود%20صاحب&s=mm', vp: { width: 1000, height: 1100, deviceScaleFactor: 1.5 }, selector: '.card' },
   { name: 'card-phone', url: 'card.html', vp: phone, full: true },
   { name: 'intro-phone', url: '?intro=1', vp: phone },

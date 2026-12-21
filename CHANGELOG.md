@@ -19,9 +19,12 @@ The owner supplied a photo of the final printed card (`invitation_card.jpeg`, ke
   on the printed card).
 - Card layout, as on the printed card (`site/card.html` and the root `Walima Invitation Card.html`): the two host
   lists side by side under the paragraph, then the programme (date, times, place) centred at the bottom, then the
-  note. The vertical double rule is gone. To fit the square card, the text of `card.html` is drawn at 0.9 of its
-  former size, the title word «ولیمہ» and the couple's names are a little smaller, and the programme is a little
-  more compact (CD-14 ink and CD-17 balance checks pass at desktop and phone widths).
+  note. The vertical double rule is gone.
+- **The card is now 4:5 (8 × 10 in) instead of square**, the shape of the printed card, so the new layout fits at the
+  original text sizes with clear space above and below the host lists. The paper choice «۸ × ۱۰ انچ» / "8 × 10 in
+  (print shop)" replaces the square one (`?paper=square` still works and means the same). The card picture is
+  2400 × 3000 px, the page preview 720 × 900, the link-preview picture shows the taller card, and the A4 / A5 /
+  Letter prints are centred for the new height. The root template card stays square.
 - On the invitation page, a lone last note spans the full width under the two tiles (it sat in the left half). The card picture, the preview, the link-preview picture and the PDFs are redrawn.
 - The card checks (`tools/check-card-ink.mjs`, `check-card-spacing.mjs`) now measure every host name and note on its
   own; before, the list's `<template>` made them skip some names.
