@@ -20,7 +20,6 @@ export const INK_BLOCKS = [
   // every host name on its own (the lists may grow; missing ones are skipped)
   ...[1, 2].flatMap((g) => [[`hosts title ${g}`, `.hosts__group:nth-child(${g}) .hosts__title`],
     ...Array.from({ length: 8 }, (_, i) => [`hosts ${g} name ${i + 1}`, `.hosts__group:nth-child(${g}) li:nth-of-type(${i + 1})`])]),
-  ['double rule', '.rule2'],
   ['programme title', '.prog__head'],
   ['audience', '.prog__aud'],
   ['date', '.prog__date'],

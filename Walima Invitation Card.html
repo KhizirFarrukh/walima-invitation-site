@@ -79,16 +79,15 @@
 
   .para { font-size: calc(var(--u) * 1.75); font-weight: 600; line-height: 2.1; }
 
-  /* میزبان ‖ پروگرام ‖ QR */
-  .lower { display: grid; grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr); align-items: center; column-gap: calc(var(--u) * 2); width: 100%; padding-block: calc(var(--u) * .6) calc(var(--u) * .9); border-top: max(1px, calc(var(--u) * .12)) solid var(--rule); border-bottom: max(1px, calc(var(--u) * .12)) solid var(--rule); }
-  .vrule { align-self: stretch; width: max(1px, calc(var(--u) * .12)); margin-block: calc(var(--u) * 1.4); background: var(--rule); }
+  /* the hosts, then the programme centred below them, as on the printed card */
+  .lower { display: grid; justify-items: center; width: 100%; padding-block: calc(var(--u) * .6) calc(var(--u) * .9); border-top: max(1px, calc(var(--u) * .12)) solid var(--rule); border-bottom: max(1px, calc(var(--u) * .12)) solid var(--rule); }
 
   /* the two host lists side by side, as on the printed card */
-  .hosts { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start; column-gap: calc(var(--u) * 2); text-align: start; justify-self: stretch; }
+  .hosts { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: start; column-gap: calc(var(--u) * 2); text-align: start; justify-self: stretch; padding-inline: calc(var(--u) * 4); }
   .hosts__title { font-size: calc(var(--u) * 1.7); font-weight: 700; line-height: 2; }
   .hosts__name { font-size: calc(var(--u) * 1.5); line-height: 2; white-space: nowrap; }
 
-  .prog { display: flex; flex-direction: column; align-items: center; }
+  .prog { display: flex; flex-direction: column; align-items: center; margin-top: calc(var(--u) * .4); }
   .prog__head { display: flex; align-items: center; gap: calc(var(--u) * 1); width: 100%; font-size: calc(var(--u) * 1.65); font-weight: 600; line-height: 2.1; white-space: nowrap; }
   .prog__head::before, .prog__head::after { content: ""; flex: 1; height: 1px; background: #9a9a9a; }
   .prog__aud { font-size: calc(var(--u) * 1.45); line-height: 1.9; }
@@ -98,7 +97,7 @@
   .times__label { display: inline-block; min-width: calc(var(--u) * 6); text-align: start; }
   .leader { display: inline-block; width: calc(var(--u) * 6.5); border-bottom: max(1px, calc(var(--u) * .16)) dotted #333; }
   .times__time { font-weight: 700; font-size: calc(var(--u) * 1.85); padding-inline: calc(var(--u) * .5); }
-  .venue { display: flex; flex-direction: column; align-items: center; margin-top: calc(var(--u) * .2); }
+  .venue { display: flex; flex-direction: column; align-items: center; margin-top: calc(var(--u) * .9); }
   .venue__line { display: flex; align-items: baseline; justify-content: center; gap: calc(var(--u) * .6); }
   .venue__at { font-size: calc(var(--u) * 1.75); font-weight: 600; color: var(--ink-soft); line-height: 1.6; }
   .venue__name { font-family: 'Gulzar', serif; font-size: calc(var(--u) * 3.1); color: var(--ink-strong); line-height: 1.6; }
@@ -266,8 +265,6 @@
           <div class="hosts__name" data-content="hosts.1.names.2">اہلیہ و شیخ محمد فرخ چاؤلہ</div>
         </div>
       </div>
-
-      <span class="vrule" aria-hidden="true"></span>
 
       <div class="prog">
         <div class="prog__head" data-content="programme.title">پروگرام ان شاء اللہ تعالیٰ</div>

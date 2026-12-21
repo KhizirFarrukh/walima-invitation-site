@@ -9,16 +9,20 @@ GREEN to the live BLUE site) also record the previous and new `blue-YYYY-MM-DD` 
 The owner supplied a photo of the final printed card (`invitation_card.jpeg`, kept on this computer only). Changes:
 - «چشم براہ» / "Awaiting you" now lists the four names printed on the card instead of «عزیز و اقارب»:
   «اہلیہ و شہیر الحق چاؤلہ» (Mr & Mrs Shaheer-ul-Haq Chawla), «الطاف فیروز و برادران» (Altaf Feroz and brothers),
-  «اہلیہ و عطاء الرحمٰن باڑی» (Mr & Mrs Ata-ur-Rehman Baari), «خضر فرخ و برادران» (Khizir Farrukh and brothers).
-  **The English spellings are drafts, and «باڑی» is read from the photo: both wait for the owner's check.**
+  «اہلیہ و عطاء الرحمٰن باڑی» (Mr & Mrs Atta Ur Rehman Barry, spelling given by the owner), «خضر فرخ و برادران»
+  (Khizir Farrukh and brothers).
 - «متمنی شرکت»: «اہلیہ و شیخ محمد فرخ چاؤلہ» (no «جناب»), as printed.
 - The groom's family line starts «فرزند» (was «ولد»); the paragraph has «ہمارے لئے» (was «لیے»); the card's venue
   line reads «بمقام: گرینڈ پیلس».
 - One note only, as printed: «ہماری درخواست ہے دلہن کی تصاویر و موبائل فوٹوگرافی نہ کریں» / "We request that you do not
   take photos of the bride, including on mobile phones." (English drafted). The punctuality note is gone (it is not
   on the printed card).
-- Card layout: the two host lists stand side by side, as on the printed card (`site/card.html` and the root
-  `Walima Invitation Card.html`). The card picture, the preview, the link-preview picture and the PDFs are redrawn.
+- Card layout, as on the printed card (`site/card.html` and the root `Walima Invitation Card.html`): the two host
+  lists side by side under the paragraph, then the programme (date, times, place) centred at the bottom, then the
+  note. The vertical double rule is gone. To fit the square card, the text of `card.html` is drawn at 0.9 of its
+  former size, the title word «ولیمہ» and the couple's names are a little smaller, and the programme is a little
+  more compact (CD-14 ink and CD-17 balance checks pass at desktop and phone widths).
+- On the invitation page, a lone last note spans the full width under the two tiles (it sat in the left half). The card picture, the preview, the link-preview picture and the PDFs are redrawn.
 - The card checks (`tools/check-card-ink.mjs`, `check-card-spacing.mjs`) now measure every host name and note on its
   own; before, the list's `<template>` made them skip some names.
 - Tested on this computer: `check.mjs` passes (1 accepted warning); sync up to date; unit 57/57; validate clean;

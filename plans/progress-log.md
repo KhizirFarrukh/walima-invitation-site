@@ -257,3 +257,6 @@
 - To confirm with the owner: English spellings of the four new names, and the reading «باڑی».
 - Results: check passes; unit 57/57; validate clean; e2e 841 passed / 202 skipped, 3 visual baselines updated
   (card, programme en-light and ur-dark) and passing.
+- Follow-up (owner, 21 December 2026): "Atta Ur Rehman Barry" in English; the lone note spans the full width on the
+  site; the card's programme moved to the bottom, under the side-by-side host lists, as on the printed card (text
+  inside the card at 0.9 scale via `--u` on `.content`, box in card units `--u0`). Root card restacked the same way.

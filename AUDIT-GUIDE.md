@@ -681,8 +681,8 @@ These were confirmed by the owner. They are requirements, not oversights.
     Mrs Sheikh Muhammad Farrukh Chawla", and the lineage line «فرزند شیخ محمد فرخ چاؤلہ» / "Son of Sheikh Muhammad
     Farrukh Chawla" (both as on the final printed card, 21 December 2026).
   - «چشم براہ» lists four names, as on the printed card: «اہلیہ و شہیر الحق چاؤلہ», «الطاف فیروز و برادران»,
-    «اہلیہ و عطاء الرحمٰن باڑی», «خضر فرخ و برادران». The English spellings of these four, and the reading «باڑی»,
-    wait for the owner's confirmation.
+    «اہلیہ و عطاء الرحمٰن باڑی», «خضر فرخ و برادران». English: Mr & Mrs Shaheer-ul-Haq Chawla, Altaf Feroz and
+    brothers, Mr & Mrs Atta Ur Rehman Barry (owner's spelling), Khizir Farrukh and brothers.
 - **Wording (plan 15):**
   - the title is «بتقریب ولیمہ مسنونہ»;
   - the times read «۱۰:۰۰ بجے شب», «۱۰:۳۰ بجے شب»;
