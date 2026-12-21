@@ -86,7 +86,12 @@ for (const [name, type, device] of [['Chromium (Android)', chromium, devices['Pi
     (share && /vercel\.live/.test(m.text()) ? previewToolbar : errors).push(m.text());
   });
   try {
-    if (share) await tab.goto(new URL(`/?${share}`, base).href, { waitUntil: 'load' }); // the share link's cookie
+    if (share) {
+      // the share link's cookie; let that first visit finish its own config fetches, or the next navigation aborts
+      // them and WebKit reports the aborted fetch as an error of the page
+      await tab.goto(new URL(`/?${share}`, base).href, { waitUntil: 'networkidle' });
+      errors.length = 0;
+    }
     await tab.goto(base.href, { waitUntil: 'load' });
     await tab.locator('#seal').click();
     await tab.locator('#hero-names').waitFor({ state: 'visible', timeout: 8000 });

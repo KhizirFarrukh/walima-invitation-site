@@ -33,6 +33,8 @@ The owner supplied a photo of the final printed card (`invitation_card.jpeg`, ke
   programme (expected), which were updated and pass. Live site vs this version: identical above the couple's
   family lines in every language, theme and width; the differences are the intended ones (lineage, paragraph,
   hosts, note, card picture).
+- `tools/verify-prod.mjs` with `--share`: the first (cookie) visit now settles before the real visit, so WebKit no longer
+  reports that visit's cut-off config fetch as a page error.
 
 ## 2026-12-13: The site reads its words and looks from two JSON files (on GREEN, not live yet)
 

@@ -263,3 +263,11 @@
 - Second follow-up (owner, 21 December 2026): more space above and below the host lists; the owner allowed a taller
   card. `card.html` is now 4:5 (8 × 10 in, paper value `card`, `square` kept as an alias) with the original text
   sizes; the 0.9 text scale is gone. Images 2400 × 3000 / 720 × 900, og tile 400 × 500, LQIP 24 × 30.
+- Full audit (21 December 2026, GREEN 246462a + checker fix): check passes (1 accepted contrast warning); sync up to
+  date; unit 57/57; validate clean; full e2e 843 passed / 202 skipped, LG-06 failed under load and passed alone;
+  hero arch clearance ≥ 12.6 px; card ink no clashes (closest 0.76u); PDF probe 576 × 720 pt, Urdu fonts embedded;
+  facts identical in the JSON, site, card and root card; .ics 17:00 UTC = 10:00 PM Karachi; no private file tracked;
+  live headers (CSP, HSTS, nosniff, DENY, referrer, permissions) present. GREEN: verify-prod all 39 checks pass;
+  GREEN vs local identical (index 20/20, card 10/10, host 2/2). Found and fixed: verify-prod's share-link visit was
+  cut off by the next navigation (WebKit logged it as an error). Noted: many runs in a row trip Vercel's bot
+  challenge on the preview (403, clears in about 10 minutes); BLUE fails the config checks until the template is live.

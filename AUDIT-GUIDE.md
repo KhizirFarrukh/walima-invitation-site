@@ -653,6 +653,10 @@ failures.
 4. Commit; push `green` (no OK needed: it only builds the private preview).
 5. On the GREEN address: `node tools/verify-prod.mjs <GREEN> --share "<query>"` and
    `node tools/compare-sites.mjs <BLUE> <GREEN> --share "<query>"` (English and Urdu, light and dark, five widths).
+   Many quick runs in a row can trip Vercel's firewall: the preview then answers 403 with "Vercel Security Checkpoint"
+   (`X-Vercel-Mitigated: challenge`). Wait about ten minutes and run once more; it is not a fault of the site. Until
+   the JSON-template batch is live, `verify:prod` on BLUE reports the two `/config/*.json` checks and the browser
+   visits as failed (BLUE has no config files yet); everything else passes.
 6. With the owner's explicit yes for this promotion: fast-forward `main` to `green` and push `main`.
 7. Run `npm run verify:prod` on the live address; tag the new BLUE; add a release entry to `CHANGELOG.md`.
 
